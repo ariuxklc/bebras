@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+
+import { siteConfig } from "@/config/site";
+import { sections } from "@/content/sections";
+import { tasks } from "@/content/tasks";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = new Set<string>(siteConfig.nav.map((item) => item.href));
+  for (const section of Object.values(sections)) {
+    for (const link of section.links) paths.add(link.href);
+  }
+  for (const task of tasks) paths.add(`/tasks/${task.slug}`);
+
+  return [...paths].map((path) => ({
+    url: new URL(path, siteConfig.url).toString(),
+  }));
+}

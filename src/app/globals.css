@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/*
+ * Bebras Mongolia design tokens. See DESIGN.md.
+ * Colours come from the Mongolian Bebras logo: the beaver (orange, bark) and
+ * the flag (blue, red, soyombo gold). Grade colours run warm to cool, youngest
+ * to oldest, and are used only to mark grades.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f2f6fb;
+  --color-line: #dce5f0;
+  --color-ink: #18264a;
+  --color-ink-soft: #4d5b7c;
+  --color-sky: #0b4aa2;
+  --color-sky-soft: #e7effa;
+  --color-sky-pale: #e4eefb;
+  --color-beaver: #f2711c;
+  --color-beaver-dark: #c95a10;
+  --color-gold: #fdc302;
+  --color-gold-soft: #fff6d6;
+  --color-bark: #3b1a08;
+
+  --color-grade-1: #f6b300;
+  --color-grade-2: #f2711c;
+  --color-grade-3: #d9352c;
+  --color-grade-4: #8e3b8f;
+  --color-grade-5: #1d5bb8;
+  --color-grade-6: #18264a;
+
+  --font-display: var(--font-rubik);
+  --font-sans: var(--font-andika);
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* A slow bob for the task stickers around the beaver. */
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Long-form text on section and task pages. */
+@layer components {
+  .prose-mn {
+    max-width: 44rem;
+  }
+
+  .prose-mn > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose-mn p,
+  .prose-mn li {
+    max-width: 66ch;
+  }
+
+  .prose-mn h2 {
+    margin-top: 3rem;
+    margin-bottom: 0.25rem;
+    font-size: 1.625rem;
+    font-weight: 600;
+  }
+
+  .prose-mn h3 {
+    margin-top: 2.25rem;
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .prose-mn > h2:first-child,
+  .prose-mn > h3:first-child {
+    margin-top: 0;
+  }
+
+  .prose-mn ul,
+  .prose-mn ol {
+    padding-left: 1.4rem;
+  }
+
+  .prose-mn ul {
+    list-style: disc;
+  }
+
+  .prose-mn ol {
+    list-style: decimal;
+  }
+
+  .prose-mn li + li {
+    margin-top: 0.4rem;
+  }
+
+  .prose-mn li::marker {
+    color: var(--color-beaver);
+  }
+
+  .prose-mn a {
+    color: var(--color-sky);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .prose-mn a:hover {
+    text-decoration-color: var(--color-beaver);
+  }
+
+  .prose-mn strong {
+    font-weight: 700;
+  }
+
+  .prose-mn code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: var(--color-mist);
+    border-radius: 6px;
+    padding: 0.1em 0.35em;
+  }
+
+  .prose-mn table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+  }
+
+  .prose-mn th,
+  .prose-mn td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose-mn th {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-ink-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
