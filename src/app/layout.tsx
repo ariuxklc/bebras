@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Andika, Rubik } from "next/font/google";
 
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        {/* Vercel Web Analytics: page views without cookies. */}
+        <Analytics />
       </body>
     </html>
   );
