@@ -94,11 +94,35 @@ export default function HomePage() {
       <Container className="mt-20 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-24">
         <div className="border-t-2 border-ink pt-5">
           <h2 className="text-[1.5rem] font-semibold">Хэзээ болох вэ?</h2>
-          <p className="mt-2 max-w-[46ch]">
-            Дэлхийн Бебрас долоо хоног жил бүрийн 11-р сарын хоёр дахь долоо
-            хоногт болдог. Дараагийнх нь {nextBebrasWeek.year} оны{" "}
-            <span className="whitespace-nowrap">{nextBebrasWeek.dates}</span>.
-          </p>
+          {registration.contest ? (
+            <p className="mt-2 max-w-[46ch]">
+              Монголын Бебрас сорилго{" "}
+              <span className="whitespace-nowrap">
+                {registration.contest}-нд
+              </span>{" "}
+              болно.
+              {registration.opens && registration.closes && (
+                <>
+                  {" "}
+                  Бүртгэл{" "}
+                  <span className="whitespace-nowrap">
+                    {registration.opens}-нд
+                  </span>{" "}
+                  нээгдэж,{" "}
+                  <span className="whitespace-nowrap">
+                    {registration.closes}-нд
+                  </span>{" "}
+                  хаагдана.
+                </>
+              )}
+            </p>
+          ) : (
+            <p className="mt-2 max-w-[46ch]">
+              Дэлхийн Бебрас долоо хоног жил бүрийн 11-р сарын хоёр дахь долоо
+              хоногт болдог. Дараагийнх нь {nextBebrasWeek.year} оны{" "}
+              <span className="whitespace-nowrap">{nextBebrasWeek.dates}</span>.
+            </p>
+          )}
           <MoreLink href="/contest/format">Сорилгын бүтэц</MoreLink>
         </div>
         <div className="border-t-2 border-ink pt-5">

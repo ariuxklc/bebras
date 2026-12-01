@@ -273,10 +273,12 @@ letters, as kangaroo.mn does with Ecolier and Benjamin.
   Bebras community list). The contact page shows its phone, 11350927; by choice
   it shows no e-mail and no contact person. Contact details live in
   `src/config/contact.ts`.
-- Mongolia takes part from 2026, with 18 tasks per contest. Registration, dates,
-  time and where children solve are still to come: the FAQ answers «Сорилго
-  хэзээ болдог вэ?» and «Хаана, юугаар бодох вэ?» are left blank for the
-  organising committee (the questions show without a drop-down).
+- Mongolia takes part from 2026, with 18 tasks per contest. The 2026 dates are
+  set in `src/config/registration.ts`: registration 12-р сарын 3–11, the
+  contest 12-р сарын 19–20. The home page, Бүртгэл, the FAQ and Сорилгын бүтэц
+  read them from there. The registration link, time and where children solve
+  are still to come: the FAQ answer «Хаана, юугаар бодох вэ?» is left blank for
+  the organising committee, and the question stays hidden until it has one.
 - Scoring is decided: Mongolia uses bebras.org's second system (6 / 9 / 12
   points; a wrong answer loses a third of the task's points; no starting score).
 - «Сорил» тестийн төв is our Mongolian rendering of the organiser's English

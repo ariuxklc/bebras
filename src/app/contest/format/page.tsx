@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SectionPage } from "@/components/section/section-page";
+import { registration } from "@/config/registration";
 import { bebrasWeeks } from "@/content/history";
 
 export const metadata: Metadata = {
@@ -61,6 +62,9 @@ export default function FormatPage() {
           Жил бүр 11-р сарын хоёр дахь долоо хоногийг «Дэлхийн Бебрас долоо
           хоног» гэж зарласан. Зарим орон үүнийг хоёр долоо хоног болгож
           сунгадаг.
+          {registration.contest && (
+            <> Монголын сорилго {registration.contest}-нд болно.</>
+          )}
         </p>
       </div>
 

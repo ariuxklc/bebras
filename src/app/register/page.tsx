@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   const open = Boolean(registration.url);
+  const { opens, closes, contest } = registration;
 
   return (
     <>
@@ -28,23 +29,22 @@ export default function RegisterPage() {
           <h2 id="status" className="text-[1.5rem] font-semibold">
             {open ? "Бүртгэл нээлттэй" : "Бүртгэл удахгүй нээгдэнэ"}
           </h2>
+          {(opens || closes || contest) && (
+            <dl className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-3">
+              {opens && <DateItem label="Бүртгэл нээгдэх">{opens}</DateItem>}
+              {closes && <DateItem label="Бүртгэл хаагдах">{closes}</DateItem>}
+              {contest && <DateItem label="Сорилго">{contest}</DateItem>}
+            </dl>
+          )}
           {open ? (
-            <>
-              {(registration.opens || registration.closes) && (
-                <p className="mt-2">
-                  {registration.opens && <>Нээгдэх: {registration.opens}. </>}
-                  {registration.closes && <>Хаагдах: {registration.closes}.</>}
-                </p>
-              )}
-              <a
-                href={registration.url}
-                className={buttonVariants({ className: "mt-5" })}
-              >
-                Бүртгүүлэх
-              </a>
-            </>
+            <a
+              href={registration.url}
+              className={buttonVariants({ className: "mt-5" })}
+            >
+              Бүртгүүлэх
+            </a>
           ) : (
-            <p className="mt-2 max-w-[56ch]">
+            <p className="mt-4 max-w-[56ch]">
               Монголын бүртгэл нээгдмэгц энд «Бүртгүүлэх» товч гарч ирнэ. Асуух
               зүйл байвал{" "}
               <Link
@@ -59,5 +59,24 @@ export default function RegisterPage() {
         </section>
       </Container>
     </>
+  );
+}
+
+function DateItem({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <dt className="font-display text-base font-medium text-ink-soft">
+        {label}
+      </dt>
+      <dd className="mt-0.5 font-display text-lg font-semibold whitespace-nowrap">
+        {children}
+      </dd>
+    </div>
   );
 }

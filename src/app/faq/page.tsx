@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { PageBand } from "@/components/section/page-band";
 import { Container } from "@/components/ui/container";
 import { Disclosure } from "@/components/ui/disclosure";
+import { registration } from "@/config/registration";
 
 export const metadata: Metadata = {
   title: "Асуулт хариулт",
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * A question without an answer is shown on its own, with nothing to open.
- * The organising committee will write those answers later.
+ * A question without an answer stays hidden until the organising committee
+ * writes one.
  */
 const faqs: { q: string; a?: ReactNode }[] = [
   {
@@ -47,7 +48,22 @@ const faqs: { q: string; a?: ReactNode }[] = [
       </p>
     ),
   },
-  { q: "Сорилго хэзээ болдог вэ?" },
+  {
+    q: "Сорилго хэзээ болдог вэ?",
+    a: registration.contest && (
+      <p>
+        Монголын Бебрас сорилго {registration.contest}-нд болно.
+        {registration.opens && registration.closes && (
+          <>
+            {" "}
+            Бүртгэл {registration.opens}-нд нээгдэж, {registration.closes}-нд
+            хаагдана.
+          </>
+        )}{" "}
+        <Link href="/register">Бүртгэл</Link>
+      </p>
+    ),
+  },
   { q: "Хаана, юугаар бодох вэ?" },
   {
     q: "Хэдэн бодлого, хэр удаан үргэлжлэх вэ?",
@@ -113,21 +129,13 @@ export default function FaqPage() {
       />
       <Container className="pt-10">
         <div className="max-w-[48rem] space-y-3">
-          {faqs.map((item) =>
-            item.a ? (
+          {faqs
+            .filter((item) => item.a)
+            .map((item) => (
               <Disclosure key={item.q} summary={item.q}>
                 <div className="prose-mn">{item.a}</div>
               </Disclosure>
-            ) : (
-              <p
-                key={item.q}
-                className="flex min-h-14 items-center gap-3 rounded-2xl bg-mist px-5 py-3 font-display text-lg font-semibold"
-              >
-                <span aria-hidden className="size-5 shrink-0" />
-                {item.q}
-              </p>
-            ),
-          )}
+            ))}
         </div>
         <p className="mt-10 max-w-[48rem] text-ink-soft">
           Хариултаа олсонгүй юу?{" "}
