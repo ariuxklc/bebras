@@ -16,8 +16,7 @@ export const sections = {
     links: [
       { label: "Бебрас гэж юу вэ?", href: "/about" },
       { label: "Түүх", href: "/about/history" },
-      { label: "Оролцогч орнууд", href: "/about/countries" },
-      { label: "Олон улсын хамтын ажиллагаа", href: "/about/community" },
+      { label: "Бодлогыг хэрхэн зохиодог вэ?", href: "/about/community" },
     ],
   },
   contest: {

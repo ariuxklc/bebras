@@ -14,6 +14,7 @@ export const alienResidents: Task = {
     height: 117,
     alt: "Харь гаригийн амьтад",
   },
+  layout: { right: [2], question: "left" },
   body: (
     <>
       <p>Шинээр нээгдсэн гаригууд дээр хөөрхөн амьтад амьдардаг.</p>

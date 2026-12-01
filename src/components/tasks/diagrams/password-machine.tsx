@@ -212,7 +212,7 @@ export function PasswordRules() {
         viewBox="0 0 220 120"
         role="img"
         aria-label="Гогцоо: A-Z тэмдэгтэй, төлөвөөс гараад буцаж ирдэг сум"
-        className="h-auto w-full max-w-[14rem]"
+        className="h-auto w-full max-w-[14rem] lg:max-w-[10rem]"
       >
         <defs>
           <Arrowhead id={id} />
@@ -227,7 +227,7 @@ export function PasswordRules() {
         viewBox="0 0 260 120"
         role="img"
         aria-label="Ирмэг: a-z тэмдэгтэй, нэг төлөвөөс нөгөө рүү очих сум"
-        className="h-auto w-full max-w-[16rem]"
+        className="h-auto w-full max-w-[16rem] lg:max-w-[11.5rem]"
       >
         <defs>
           <Arrowhead id={`${id}-2`} />

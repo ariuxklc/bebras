@@ -35,6 +35,26 @@ export type Task = {
   informatics: ReactNode;
   /** The explanation was written by us: bebras.org publishes none. */
   ownSolution?: boolean;
+  /**
+   * Layout on laptop and desktop screens, for tasks that need help to fit on
+   * one screen. By default the story and question flow through two balanced
+   * columns.
+   */
+  layout?: TaskLayout;
+};
+
+export type TaskLayout = {
+  /**
+   * Blocks of the body (counted from 0) for the right column; the rest go
+   * left. Without it the blocks flow through two balanced columns.
+   */
+  right?: number[];
+  /** The column the question goes under. */
+  question?: "left" | "right";
+  /** A wider right column, for a large diagram. */
+  wideRight?: boolean;
+  /** The tallest a picture may be, as a CSS length, when space is tight. */
+  pictureMax?: string;
 };
 
 export const difficultyLabel: Record<Difficulty, string> = {

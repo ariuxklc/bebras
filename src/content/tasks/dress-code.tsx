@@ -16,6 +16,7 @@ export const dressCode: Task = {
     height: 110,
     alt: "Малгайтай минж",
   },
+  layout: { right: [2], question: "left", wideRight: true },
   body: (
     <>
       <p>

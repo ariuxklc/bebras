@@ -15,6 +15,11 @@ export const cloudOfCastoria: Task = {
     height: 110,
     alt: "Үүлэн дэх серверүүд",
   },
+  layout: {
+    right: [2],
+    question: "right",
+    pictureMax: "max(12rem, calc(100svh - 39rem))",
+  },
   body: (
     <>
       <p>

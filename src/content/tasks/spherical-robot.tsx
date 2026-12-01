@@ -15,6 +15,7 @@ export const sphericalRobot: Task = {
     height: 132,
     alt: "Улаан бөмбөлөг",
   },
+  layout: { right: [3, 4], question: "left" },
   body: (
     <>
       <p>

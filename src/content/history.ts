@@ -48,34 +48,12 @@ export const milestones: Milestone[] = [
   { year: "2024", text: "Бебрас сорилго 20 жилийн ойгоо тэмдэглэв." },
   {
     year: "2025",
-    text: "2025–2026 оны сорилгод 78 орны 4 283 427 гаруй сурагч оролцов.",
+    text: "2025–2026 оны сорилгод 78 орны сурагчид оролцов.",
   },
-];
-
-/** Participants per season. The year is when that season's Bebras week ran. */
-export type SeasonStat = {
-  year: number;
-  participants: number;
-  countries: number;
-  approx: boolean;
-};
-
-export const seasonStats: SeasonStat[] = [
-  { year: 2011, participants: 372230, countries: 18, approx: false },
-  { year: 2012, participants: 523319, countries: 21, approx: false },
-  { year: 2013, participants: 728328, countries: 29, approx: false },
-  { year: 2014, participants: 927968, countries: 36, approx: false },
-  { year: 2015, participants: 1313000, countries: 38, approx: true },
-  { year: 2016, participants: 1650000, countries: 45, approx: true },
-  { year: 2017, participants: 2166000, countries: 44, approx: true },
-  { year: 2018, participants: 2780000, countries: 54, approx: true },
-  { year: 2019, participants: 2977000, countries: 54, approx: true },
-  { year: 2020, participants: 2479000, countries: 56, approx: true },
-  { year: 2021, participants: 3038700, countries: 59, approx: true },
-  { year: 2022, participants: 3293000, countries: 59, approx: true },
-  { year: 2023, participants: 3936642, countries: 70, approx: true },
-  { year: 2024, participants: 3981315, countries: 74, approx: true },
-  { year: 2025, participants: 4283427, countries: 78, approx: true },
+  {
+    year: "2026",
+    text: "Монгол Улс Бебрас сорилгод оролцох эрхтэй боллоо.",
+  },
 ];
 
 /** World-wide Bebras weeks from bebras.org/events. */
@@ -98,8 +76,3 @@ export const bebrasWeeks = [
 
 /** The next Bebras week shown on the home page. Update after each November. */
 export const nextBebrasWeek = bebrasWeeks.find((w) => w.year === 2027)!;
-
-/** "4 283 427" (Mongolian style: spaces between thousands). */
-export function formatNumber(n: number) {
-  return n.toLocaleString("en-US").replace(/,/g, " ");
-}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ParticipantsChart } from "@/components/about/participants-chart";
 import { SectionPage } from "@/components/section/section-page";
 import { Disclosure } from "@/components/ui/disclosure";
 import { milestones } from "@/content/history";
@@ -8,7 +7,7 @@ import { milestones } from "@/content/history";
 export const metadata: Metadata = {
   title: "Бебрасын түүх",
   description:
-    "Бебрас 2004 онд Литвад эхэлсэн. Анхны сорилго, он дарааллын үйл явдал, оролцогчдын өсөлт.",
+    "Бебрас 2004 онд Литвад эхэлсэн. Анхны сорилго, он дарааллын үйл явдал.",
 };
 
 export default function HistoryPage() {
@@ -96,18 +95,7 @@ export default function HistoryPage() {
         ))}
       </ol>
 
-      <div className="prose-mn mt-14">
-        <h2>Оролцогчдын өсөлт</h2>
-        <p>
-          2011 онд 18 орны 372 мянган сурагч оролцож байсан бол 2025 онд 78 орны
-          4,2 сая гаруй сурагч оролцжээ.
-        </p>
-      </div>
-      <div className="mt-6">
-        <ParticipantsChart />
-      </div>
-
-      <p className="mt-10 max-w-[44rem] text-base text-ink-soft">
+      <p className="mt-12 max-w-[44rem] text-base text-ink-soft">
         2024 онд Бебрас 20 жилийн ойгоо тэмдэглэж,{" "}
         <a
           href="https://www.bebras.org/uploads/Bebras_anniversary20_new_7f91b12a47.pdf"

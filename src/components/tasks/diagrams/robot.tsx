@@ -11,7 +11,7 @@ export function RobotCompass() {
       viewBox="0 0 220 150"
       role="img"
       aria-labelledby="compass-title"
-      className="h-auto w-full max-w-[13rem]"
+      className="h-auto w-full max-w-[13rem] lg:max-w-[10rem]"
     >
       <title id="compass-title">
         Чиглэлийн тэмдэг: ташуу сумын хоёр үзүүрт Х (хойд) ба Ө (өмнөд), хэвтээ

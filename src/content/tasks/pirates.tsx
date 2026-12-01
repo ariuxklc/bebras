@@ -14,6 +14,7 @@ export const pirates: Task = {
     height: 217,
     alt: "Дээрэмчин ба цагдаа нартай тоглоомын самбар",
   },
+  layout: { right: [2], question: "right", pictureMax: "calc(100svh - 30rem)" },
   body: (
     <>
       <p>

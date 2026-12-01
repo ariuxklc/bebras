@@ -19,6 +19,7 @@ export const passwordMachine: Task = {
     height: 110,
     alt: "Нууц үгийн машин",
   },
+  layout: { pictureMax: "calc(100svh - 31rem)" },
   body: (
     <>
       <p>

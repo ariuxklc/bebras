@@ -15,6 +15,7 @@ export const waterSupply: Task = {
     height: 110,
     alt: "Ус дамжуулах хоолой",
   },
+  layout: { right: [2], question: "left" },
   body: (
     <>
       <p>Минж алимны модоо услахын тулд хоолой татжээ.</p>

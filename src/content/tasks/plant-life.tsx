@@ -15,6 +15,7 @@ export const plantLife: Task = {
     height: 110,
     alt: "Ногоон дүрсүүд",
   },
+  layout: { right: [4, 5, 6], question: "right" },
   body: (
     <>
       <p>
@@ -27,31 +28,38 @@ export const plantLife: Task = {
         <code>die()</code> (үхэх) гэсэн гурван үйлдэл хийж чадна. Зураг дээр{" "}
         <code>east</code> нь баруун гар тийш, <code>north</code> нь дээшээ.
       </p>
-      <p>Дараах програм эдгээр үйлдлийн утгыг харуулна:</p>
-      <p>
-        <code>a.grow(east); a.grow(east);</code>
-      </p>
-      <Figure
-        scale={1.1}
-        image={{
-          src: "/tasks/plant-life/grow.png",
-          width: 500,
-          height: 151,
-          alt: "Гурван алхам: жижиг ногоон дөрвөлжин, дараа нь баруун тийш хоёр дахин урт болсон тэгш өнцөгт, дараа нь бүр хоёр дахин урт тэгш өнцөгт.",
-        }}
-      />
-      <p>
-        <code>b,c = a.split(); c.grow(north); b.die();</code>
-      </p>
-      <Figure
-        scale={1.1}
-        image={{
-          src: "/tasks/plant-life/split.png",
-          width: 500,
-          height: 138,
-          alt: "Гурван алхам: урт тэгш өнцөгт b, c гэсэн тэнцүү хоёр хэсэгт хуваагдана. Баруун хэсэг c дээшээ хоёр дахин ургаж дөрвөлжин болно. Зүүн хэсэг b алга болно.",
-        }}
-      />
+      <p>Дараах програмууд эдгээр үйлдлийн утгыг харуулна:</p>
+      {/* The two examples side by side on wider screens, code above picture. */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <p>
+            <code>a.grow(east); a.grow(east);</code>
+          </p>
+          <Figure
+            scale={1.1}
+            image={{
+              src: "/tasks/plant-life/grow.png",
+              width: 500,
+              height: 151,
+              alt: "Гурван алхам: жижиг ногоон дөрвөлжин, дараа нь баруун тийш хоёр дахин урт болсон тэгш өнцөгт, дараа нь бүр хоёр дахин урт тэгш өнцөгт.",
+            }}
+          />
+        </div>
+        <div className="space-y-2">
+          <p>
+            <code>b,c = a.split(); c.grow(north); b.die();</code>
+          </p>
+          <Figure
+            scale={1.1}
+            image={{
+              src: "/tasks/plant-life/split.png",
+              width: 500,
+              height: 138,
+              alt: "Гурван алхам: урт тэгш өнцөгт b, c гэсэн тэнцүү хоёр хэсэгт хуваагдана. Баруун хэсэг c дээшээ хоёр дахин ургаж дөрвөлжин болно. Зүүн хэсэг b алга болно.",
+            }}
+          />
+        </div>
+      </div>
       <p>
         Анхаар: зөвхөн гонзгой объект <code>split()</code> үйлдлээр тэнцүү
         хэмжээтэй хоёр богино объект болж хуваагдана. Дөрвөлжинг хувааж
