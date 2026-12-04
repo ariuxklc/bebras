@@ -38,8 +38,9 @@ export function TaskChip({
       {showGrade ? (
         <span
           className={cn(
-            "shrink-0 rounded-full px-2.5 py-1 font-display text-[0.8125rem] leading-none font-semibold whitespace-nowrap",
+            "shrink-0 rounded-full border px-2.5 py-1 font-display text-[0.8125rem] leading-none font-semibold whitespace-nowrap",
             group.tone,
+            group.edge,
           )}
         >
           {gradeLabel(group)}

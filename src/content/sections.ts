@@ -1,7 +1,7 @@
 import type { Route } from "next";
 
 /**
- * Sub-pages of each section, shown as tabs on the left (as on kangaroo.mn).
+ * Sub-pages of each section, shown as tabs on the left.
  */
 export type SectionLink = { label: string; href: Route };
 
@@ -12,28 +12,28 @@ export type Section = {
 
 export const sections = {
   about: {
-    title: "Бидний тухай",
+    title: "Бебрасын тухай",
     links: [
       { label: "Бебрас гэж юу вэ?", href: "/about" },
-      { label: "Түүх", href: "/about/history" },
-      { label: "Бодлогыг хэрхэн зохиодог вэ?", href: "/about/community" },
+      { label: "Монголын Бебрасын түүх", href: "/about/history" },
+      { label: "Бебрасын бодлогын онцлог", href: "/about/community" },
     ],
   },
   contest: {
-    title: "Агуулга",
+    title: "Сорилгын бүтэц",
     links: [
       { label: "Ангилал", href: "/contest" },
       { label: "Сорилгын бүтэц", href: "/contest/format" },
-      { label: "Дүгнэх аргачлал", href: "/contest/scoring" },
-      { label: "Шагнал", href: "/contest/awards" },
+      { label: "Үнэлгээний аргачлал", href: "/contest/scoring" },
+      { label: "Шагнал, урамшуулал", href: "/contest/awards" },
       { label: "Сэдвийн агуулга", href: "/contest/topics" },
     ],
   },
   tasks: {
-    title: "Бодлого",
+    title: "Жишээ бодлого",
     links: [
       { label: "Жишээ бодлого", href: "/tasks" },
-      { label: "Бебрас бодлого гэж юу вэ?", href: "/tasks/about" },
+      { label: "Бебрасын бодлого гэж юу вэ?", href: "/tasks/about" },
     ],
   },
 } satisfies Record<string, Section>;

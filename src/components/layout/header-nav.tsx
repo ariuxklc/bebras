@@ -14,21 +14,11 @@ function isActive(href: string, pathname: string | null) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/**
- * Main menu. On phones it is a native <details> disclosure, so it opens even
- * before JavaScript has loaded.
- */
-function Nav({ pathname }: { pathname: string | null }) {
-  const menu = useRef<HTMLDetailsElement>(null);
-
-  // Close the phone menu after navigating to another page.
-  useEffect(() => {
-    if (menu.current) menu.current.open = false;
-  }, [pathname]);
-
+/** Main menu on laptops and desktops: white words on the brand-blue bar. */
+function DesktopMenu({ pathname }: { pathname: string | null }) {
   return (
-    <nav aria-label="Үндсэн цэс" className="contents">
-      <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+    <nav aria-label="Үндсэн цэс">
+      <ul className="flex items-center gap-0.5 xl:gap-1">
         {siteConfig.nav.map((item) => {
           const active = isActive(item.href, pathname);
           return (
@@ -37,11 +27,9 @@ function Nav({ pathname }: { pathname: string | null }) {
                 href={item.href as Route}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-h-12 items-center rounded-lg px-2.5 font-display text-base font-medium whitespace-nowrap transition-colors xl:px-3 xl:text-[1.0625rem]",
+                  "relative flex min-h-12 items-center rounded-lg px-2.5 font-display text-base font-medium whitespace-nowrap text-paper transition-colors focus-visible:outline-gold xl:px-3 xl:text-[1.0625rem]",
                   "after:absolute after:inset-x-2.5 after:bottom-1 after:h-[3px] after:rounded-full xl:after:inset-x-3",
-                  active
-                    ? "text-sky after:bg-beaver"
-                    : "text-ink hover:bg-mist hover:text-sky",
+                  active ? "bg-paper/10 after:bg-beaver" : "hover:bg-paper/10",
                 )}
               >
                 {item.label}
@@ -50,9 +38,26 @@ function Nav({ pathname }: { pathname: string | null }) {
           );
         })}
       </ul>
+    </nav>
+  );
+}
 
-      <details ref={menu} className="group lg:hidden">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-3 font-display font-medium text-ink ring-1 ring-line ring-inset hover:bg-mist [&::-webkit-details-marker]:hidden">
+/**
+ * Main menu on phones and tablets: a native <details> disclosure, so it opens
+ * even before JavaScript has loaded.
+ */
+function PhoneMenu({ pathname }: { pathname: string | null }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  // Close the menu after navigating to another page.
+  useEffect(() => {
+    if (menu.current) menu.current.open = false;
+  }, [pathname]);
+
+  return (
+    <nav aria-label="Үндсэн цэс" className="lg:hidden">
+      <details ref={menu} className="group">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-xl px-3 font-display font-medium text-sky ring-2 ring-sky ring-inset hover:bg-sky-soft [&::-webkit-details-marker]:hidden">
           <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none">
             <path
               className="group-open:hidden"
@@ -71,7 +76,7 @@ function Nav({ pathname }: { pathname: string | null }) {
           </svg>
           Цэс
         </summary>
-        <ul className="absolute inset-x-0 top-full border-y border-line bg-paper px-5 py-2 shadow-[0_12px_24px_-16px_rgba(24,38,74,0.35)] sm:px-8">
+        <ul className="absolute inset-x-0 top-full border-y border-line bg-paper px-5 py-2 shadow-[0_12px_24px_-16px_rgba(18,59,112,0.35)] sm:px-8">
           {siteConfig.nav.map((item) => {
             const active = isActive(item.href, pathname);
             return (
@@ -82,8 +87,8 @@ function Nav({ pathname }: { pathname: string | null }) {
                   className={cn(
                     "flex min-h-12 items-center rounded-xl border-l-4 px-4 font-display text-lg font-medium",
                     active
-                      ? "border-beaver bg-mist text-sky"
-                      : "border-transparent text-ink hover:bg-mist",
+                      ? "border-beaver bg-sky-soft text-sky"
+                      : "border-transparent text-sky hover:bg-mist",
                   )}
                 >
                   {item.label}
@@ -97,12 +102,19 @@ function Nav({ pathname }: { pathname: string | null }) {
   );
 }
 
-export function HeaderNav() {
-  const pathname = usePathname();
-  return <Nav pathname={pathname} />;
+export function DesktopNav() {
+  return <DesktopMenu pathname={usePathname()} />;
+}
+
+export function PhoneNav() {
+  return <PhoneMenu pathname={usePathname()} />;
 }
 
 /** Shown while the pathname is unknown: the same menu, no active item. */
-export function HeaderNavFallback() {
-  return <Nav pathname={null} />;
+export function DesktopNavFallback() {
+  return <DesktopMenu pathname={null} />;
+}
+
+export function PhoneNavFallback() {
+  return <PhoneMenu pathname={null} />;
 }

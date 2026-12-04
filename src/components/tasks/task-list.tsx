@@ -2,39 +2,41 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { gradeLabel } from "@/content/groups";
+import { anchor, categoryLabel, gradeLabel } from "@/content/groups";
 import { difficultyLabel, tasksByGroup } from "@/content/tasks";
 import { cn } from "@/lib/utils";
 
-/** All example tasks, grouped by grade. Grades are always in view. */
+/**
+ * All example tasks, grouped by grade: a white card per category, headed in
+ * the category's pale colour. Grades are always in view.
+ */
 export function TaskList() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {tasksByGroup().map(({ group, tasks }) => (
         <section
           key={group.id}
-          id={group.id}
-          aria-labelledby={`${group.id}-title`}
-          className="scroll-mt-6"
+          id={anchor(group)}
+          aria-labelledby={`${anchor(group)}-title`}
+          className={cn(
+            "scroll-mt-6 overflow-hidden rounded-2xl border-2",
+            group.edge,
+          )}
         >
           <h2
-            id={`${group.id}-title`}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1"
+            id={`${anchor(group)}-title`}
+            className={cn(
+              "flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 py-3 text-[1.5rem] font-bold",
+              group.tone,
+            )}
           >
-            <span
-              className={cn(
-                "inline-flex min-h-10 items-center rounded-full px-4 text-[1.375rem] font-semibold",
-                group.tone,
-              )}
-            >
-              {gradeLabel(group)}
-            </span>
-            <span className="text-lg font-medium text-ink-soft">
-              {group.name}, {group.ages}
+            {gradeLabel(group)}
+            <span className="font-display text-lg font-medium text-ink">
+              {categoryLabel(group)}
             </span>
           </h2>
 
-          <ul className="mt-3 divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line bg-paper px-3">
             {tasks.map((task) => (
               <li key={task.slug}>
                 <Link

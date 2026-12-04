@@ -18,7 +18,7 @@ export async function generateMetadata({
   const group = getGroup(task.group);
   return {
     title: task.title,
-    description: `Бебрас бодлого, ${gradeLabel(group)} (${group.name}). Монгол орчуулга, хариулт ба тайлбартай.`,
+    description: `Бебрасын жишээ бодлого, ${gradeLabel(group)}. Зөв хариулт, бодолт, тайлбартай.`,
   };
 }
 

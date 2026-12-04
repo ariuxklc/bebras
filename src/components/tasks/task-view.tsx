@@ -7,12 +7,12 @@ import {
   type ReactNode,
 } from "react";
 
-import { GradeStripe } from "@/components/section/page-band";
+import { AnswerChoices, type Choice } from "@/components/tasks/answer-choices";
 import { Container } from "@/components/ui/container";
 import { Disclosure } from "@/components/ui/disclosure";
 import { GradeChip, Tag } from "@/components/ui/grade-chip";
 import { attribution } from "@/content/attribution";
-import { getGroup, gradeLabel } from "@/content/groups";
+import { anchor, getGroup, gradeLabel } from "@/content/groups";
 import { difficultyLabel, type Task, tasks, topicLabel } from "@/content/tasks";
 import { cn } from "@/lib/utils";
 
@@ -30,11 +30,13 @@ const worksheet = cn(
 );
 
 /**
- * A full task page: story, question, options, and a closed answer box.
+ * A full task page: story, question, choices to pick and check, and a closed
+ * box with the answer and its explanation.
  *
  * On laptop and desktop screens the story, pictures and question sit in two
  * columns under a slim title band, so the whole task is on screen when the
- * page opens. Phones keep one column, in reading order.
+ * page opens. Phones keep one column, in reading order. The band wears the
+ * task's category colour: warm for the youngest grades (BR03).
  */
 export function TaskView({ task }: { task: Task }) {
   const group = getGroup(task.group);
@@ -44,7 +46,7 @@ export function TaskView({ task }: { task: Task }) {
 
   return (
     <article>
-      <div className="bg-sky-pale">
+      <div className={cn("border-b-2", group.tone, group.edge)}>
         <Container className="py-4 sm:py-5">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <nav aria-label="Зам" className="text-base">
@@ -52,16 +54,16 @@ export function TaskView({ task }: { task: Task }) {
                 <li>
                   <Link
                     href="/tasks"
-                    className="underline underline-offset-4 hover:text-sky"
+                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sky lg:min-h-0"
                   >
-                    Бодлого
+                    Жишээ бодлого
                   </Link>
                 </li>
                 <li aria-hidden>/</li>
                 <li>
                   <Link
-                    href={`/tasks#${group.id}`}
-                    className="underline underline-offset-4 hover:text-sky"
+                    href={`/tasks#${anchor(group)}`}
+                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sky lg:min-h-0"
                   >
                     {gradeLabel(group)}
                   </Link>
@@ -69,18 +71,17 @@ export function TaskView({ task }: { task: Task }) {
               </ol>
             </nav>
             <div className="flex flex-wrap items-center gap-2">
-              <GradeChip group={group} showName />
-              <Tag>Хүндрэл: {difficultyLabel[task.difficulty]}</Tag>
+              <GradeChip group={group} showCategory />
+              <Tag>Түвшин: {difficultyLabel[task.difficulty]}</Tag>
               {task.topics?.map((code) => (
                 <Tag key={code}>{topicLabel[code]}</Tag>
               ))}
             </div>
           </div>
-          <h1 className="mt-2 text-[clamp(1.75rem,3.4vw,2.25rem)] font-semibold tracking-tight">
+          <h1 className="mt-1 text-[clamp(1.75rem,3.4vw,2.25rem)] font-semibold tracking-tight">
             {task.title}
           </h1>
         </Container>
-        <GradeStripe />
       </div>
 
       <Container className="pt-6">
@@ -98,7 +99,7 @@ export function TaskView({ task }: { task: Task }) {
 
         <Disclosure
           tone="gold"
-          summary="Хариулт ба тайлбарыг харах"
+          summary="Яагаад ийм хариу гарсан бэ?"
           className="mt-8 max-w-[44rem]"
         >
           <div className="prose-mn">
@@ -209,11 +210,31 @@ function SplitWorksheet({ task, right }: { task: Task; right: number[] }) {
   );
 }
 
-/** The question with its answer choices, as words or as pictures. */
+/**
+ * The question, then its answer choices (words or pictures) to pick and check.
+ * A task without choices, where the answer is written out, shows the question
+ * only; its answer is in the box below.
+ */
 function Question({ task, className }: { task: Task; className?: string }) {
   const shortOptions = task.options?.every(
     (o) => plainText(o.content).length <= 24,
   );
+  const pictures = Boolean(task.optionPictures);
+  const choices: Choice[] | undefined = task.optionPictures
+    ? task.optionPictures.map(({ key, image }) => ({
+        key,
+        content: (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(min-width: 640px) 160px, 45vw"
+            className="h-auto w-full max-w-[12rem]"
+          />
+        ),
+      }))
+    : task.options;
 
   return (
     <section
@@ -223,53 +244,22 @@ function Question({ task, className }: { task: Task; className?: string }) {
         className,
       )}
     >
-      <h2
-        id="question"
-        className="text-[1.25rem] leading-snug font-semibold sm:text-[1.375rem] lg:text-[1.25rem]"
-      >
+      <h2 id="question" className="text-[1.5rem] leading-snug font-semibold">
         {task.question}
       </h2>
 
-      {task.options && (
-        <ol
-          className={cn(
-            "mt-4 grid gap-3 lg:mt-3 lg:gap-2.5",
-            shortOptions && "sm:grid-cols-2",
-          )}
-        >
-          {task.options.map((option) => (
-            <li key={option.key} className="flex items-start gap-4 lg:gap-3">
-              <OptionKey>{option.key}</OptionKey>
-              <span className="min-w-0 pt-1 [overflow-wrap:anywhere] lg:[&_code]:text-[0.8em]">
-                {option.content}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {task.optionPictures && (
-        <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:mt-3">
-          {task.optionPictures.map(({ key, image }) => (
-            <li
-              key={key}
-              className="flex items-center justify-center rounded-xl border border-line bg-paper p-2"
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                sizes="(min-width: 640px) 160px, 45vw"
-                className="h-auto w-full max-w-[12rem]"
-              />
-            </li>
-          ))}
-        </ol>
+      {choices && task.answer.key && (
+        <AnswerChoices
+          choices={choices}
+          correct={task.answer.key}
+          pictures={pictures}
+          twoColumns={shortOptions}
+        />
       )}
     </section>
   );
 }
+
 /** The visible text of an answer option, to tell short options from long. */
 function plainText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -278,14 +268,6 @@ function plainText(node: ReactNode): string {
     return plainText(node.props.children);
   }
   return "";
-}
-
-function OptionKey({ children }: { children: string }) {
-  return (
-    <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink font-display text-base font-semibold">
-      {children}
-    </span>
-  );
 }
 
 function Neighbour({

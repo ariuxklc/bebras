@@ -3,10 +3,8 @@
  * community. Empty fields are not shown.
  */
 export const contact: {
-  /** Organisation name in Mongolian (our rendering of the English name). */
+  /** Organisation name in Mongolian. */
   organizerMn: string;
-  /** Organisation name as the Bebras community lists it. */
-  organizerEn: string;
   /** Contact person, in Mongolian order (patronymic, then given name). */
   person?: string;
   email?: string;
@@ -14,6 +12,5 @@ export const contact: {
   address?: string;
 } = {
   organizerMn: "«Сорил» тестийн төв",
-  organizerEn: "Mongolian “SORIL” Testing Center",
-  phone: "11350927",
+  phone: "11-350927",
 };

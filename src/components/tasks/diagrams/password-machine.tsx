@@ -112,7 +112,7 @@ export function PasswordMachine() {
       aria-labelledby="pw-title pw-desc"
       className="h-auto w-full min-w-[34rem]"
     >
-      <title id="pw-title">Нууц үгийн машин</title>
+      <title id="pw-title">Нууц үг шалгах автомат</title>
       <desc id="pw-desc">
         Эхлэлийн төлөвт цифрийн гогцоо бий. Эхлэлээс том үсгээр дээд төлөв рүү,
         жижиг үсгээр доод төлөв рүү шилжинэ. Дээд төлөвт жижиг үсгийн гогцоо
@@ -226,7 +226,7 @@ export function PasswordRules() {
       <svg
         viewBox="0 0 260 120"
         role="img"
-        aria-label="Ирмэг: a-z тэмдэгтэй, нэг төлөвөөс нөгөө рүү очих сум"
+        aria-label="Сум: a-z тэмдэгтэй, нэг төлөвөөс нөгөө рүү шилжинэ"
         className="h-auto w-full max-w-[16rem] lg:max-w-[11.5rem]"
       >
         <defs>

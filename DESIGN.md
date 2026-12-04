@@ -6,10 +6,10 @@ this before adding a page, a component or copy.
 ## 1. What the site is for
 
 Bebras is the International Challenge on Informatics and Computational Thinking.
-In Mongolia it is called **Бебрас олон улсын компьютерийн ухааны сорилго** (the
-name chosen by the organisers; `siteConfig.fullName`). Mongolia is a provisional
-member of the Bebras community; its national organiser (NBO) is the Mongolian
-“SORIL” Testing Center. There is no national site yet, so this is the first one.
+The site is **Бебрас Монгол**; the challenge is described as **Компьютерын
+ухааны олон улсын сорилго** (`siteConfig.shortName`, `siteConfig.tagline`).
+Mongolia takes part from 2026; the national organiser (NBO) is «Сорил» тестийн
+төв. There is no national site yet, so this is the first one.
 
 Two audiences, in this order:
 
@@ -34,6 +34,16 @@ Mongolian, and tell people how to get in touch.
   they matter. Nothing hides a grade behind a tap.
 - "Don't throw tasks at the user." Tasks live in their own section (Бодлого). The
   home page only shows small pictures that lead there.
+
+**Organiser's revision (2026-12-04).** Four documents set the current text and
+look: BEBRAS-WP1.1-BR03 (brand colours, Noto Sans), WP1.2 (page-by-page content
+matrix), WP2.1 (terminology, child-friendly phrases) and WP3.1 (task fixes).
+Mongolian information comes first; rules, numbers and awards that the organiser
+has not approved are not published (see §11). International history, weeks and
+statistics were cut to one sentence each. Two of the documents (BR03's interface
+table and acceptance check, WP2.1's child-friendly lines) ask for right/wrong
+answer states, so tasks now have choices to pick and a «Хариултаа шалгаарай»
+button. This reverses the 2026-11-30 decision to drop tap-to-answer.
 
 **kangaroo.mn (the structural model).** Top navigation of plain Mongolian words
 (Нүүр, Бидний тухай, Агуулга, Бодлого, Холбоо барих). Each section page has a column
@@ -70,39 +80,42 @@ them; keep to one level of disclosure; label each one with what is inside.
 
 1. **One topic per page.** Title, one-sentence lead, then the content. If a page
    needs more than about three screens, split it into a sub-page.
-2. **Grades are always visible.** A grade chip (colour + "5–6-р анги") appears on
-   every task, task list and category row.
-3. **Calm surfaces, one warm accent.** White paper, cool mist bands, thin lines.
-   Beaver orange is the only warm accent in the interface chrome.
-4. **The grade colours are the one bold element.** Six colours run warm to cool,
-   youngest to oldest (sun, beaver, flag red, plum, flag blue, night). They are a
-   code, used the same way everywhere, never as decoration.
+2. **Grades are always visible.** A grade chip (colour + «5–6 дугаар анги»)
+   appears on every task, task list and category row.
+3. **Calm surfaces, brand blue, one warm accent.** About 70% neutral, 20% blue,
+   10% accent (BR03). Orange is the only warm accent in the interface chrome.
+4. **Each category has its pale colour (BR03).** Six pale fills, warm for the
+   youngest grades, with a darker edge of the same hue. They are a code, used the
+   same way everywhere, and the grade is always written on them.
 5. **Playfulness comes from the Bebras world, not the chrome.** The beaver
    illustrations and task pictures carry the fun. Buttons, borders and layout stay
    quiet.
-6. **Only native interactions.** Links, a mobile menu, and `<details>`
-   disclosures for answers and FAQs. No games, no animation on load.
+6. **Few, plain interactions.** Links, a mobile menu, `<details>` disclosures
+   for explanations and FAQs, and on task pages radio choices with one check
+   button. No games, no animation on load.
 7. **Readable first.** 18 px body text, lines under 68 characters, short Mongolian
    sentences, generous spacing.
 
 ## 4. Information architecture
 
-| Top menu       | Route       | Sub-pages (left tabs)                                                                                                                          |
-| -------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Нүүр           | `/`         | none                                                                                                                                           |
-| Бидний тухай   | `/about`    | Бебрас гэж юу вэ? · Түүх `/about/history` · Бодлогыг хэрхэн зохиодог вэ? `/about/community`                                                    |
-| Агуулга        | `/contest`  | Ангилал · Сорилгын бүтэц `/contest/format` · Дүгнэх аргачлал `/contest/scoring` · Шагнал `/contest/awards` · Сэдвийн агуулга `/contest/topics` |
-| Бодлого        | `/tasks`    | Жишээ бодлого · Бебрас бодлого гэж юу вэ? `/tasks/about`; each task at `/tasks/[slug]`                                                         |
-| Бүртгэл        | `/register` | none (registration opens on the contest system; the page only says whether it is open)                                                         |
-| Асуулт хариулт | `/faq`      | none                                                                                                                                           |
-| Холбоо барих   | `/contact`  | none                                                                                                                                           |
+| Top menu        | Route       | Sub-pages (left tabs)                                                                                                                                          |
+| --------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Нүүр            | `/`         | none                                                                                                                                                           |
+| Бебрасын тухай  | `/about`    | Бебрас гэж юу вэ? · Монголын Бебрасын түүх `/about/history` · Бебрасын бодлогын онцлог `/about/community`                                                      |
+| Сорилгын бүтэц  | `/contest`  | Ангилал · Сорилгын бүтэц `/contest/format` · Үнэлгээний аргачлал `/contest/scoring` · Шагнал, урамшуулал `/contest/awards` · Сэдвийн агуулга `/contest/topics` |
+| Жишээ бодлого   | `/tasks`    | Жишээ бодлого · Бебрасын бодлого гэж юу вэ? `/tasks/about`; each task at `/tasks/[slug]`                                                                       |
+| Бүртгэл         | `/register` | none (where today falls in the schedule, and the dates)                                                                                                        |
+| Түгээмэл асуулт | `/faq`      | none                                                                                                                                                           |
+| Холбоо барих    | `/contact`  | none                                                                                                                                                           |
 
-The home page is a short index of the site: hero scene (its main button is
-«Бүртгүүлэх»), grade ladder, a two-sentence "what is Bebras", six small task
-pictures (one per group, as on bebras.org), the next Bebras week, and a line for
-parents. Registration comes from `src/config/registration.ts`: with a URL set,
-the hero button and the Бүртгэл page go straight to it; without one, the button
-opens the Бүртгэл page.
+The home page follows BR03's layout A: hero with the slogan «Сэтгэж суръя.
+Сонирхож нээе.», an orange «Бүртгүүлэх» and a blue «Жишээ бодлого» button; the
+six category cards; "what is Bebras" (WP1.2 H-05, H-06); «Бебрас хүүхдэд ямар ач
+холбогдолтой вэ?» with six benefits on the warm background (WP2.1 §5); six small
+task pictures (one per category); the schedule; and a line for parents and
+guardians. The schedule lives in `src/config/registration.ts` as
+numbers (year, month, days); every page builds its dates from there. With a
+registration URL set, the hero button and the Бүртгэл page go straight to it.
 
 kangaroo.mn was only a structural reference. The site never names or compares
 itself with Kangaroo.
@@ -111,44 +124,56 @@ itself with Kangaroo.
 
 ### Colour
 
-| Token      | Hex       | Use                                                       |
-| ---------- | --------- | --------------------------------------------------------- |
-| `paper`    | `#FFFFFF` | Page background                                           |
-| `mist`     | `#F2F6FB` | Sidebars, task chips, quiet panels                        |
-| `sky-pale` | `#E4EEFB` | Home hero and page title bands (the sky)                  |
-| `line`     | `#DCE5F0` | Borders, dividers                                         |
-| `ink`      | `#18264A` | Body text, headings                                       |
-| `ink-soft` | `#4D5B7C` | Secondary text                                            |
-| `sky`      | `#0B4AA2` | Links, active navigation (from the flag blue in the logo) |
-| `beaver`   | `#F2711C` | The warm accent: primary buttons, active markers          |
-| `gold`     | `#FDC302` | The hero sun; answer box (with `gold-soft #FFF6D6` fills) |
-| `bark`     | `#3B1A08` | Footer (the beaver's dark brown)                          |
+From BEBRAS-WP1.1-BR03. The brand values are CSS variables (`--bebras-primary`
+and so on) in `globals.css`; the Tailwind tokens below point at them or mix
+them (`color-mix`), so the site has no colour of its own.
 
-All text pairs meet WCAG AA. Orange buttons use ink text, never white.
+| Token       | Hex                 | BR03 role                         | Use                                           |
+| ----------- | ------------------- | --------------------------------- | --------------------------------------------- |
+| `paper`     | `#FFFFFF`           | surface                           | Page background, cards                        |
+| `sky-pale`  | `#EAF2FC`           | blue section background           | Home hero, title bands, active tab            |
+| `mist`      | bg-blue 50% + white | (mix)                             | Quiet panels, chips, hovers                   |
+| `line`      | primary 14% + white | (mix)                             | Borders, dividers                             |
+| `ink`       | `#243247`           | body text                         | Body text                                     |
+| `ink-soft`  | text 82% + white    | (mix)                             | Secondary text                                |
+| `sky`       | `#123B70`           | primary                           | Headings, menu, buttons, links, footer, focus |
+| `beaver`    | `#F47C20`           | accent                            | «Бүртгүүлэх» button, active markers, bullets  |
+| `gold`      | `#FFCB47`           | secondary                         | The hero sun, marks                           |
+| `gold-soft` | `#FFF3E3`           | warm background (children's area) | Answer box, registration status, benefits     |
+| `success`   | `#27834A`           | success                           | «Зөв бодлоо!» (white text, tick icon)         |
+| `error`     | `#C62828`           | error                             | «Дахин бодоод үзээрэй.» (white text, cross)   |
 
-**Grade colours** (category code). Text colour in brackets.
+All text pairs meet WCAG AA. Orange never carries white text (2.7:1); it takes
+ink (4.8:1). Buttons: primary is blue with white text; accent is orange with ink
+text (used for «Бүртгүүлэх»); secondary is white with a blue border and blue
+text. Right/wrong use solid green or red with white text (4.7:1, 5.6:1), so the
+green state never looks like the pale green of category IV.
 
-| Group       | Grades | Colour                                                 |
-| ----------- | ------ | ------------------------------------------------------ |
-| Pre-Primary | 1–2    | `#F6B300` sun (ink)                                    |
-| Primary     | 3–4    | `#F2711C` beaver (ink)                                 |
-| Benjamins   | 5–6    | `#D9352C` flag red (white)                             |
-| Cadets      | 7–8    | `#8E3B8F` plum, between flag red and flag blue (white) |
-| Juniors     | 9–10   | `#1D5BB8` flag blue (white)                            |
-| Seniors     | 11–12  | `#18264A` night (white)                                |
+**Category colours** (BR03 «Ангийн зургаан ангилал»). Fill with `sky` text, and
+an edge mixed from the fill and a brand colour so cards and chips keep their
+outline on white and on the pale blue bands. The grade is always written on them.
+
+| Category | Grades | Fill      |
+| -------- | ------ | --------- |
+| I        | 1–2    | `#FFF3E3` |
+| II       | 3–4    | `#FFF0BF` |
+| III      | 5–6    | `#EAF2FC` |
+| IV       | 7–8    | `#DCEFE9` |
+| V        | 9–10   | `#E9E5F5` |
+| VI       | 11–12  | `#E1E8F2` |
+
+Task pages take their category's fill for the title band, so the youngest grades
+get the warm background BR03 recommends for the lower-grade task area.
 
 ### Type
 
-- **Rubik** (600/700) for headings, navigation and grade numbers. Slightly rounded,
-  sturdy, full Mongolian Cyrillic.
-- **Andika** (400/700) for body text. SIL designed it for beginning readers, with
-  unambiguous letter shapes, and it covers Mongolian Cyrillic.
-- Both load `cyrillic` and `cyrillic-ext` subsets: Ө and Ү are in cyrillic-ext.
-- Why not the first preview's fonts: Unbounded is very wide, and long Mongolian
-  words made headings wrap and feel heavy. Nunito, Fredoka and Baloo are the usual
-  "kids site" picks (Fredoka and Baloo 2 also lack Mongolian letters).
-- Scale: 15 · 18 (body) · 22 · 28 · 36 · 44–56 (home headline). Body line height
-  1.65, headings 1.15. Sentence case everywhere. No all-caps labels.
+- **Noto Sans** for everything (BR03), loaded with `cyrillic` and
+  `cyrillic-ext`: Ө and Ү are in cyrillic-ext.
+- Body 18 px (BR03: 16–18; 16 px inside task pages on laptops). Every heading
+  is 24–40 px in `sky`, page titles at most 40 px. Body line height 1.65, headings 1.15. Sentence case everywhere. No
+  all-caps labels.
+- Before the organiser's revision the site used Rubik for headings and Andika
+  for body text.
 
 ### Layout
 
@@ -167,15 +192,16 @@ All text pairs meet WCAG AA. Orange buttons use ink text, never white.
 - No background textures. The first version used squared notebook paper; it was
   judged too bland and removed on 2026-11-30.
 - The home hero ends in a rolling white hill (the steppe) that the beaver stands
-  on. Title bands end in a 6 px stripe of the six grade colours.
+  on. Title bands are plain pale blue (the grade-colour stripe was removed with
+  the bold grade colours).
 
 ### Imagery
 
 - The Mongolian Bebras logo (beaver with the flag) stands at the centre of the
   hero scene, in front of a gold sun (the soyombo gold of the flag) with a white
   glow. Six example tasks orbit the sun on a dotted path as round stickers, one
-  per grade, each ringed in its grade colour (warm to cool, left to right) and
-  linking to its task. A speech bubble says «Сайн уу! Хамт бодъё!». The logo is
+  per grade, each filled with its category colour and ringed in its edge colour,
+  and linking to its task. A speech bubble says «Хамтдаа бодлого бодъё!». The logo is
   only 333 × 300 px, so it is never shown wider than that.
 - The beaver illustrations from bebras.org/home illustrate the About and Агуулга
   pages at their natural size (160–230 px).
@@ -193,48 +219,63 @@ All text pairs meet WCAG AA. Orange buttons use ink text, never white.
 
 ## 6. Components
 
-| Component    | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header       | Logo + wordmark left, six menu items right. Active item: `sky` text and a 3 px `beaver` bar. Phones: "Цэс" button opens a vertical list.                                                                                                                                                                                                                                                                                                                    |
-| Hero scene   | Sun, glow, dotted orbit, six grade-ringed task stickers, speech bubble, beaver on the hill. Percent-positioned in a square box so it scales to phones.                                                                                                                                                                                                                                                                                                      |
-| Title band   | Pale sky, page title (Rubik 36–44), one-sentence lead, grade-colour stripe at the bottom.                                                                                                                                                                                                                                                                                                                                                                   |
-| Section nav  | Vertical list in `mist`; active item has a `beaver` left bar and bold text. Pills on phones.                                                                                                                                                                                                                                                                                                                                                                |
-| Grade chip   | Rounded pill in the grade colour: "5–6-р анги". Optional international name beside it, in `ink-soft`.                                                                                                                                                                                                                                                                                                                                                       |
-| Task chip    | A link to a task as a 44 px pill: picture, title and grade chip (the grade is left out only where the row already states it).                                                                                                                                                                                                                                                                                                                               |
-| Grade ladder | Six coloured blocks in one row (3 × 2 on phones) with big grade numbers, ages and names. Each links to that group's tasks.                                                                                                                                                                                                                                                                                                                                  |
-| Task list    | Grouped by grade; each group heading shows the chip, ages and name. Rows: 110 px picture, title, difficulty. No shadows.                                                                                                                                                                                                                                                                                                                                    |
-| Task page    | Slim band: breadcrumb and chips (grade, difficulty, topics) on one row, title below. On laptops and desktops the whole task fits on the first screen: story, pictures and question in two columns, 16 px text, pictures capped to the screen height, short options 2 × 2. A task's `layout` can pin pictures to the right column and set its own picture cap. Phones keep one column. Then a closed "Хариулт ба тайлбар" disclosure and previous/next task. |
-| Disclosure   | Native `<details>`. Summary in Rubik with a chevron; body indented on a `mist` or `gold-soft` panel.                                                                                                                                                                                                                                                                                                                                                        |
-| Timeline     | Real sequence (years), so years are shown as markers.                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Footer       | `bark` background, short description, links to bebras.org, licence note.                                                                                                                                                                                                                                                                                                                                                                                    |
+| Component      | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header         | Logo + wordmark on white (the logo is never put on blue), then the menu on a `sky` bar with white words; active item has a 3 px `beaver` bar. Phones: "Цэс" button opens a vertical list.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Hero scene     | Sun, glow, dotted orbit, six task stickers in their category colours, speech bubble, beaver on the hill. Percent-positioned in a square box so it scales to phones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Title band     | Pale blue, page title (30–40 px), one-sentence lead.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Section nav    | Vertical list in `mist`; active item has a `beaver` left bar and bold text. Pills on phones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Grade chip     | Rounded pill in the category fill with its edge: «5–6 дугаар анги». Optionally the category («III ангилал») beside it, in `ink-soft`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Task chip      | A link to a task as a 44 px pill: picture, title and grade chip (the grade is left out only where the row already states it).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Category cards | Six cards in the category fills (one column on phones, 3 × 2 on desktops): category numeral, the grade in bold, «Жишээ бодлого». On the home page they lead to each grade's tasks; on the task list, under «Чи хэддүгээр ангид сурдаг вэ?», they jump down to it.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Benefits       | «Бебрас хүүхдэд ямар ач холбогдолтой вэ?»: six white tiles with line icons on `gold-soft`, closing with «Бодлого бүр — шинэ нээлт».                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Task list      | A white card per grade, headed in the category fill (grade and category). Rows: picture, title, level. No shadows.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Task page      | Slim band: breadcrumb and chips (grade, difficulty, topics) on one row, title below. On laptops and desktops the whole task fits on the first screen: story, pictures and question in two columns, 16 px text, pictures capped to the screen height, short options 2 × 2. A task's `layout` can pin pictures to the right column and set its own picture cap. Phones keep one column. Under the question: «Аль нь зөв хариулт вэ?», radio choices (44 px on phones), «Хариултаа шалгаарай» → «Зөв бодлоо!» or «Дахин бодоод үзээрэй.». Then a closed «Яагаад ийм хариу гарсан бэ?» disclosure (right answer, explanation, «Нэмэлт тайлбар») and previous/next task. |
+| Disclosure     | Native `<details>`. Summary in bold with a chevron; body indented on a `mist` or `gold-soft` panel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Timeline       | Real sequence (years), so years are shown as markers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Footer         | `sky` background, «Бебрас Монгол», organiser, «Олон улсын Бебрас: bebras.org», licence note.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## 7. Words
 
 - Write for a 10-year-old; parents will understand it too. One idea per sentence.
-- Plain verbs, sentence case, no exclamation marks.
-- Name things the way kangaroo.mn and Mongolian schools do.
+- Plain verbs, sentence case. Child-facing lines use WP2.1 §2: «Чи хэддүгээр
+  ангид сурдаг вэ?», «Хамтдаа бодлого бодъё!», «Аль нь зөв хариулт вэ?»,
+  «Хариултаа шалгаарай», «Зөв бодлоо!», «Дахин бодоод үзээрэй.», «Дараагийн
+  бодлого», «Яагаад ийм хариу гарсан бэ?», «Өөрийгөө сориорой!».
+- Ordinals: «дугаар» after most numbers, «дүгээр» after 1, 4, 9 (3 дугаар анги,
+  4 дүгээр анги, 12 дугаар сар). `src/lib/mn.ts` picks the suffix.
 
-| English                        | Mongolian on this site                         |
-| ------------------------------ | ---------------------------------------------- |
-| Bebras challenge               | Бебрас сорилго                                 |
-| computational thinking         | тооцоолох сэтгэлгээ                            |
-| informatics / computer science | информатик / компьютерийн ухаан                |
-| task                           | бодлого                                        |
-| age group                      | ангилал                                        |
-| grade                          | анги                                           |
-| easy / medium / hard           | хөнгөн / дунд / хүнд                           |
-| answer / explanation           | хариулт / тайлбар                              |
-| It's informatics               | Нэмэлт тайлбар (last part of each explanation) |
-| abstraction                    | хийсвэрлэл                                     |
-| algorithmic thinking           | алгоритмын сэтгэлгээ                           |
-| decomposition                  | задлан хуваах                                  |
-| evaluation                     | үнэлэх                                         |
-| pattern recognition            | зүй тогтол таних                               |
-| full / provisional member      | жинхэнэ / түр гишүүн                           |
-| certificate                    | сертификат                                     |
+Terms from WP2.1 and WP1.2:
 
-International group names (Pre-Primary, Benjamins, Cadets…) stay in Latin
-letters, as kangaroo.mn does with Ecolier and Benjamin.
+| English                       | Mongolian on this site                         |
+| ----------------------------- | ---------------------------------------------- |
+| Bebras challenge              | Бебрасын сорилго                               |
+| participant                   | сорилгод оролцогч                              |
+| computer science              | компьютерын ухаан                              |
+| computational thinking        | тооцоолох сэтгэлгээ                            |
+| program / programming         | программ / программчлал                        |
+| task                          | бодлого                                        |
+| category                      | ангилал (by grade, never by age)               |
+| grade                         | анги                                           |
+| difficulty                    | бодлогын түвшин: хялбар / дунд / хүнд          |
+| right answer                  | зөв хариулт                                    |
+| solution and explanation      | бодолт, тайлбар                                |
+| It's informatics              | Нэмэлт тайлбар (last part of each explanation) |
+| scoring                       | үнэлгээний аргачлал; оноо тооцох аргачлал      |
+| results                       | сорилгын дүн                                   |
+| online registration / contest | цахим бүртгэл / цахим сорилго                  |
+| certificate                   | батламж                                        |
+| beaver's                      | минжийн                                        |
+| planet                        | гараг                                          |
+| decomposition                 | задлан шинжлэх                                 |
+| algorithmic thinking          | алгоритмын сэтгэлгээ                           |
+| pattern recognition           | зүй тогтол таних                               |
+| generalisation                | ерөнхийлөх                                     |
+| abstraction                   | хийсвэрлэх                                     |
+| evaluation                    | үнэлэх                                         |
+
+No international group names (Pre-Primary, Benjamins…) and no age ranges: the
+categories are I–VI with their grades.
 
 ## 8. Things we avoid
 
@@ -244,13 +285,16 @@ letters, as kangaroo.mn does with Ecolier and Benjamin.
 - Stat rows of big numbers (facts are written as sentences).
 - Numbered markers on things that are not a sequence.
 - Entrance animations, confetti, sound.
-- Hiding grades, answers that reveal themselves, anything that grades the child.
+- Hiding grades, answers that reveal themselves, scores or rankings of the child.
 
 ## 9. Accessibility floor
 
 - Semantic landmarks, one `h1` per page, headings in order.
 - Visible focus ring (3 px `sky`, 3 px offset) on every interactive element.
-- Touch targets at least 44 px.
+- Right and wrong are never shown by colour alone: green or red comes with an
+  icon and words.
+- Touch targets at least 44 × 44 px on phones (BR03). Answer rows are tighter on
+  laptops, where a mouse is used.
 - Every task picture has Mongolian alt text that describes what matters for the
   task. Redrawn diagrams are SVG with `role="img"` and a title.
 - Colour is never the only signal: grade chips always include the grade text.
@@ -269,20 +313,22 @@ letters, as kangaroo.mn does with Ecolier and Benjamin.
 
 ## 11. Open items
 
-- The national organiser is known (Mongolian “SORIL” Testing Center, from the
-  Bebras community list). The contact page shows its phone, 11350927; by choice
-  it shows no e-mail and no contact person. Contact details live in
-  `src/config/contact.ts`.
-- Mongolia takes part from 2026, with 18 tasks per contest. The 2026 dates are
-  set in `src/config/registration.ts`: registration 12-р сарын 3–11, the
-  contest 12-р сарын 19–20. The home page, Бүртгэл, the FAQ and Сорилгын бүтэц
-  read them from there. The registration link, time and where children solve
-  are still to come: the FAQ answer «Хаана, юугаар бодох вэ?» is left blank for
-  the organising committee, and the question stays hidden until it has one.
-- Scoring is decided: Mongolia uses bebras.org's second system (6 / 9 / 12
-  points; a wrong answer loses a third of the task's points; no starting score).
-- «Сорил» тестийн төв is our Mongolian rendering of the organiser's English
-  name.
+The organiser still has to confirm (WP1.2, MN-01…MN-14): right to take part,
+official name, categories, registration and contest dates, number of tasks,
+duration, scoring, awards and certificates, fee, format and place,
+registration link, how results are announced, phone and e-mail.
+
+- Hidden until approved: the points table and worked example on
+  `/contest/scoring` (`rules.scoringApproved` in `src/config/rules.ts`; the
+  6 / 9 / 12 system is kept there), and FAQ answers for place, fee and results
+  (questions without an answer stay hidden).
+- Shown with organiser text: the 2026 schedule (registration 12 дугаар сарын
+  3–11, contest 19–20), the six categories, «Сорил» тестийн төв, 11-350927.
+- Registration has no link yet: pupils register through their school and
+  teacher. Set `registration.url` when there is one.
+- Privacy policy (WP1.2, C-03) at `/privacy`, linked from the footer. It only
+  states how the site works; the organiser should approve the wording.
+- Hidden until approved: the awards block on `/about` (`rules.awardsApproved`).
 - A Mongolian-speaking teacher should review all translations.
 
 ## 12. Development notes

@@ -44,7 +44,7 @@ function Chevron() {
     <svg
       aria-hidden
       viewBox="0 0 20 20"
-      className="size-5 shrink-0 text-beaver-dark transition-transform duration-150 group-open:rotate-90"
+      className="size-5 shrink-0 text-sky transition-transform duration-150 group-open:rotate-90"
       fill="none"
     >
       <path

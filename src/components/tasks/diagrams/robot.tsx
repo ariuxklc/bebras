@@ -89,7 +89,7 @@ const routes: { key: string; result: string; levels: Level[] }[] = [
   {
     key: "A",
     result:
-      "Хамгийн доод давхарт хүрэхгүй. Сүүлийн хоёр Б тушаал бөмбөлгийг хүрээнээс гаргах тул үл тоомсорлогдоно.",
+      "Хамгийн доод давхарт хүрэхгүй. Сүүлийн хоёр Б заавар роботыг хүрээнээс гаргах тул биелэгдэхгүй.",
     levels: [
       [f(), f(), f("З"), h],
       [f(), f(), h, f("Б")],
@@ -129,6 +129,14 @@ const routes: { key: string; result: string; levels: Level[] }[] = [
   },
 ];
 
+/** Captions under the four grids, top level first. */
+const levelNames = [
+  "1 дүгээр давхар",
+  "2 дугаар давхар",
+  "3 дугаар давхар",
+  "Доод давхар",
+];
+
 function Grid({ level }: { level: Level }) {
   return (
     <div className="grid w-fit grid-cols-2 border-2 border-ink">
@@ -145,7 +153,7 @@ function Grid({ level }: { level: Level }) {
           {cell.end ? (
             <span
               role="img"
-              aria-label="бөмбөлөг энд зогсоно"
+              aria-label="робот энд зогсоно"
               className="size-4 rounded-full border-2 border-ink bg-gold sm:size-5"
             />
           ) : (
@@ -170,7 +178,7 @@ export function RobotSolution() {
               <div key={i}>
                 <Grid level={level} />
                 <p className="mt-1 text-xs text-ink-soft sm:text-sm">
-                  {i === 3 ? "Доод давхар" : `${i + 1}-р давхар`}
+                  {levelNames[i]}
                 </p>
               </div>
             ))}
@@ -182,10 +190,10 @@ export function RobotSolution() {
         <li>
           Саарал нүд бол шал, цагаан нүд (*) бол нүх, улаан нүд бол зорилго.
         </li>
-        <li>Үсэг бол бөмбөлөг тухайн нүднээс гүйцэтгэсэн тушаал.</li>
+        <li>Үсэг бол робот тухайн нүднээс гүйцэтгэсэн заавар.</li>
         <li className="flex items-center gap-2">
           <span className="inline-block size-4 rounded-full border-2 border-ink bg-gold" />
-          Бөмбөлөг зогссон нүд.
+          Робот зогссон нүд.
         </li>
       </ul>
     </div>

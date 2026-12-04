@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const link of section.links) paths.add(link.href);
   }
   for (const task of tasks) paths.add(`/tasks/${task.slug}`);
+  paths.add("/privacy");
 
   return [...paths].map((path) => ({
     url: new URL(path, siteConfig.url).toString(),

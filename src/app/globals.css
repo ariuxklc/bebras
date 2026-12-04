@@ -1,35 +1,96 @@
 @import "tailwindcss";
 
 /*
- * Bebras Mongolia design tokens. See DESIGN.md.
- * Colours come from the Mongolian Bebras logo: the beaver (orange, bark) and
- * the flag (blue, red, soyombo gold). Grade colours run warm to cool, youngest
- * to oldest, and are used only to mark grades.
+ * Brand colours of Bebras Mongolia (BEBRAS-WP1.1-BR03). Every colour on the
+ * site comes from these variables. Roughly 70% neutral, 20% blue, 10% accent.
+ */
+:root {
+  --bebras-primary: #123b70; /* menu, headings, buttons, links */
+  --bebras-accent: #f47c20; /* highlights; always with dark text */
+  --bebras-secondary: #ffcb47; /* marks and decoration */
+  --bebras-bg-blue: #eaf2fc; /* section backgrounds */
+  --bebras-bg-warm: #fff3e3; /* the children's area: answers, status */
+  --bebras-surface: #ffffff; /* cards, page background */
+  --bebras-text: #243247; /* body text */
+  --bebras-success: #27834a; /* right answer, with an icon and words */
+  --bebras-error: #c62828; /* wrong answer, errors, with an icon and words */
+
+  /* The six categories («Ангийн зургаан ангилал»), 1–2 to 11–12 дугаар анги. */
+  --bebras-category-1: #fff3e3;
+  --bebras-category-2: #fff0bf;
+  --bebras-category-3: #eaf2fc;
+  --bebras-category-4: #dcefe9;
+  --bebras-category-5: #e9e5f5;
+  --bebras-category-6: #e1e8f2;
+}
+
+/*
+ * Design tokens, named for their role on the site. See DESIGN.md. Every value
+ * is one of the brand variables above or a mix of them, so the site has no
+ * colour of its own.
  */
 @theme {
-  --color-paper: #ffffff;
-  --color-mist: #f2f6fb;
-  --color-line: #dce5f0;
-  --color-ink: #18264a;
-  --color-ink-soft: #4d5b7c;
-  --color-sky: #0b4aa2;
-  --color-sky-soft: #e7effa;
-  --color-sky-pale: #e4eefb;
-  --color-beaver: #f2711c;
-  --color-beaver-dark: #c95a10;
-  --color-gold: #fdc302;
-  --color-gold-soft: #fff6d6;
-  --color-bark: #3b1a08;
+  --color-paper: var(--bebras-surface);
+  --color-mist: color-mix(in srgb, var(--bebras-bg-blue) 50%, white);
+  --color-line: color-mix(in srgb, var(--bebras-primary) 14%, white);
+  --color-ink: var(--bebras-text);
+  --color-ink-soft: color-mix(in srgb, var(--bebras-text) 82%, white);
+  --color-sky: var(--bebras-primary);
+  --color-sky-hover: color-mix(in srgb, var(--bebras-primary) 86%, white);
+  --color-sky-soft: var(--bebras-bg-blue);
+  --color-sky-pale: var(--bebras-bg-blue);
+  --color-beaver: var(--bebras-accent);
+  --color-beaver-hover: color-mix(in srgb, var(--bebras-accent) 82%, white);
+  --color-beaver-dark: color-mix(in srgb, var(--bebras-accent) 75%, black);
+  --color-gold: var(--bebras-secondary);
+  --color-gold-soft: var(--bebras-bg-warm);
+  --color-success: var(--bebras-success);
+  --color-error: var(--bebras-error);
 
-  --color-grade-1: #f6b300;
-  --color-grade-2: #f2711c;
-  --color-grade-3: #d9352c;
-  --color-grade-4: #8e3b8f;
-  --color-grade-5: #1d5bb8;
-  --color-grade-6: #18264a;
+  /*
+   * Category fills, and a darker edge of the same hue so a card or chip keeps
+   * its outline on white and on the pale blue bands. The grade is always
+   * written on it: colour is never the only cue.
+   */
+  --color-grade-1: var(--bebras-category-1);
+  --color-grade-2: var(--bebras-category-2);
+  --color-grade-3: var(--bebras-category-3);
+  --color-grade-4: var(--bebras-category-4);
+  --color-grade-5: var(--bebras-category-5);
+  --color-grade-6: var(--bebras-category-6);
+  --color-grade-1-edge: color-mix(
+    in srgb,
+    var(--bebras-category-1),
+    var(--bebras-accent) 40%
+  );
+  --color-grade-2-edge: color-mix(
+    in srgb,
+    var(--bebras-category-2),
+    var(--bebras-secondary) 75%
+  );
+  --color-grade-3-edge: color-mix(
+    in srgb,
+    var(--bebras-category-3),
+    var(--bebras-primary) 30%
+  );
+  --color-grade-4-edge: color-mix(
+    in srgb,
+    var(--bebras-category-4),
+    var(--bebras-success) 45%
+  );
+  --color-grade-5-edge: color-mix(
+    in srgb,
+    var(--bebras-category-5),
+    var(--bebras-primary) 30%
+  );
+  --color-grade-6-edge: color-mix(
+    in srgb,
+    var(--bebras-category-6),
+    var(--bebras-primary) 45%
+  );
 
-  --font-display: var(--font-rubik);
-  --font-sans: var(--font-andika);
+  --font-display: var(--font-noto-sans);
+  --font-sans: var(--font-noto-sans);
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* A slow bob for the task stickers around the beaver. */
@@ -66,10 +127,23 @@ h4 {
   text-wrap: balance;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-sky);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* Headings in the brand blue; a colour class on a heading still wins. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-sky);
+  }
+}
+
+/* A blue focus ring; on blue backgrounds an outline-gold class overrides it. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 /* Long-form text on section and task pages. */
@@ -87,17 +161,18 @@ h4 {
     max-width: 66ch;
   }
 
+  /* Headings stay within 24–40 px (BR03). */
   .prose-mn h2 {
     margin-top: 3rem;
     margin-bottom: 0.25rem;
-    font-size: 1.625rem;
+    font-size: 1.875rem;
     font-weight: 600;
   }
 
   .prose-mn h3 {
     margin-top: 2.25rem;
     margin-bottom: 0.25rem;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 600;
   }
 

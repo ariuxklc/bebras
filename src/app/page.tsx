@@ -3,17 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { GradeLadder } from "@/components/home/grade-ladder";
+import { Benefits } from "@/components/home/benefits";
+import { CategoryCards } from "@/components/home/category-cards";
 import { HeroScene } from "@/components/home/hero-scene";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { GradeChip } from "@/components/ui/grade-chip";
 import { illustrations } from "@/components/ui/illustrated";
-import { registration } from "@/config/registration";
+import { registration, schedule } from "@/config/registration";
 import { siteConfig } from "@/config/site";
 import { ageGroups } from "@/content/groups";
-import { nextBebrasWeek } from "@/content/history";
-import { getTask, homeTaskPicks, tasks } from "@/content/tasks";
+import { getTask, homeTaskPicks } from "@/content/tasks";
 
 export default function HomePage() {
   return (
@@ -22,12 +22,12 @@ export default function HomePage() {
       <Container className="mt-16 lg:mt-20">
         <SectionHeading
           title="Ангилал"
-          more={{ href: "/contest", label: "Ангиллын дэлгэрэнгүй" }}
+          more={{ href: "/contest", label: "Ангилалтай танилцах" }}
         >
-          Ангиа олоод, тухайн ангийн жишээ бодлогыг үзээрэй.
+          Өөрийн ангийг сонгоод жишээ бодлого бодоорой.
         </SectionHeading>
         <div className="mt-6">
-          <GradeLadder />
+          <CategoryCards />
         </div>
       </Container>
 
@@ -41,27 +41,42 @@ export default function HomePage() {
         />
         <div>
           <h2 className="text-[1.875rem] font-semibold">Бебрас гэж юу вэ?</h2>
+          {/* WP2.1 §3, in the final wording (as on /about), so parents see
+              it is not a programming contest. */}
           <p className="mt-3 max-w-[58ch]">
-            Сургуулийн сурагчдад информатик, тооцоолох сэтгэлгээг таниулдаг олон
-            улсын сорилго. Бодлого бүр компьютерийн ухааны нэг санааг 3 минутад
-            бодохуйц сонирхолтой түүхээр таниулдаг.
+            Бебрас нь сурагчдын логик болон тооцоолох сэтгэлгээг хөгжүүлэх
+            зорилготой компьютерын ухааны олон улсын сорилго юм. Сурагчид
+            сонирхолтой бодлого бодох замаар асуудлыг задлан шинжлэх, зүй
+            тогтлыг таних, мэдээллийг боловсруулах, шийдвэр гаргах чадвараа
+            хөгжүүлнэ. Бебрасын сорилгод оролцоход программчлалын мэдлэг
+            шаардахгүй.
           </p>
           <p className="mt-3 max-w-[58ch]">
-            2004 онд Литвад эхэлсэн Бебраст өнөөдөр дэлхийн 78 орны 4 сая гаруй
-            сурагч оролцдог.
+            Бебрасын сорилгыг анх 2004 онд Литва Улсад зохион байгуулж, 146
+            сургуулийн 3,470 сурагч оролцож байжээ. Улмаар дэлхийн олон оронд
+            түгэн дэлгэрч, 2014 онд 36 улсын 928 мянга орчим сурагч, 2024 онд 74
+            улсын 3.98 сая гаруй сурагч оролцсон бол 2025 онд 78 улсын 4.28 сая
+            гаруй сурагчийг хамарсан олон улсын сорилго болон өргөжжээ.
+          </p>
+          <p className="mt-3 max-w-[58ch]">
+            Монгол Улс 2026 оноос Бебрасын олон улсын сорилгод нэгдэж, монгол
+            сурагчид дэлхийн үе тэнгийнхэнтэйгээ хамтран сэтгэн бодох чадвараа
+            хөгжүүлэх боломжтой болж байна.
           </p>
           <MoreLink href="/about">Бебрасын тухай дэлгэрэнгүй</MoreLink>
         </div>
       </Container>
 
+      <Benefits />
+
       <Container className="mt-20 lg:mt-24">
         <SectionHeading
           title="Жишээ бодлого"
-          more={{ href: "/tasks", label: `Бүх ${tasks.length} бодлого` }}
+          more={{ href: "/tasks", label: "Бүх жишээ бодлого" }}
         >
-          Анги бүрээс нэг жишээ. Бүгдийг монгол хэлнээ орчуулсан.
+          Өөрийн ангийн жишээ бодлогуудыг бодоорой.
         </SectionHeading>
-        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-6">
           {ageGroups.map((group) => {
             const task = getTask(homeTaskPicks[group.id]);
             if (!task) return null;
@@ -69,9 +84,9 @@ export default function HomePage() {
               <li key={group.id}>
                 <Link
                   href={`/tasks/${task.slug}` as Route}
-                  className="group block"
+                  className="group flex items-center gap-4 sm:block"
                 >
-                  <span className="grid aspect-square place-items-center rounded-xl bg-mist p-4 transition-colors group-hover:bg-sky-soft">
+                  <span className="grid size-20 shrink-0 place-items-center rounded-xl bg-mist p-3 transition-colors group-hover:bg-sky-soft sm:aspect-square sm:size-auto sm:p-4">
                     <Image
                       src={task.icon.src}
                       alt=""
@@ -80,9 +95,11 @@ export default function HomePage() {
                       className="max-h-full w-auto object-contain mix-blend-multiply"
                     />
                   </span>
-                  <GradeChip group={group} className="mt-3" />
-                  <span className="mt-1 block font-display text-[1.0625rem] leading-snug font-semibold group-hover:text-sky group-hover:underline group-hover:underline-offset-4">
-                    {task.title}
+                  <span className="block min-w-0">
+                    <GradeChip group={group} className="sm:mt-3" />
+                    <span className="mt-1 block font-display text-[1.0625rem] leading-snug font-semibold group-hover:text-sky group-hover:underline group-hover:underline-offset-4">
+                      {task.title}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -93,45 +110,18 @@ export default function HomePage() {
 
       <Container className="mt-20 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-24">
         <div className="border-t-2 border-ink pt-5">
-          <h2 className="text-[1.5rem] font-semibold">Хэзээ болох вэ?</h2>
-          {registration.contest ? (
-            <p className="mt-2 max-w-[46ch]">
-              Монголын Бебрас сорилго{" "}
-              <span className="whitespace-nowrap">
-                {registration.contest}-нд
-              </span>{" "}
-              болно.
-              {registration.opens && registration.closes && (
-                <>
-                  {" "}
-                  Бүртгэл{" "}
-                  <span className="whitespace-nowrap">
-                    {registration.opens}-нд
-                  </span>{" "}
-                  нээгдэж,{" "}
-                  <span className="whitespace-nowrap">
-                    {registration.closes}-нд
-                  </span>{" "}
-                  хаагдана.
-                </>
-              )}
-            </p>
-          ) : (
-            <p className="mt-2 max-w-[46ch]">
-              Дэлхийн Бебрас долоо хоног жил бүрийн 11-р сарын хоёр дахь долоо
-              хоногт болдог. Дараагийнх нь {nextBebrasWeek.year} оны{" "}
-              <span className="whitespace-nowrap">{nextBebrasWeek.dates}</span>.
-            </p>
-          )}
-          <MoreLink href="/contest/format">Сорилгын бүтэц</MoreLink>
+          <h2 className="text-[1.5rem] font-semibold">Сорилгын хуваарь</h2>
+          <p className="mt-2 max-w-[46ch]">{schedule.sentence}</p>
+          <MoreLink href="/register">Бүртгэл</MoreLink>
         </div>
         <div className="border-t-2 border-ink pt-5">
-          <h2 className="text-[1.5rem] font-semibold">Эцэг эхчүүдэд</h2>
+          <h2 className="text-[1.5rem] font-semibold">
+            Эцэг эх, асран хамгаалагчдад
+          </h2>
           <p className="mt-2 max-w-[46ch]">
-            Хэн оролцох, хэрхэн бүртгүүлэх, хэрхэн дүгнэх вэ: түгээмэл
-            асуултуудын хариулт нэг дор.
+            Оролцоо, бүртгэл, үнэлгээний мэдээлэлтэй танилцаарай.
           </p>
-          <MoreLink href="/faq">Асуулт хариулт</MoreLink>
+          <MoreLink href="/faq">Түгээмэл асуулт</MoreLink>
         </div>
       </Container>
     </>
@@ -143,33 +133,36 @@ function Hero() {
     <section className="relative overflow-hidden bg-sky-pale">
       <Container className="relative z-10 grid gap-6 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end md:gap-8 md:pt-14">
         <div className="md:self-center md:pb-20">
-          <h1 className="text-[clamp(3.5rem,11vw,6.5rem)] leading-[0.95] font-bold tracking-tight">
-            {siteConfig.shortName}
+          {/* Slogan and layout from the brand system (BR03, WP2.1). */}
+          <h1 className="max-w-[16ch] text-[clamp(2.25rem,5vw,2.5rem)] leading-tight font-bold tracking-tight">
+            {siteConfig.slogan}
           </h1>
-          <p className="mt-4 max-w-[22ch] font-display text-[clamp(1.375rem,2.6vw,1.875rem)] leading-snug font-medium">
+          <p className="mt-4 max-w-[22ch] font-display text-[clamp(1.375rem,2.6vw,1.875rem)] leading-snug font-medium text-sky">
             {siteConfig.tagline}
           </p>
           <p className="mt-5 max-w-[44ch] text-lg text-ink-soft">
-            1–12-р ангийн сурагчид богино, сонирхолтой бодлого бодож
-            компьютерийн ухааны санаануудтай танилцана. Програмчлал мэдэх
-            шаардлагагүй.
+            1–12 дугаар ангийн сурагчид сонирхолтой бодлого бодож, логик болон
+            тооцоолох сэтгэлгээгээ хөгжүүлнэ. Программчлалын мэдлэг шаардахгүй.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {/* Straight to the contest system once registration is open. */}
             {registration.url ? (
-              <a href={registration.url} className={buttonVariants()}>
+              <a
+                href={registration.url}
+                className={buttonVariants({ variant: "accent" })}
+              >
                 Бүртгүүлэх
               </a>
             ) : (
-              <Link href="/register" className={buttonVariants()}>
+              <Link
+                href="/register"
+                className={buttonVariants({ variant: "accent" })}
+              >
                 Бүртгүүлэх
               </Link>
             )}
-            <Link
-              href="/about"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Бебрас гэж юу вэ?
+            <Link href="/tasks" className={buttonVariants()}>
+              Жишээ бодлого
             </Link>
           </div>
         </div>

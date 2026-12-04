@@ -1,29 +1,30 @@
-import { type AgeGroup, gradeLabel } from "@/content/groups";
+import { type AgeGroup, categoryLabel, gradeLabel } from "@/content/groups";
 import { cn } from "@/lib/utils";
 
-/** The grade, always written out, on its grade colour. */
+/** The grade, always written out, on its pale category colour. */
 export function GradeChip({
   group,
-  showName = false,
+  showCategory = false,
   className,
 }: {
   group: AgeGroup;
-  showName?: boolean;
+  showCategory?: boolean;
   className?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <span
         className={cn(
-          "inline-flex min-h-7 items-center rounded-full px-3 font-display text-[0.875rem] font-semibold whitespace-nowrap",
+          "inline-flex min-h-7 items-center rounded-full border px-3 font-display text-[0.875rem] font-semibold whitespace-nowrap",
           group.tone,
+          group.edge,
         )}
       >
         {gradeLabel(group)}
       </span>
-      {showName && (
+      {showCategory && (
         <span className="font-display text-[0.875rem] text-ink-soft">
-          {group.name}
+          {categoryLabel(group)}
         </span>
       )}
     </span>
@@ -41,7 +42,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex min-h-7 items-center rounded-full bg-mist px-3 font-display text-[0.875rem] font-medium whitespace-nowrap text-ink-soft",
+        "inline-flex min-h-7 items-center rounded-full border border-line bg-paper px-3 font-display text-[0.875rem] font-medium whitespace-nowrap text-ink-soft",
         className,
       )}
     >

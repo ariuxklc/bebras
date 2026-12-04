@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 /*
  * The home-page scene: the Mongolian Bebras beaver in front of a gold sun
  * (the soyombo gold of the flag), with one example task per grade orbiting
- * it. Stickers run warm to cool, youngest to oldest, like the grade colours.
+ * it. Each sticker wears its category's pale colour, youngest to oldest.
  * All positions are percentages of a square box, so the scene scales.
  */
 const CENTER = { x: 50, y: 55 };
@@ -52,7 +52,8 @@ export function HeroScene() {
             title={`${task.title}, ${gradeLabel(group)}`}
             aria-label={`Жишээ бодлого: ${task.title}, ${gradeLabel(group)}`}
             className={cn(
-              "absolute z-10 grid size-[17%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper ring-4 transition-transform duration-200 hover:scale-110",
+              "absolute z-10 grid size-[17%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full ring-4 transition-transform duration-200 hover:scale-110",
+              group.tone,
               group.ring,
             )}
             style={{ left: `${left}%`, top: `${top}%` }}
@@ -76,9 +77,9 @@ export function HeroScene() {
 
       {/* Speech bubble from the beaver. */}
       <p className="absolute top-[50%] left-[1%] z-20 rounded-2xl bg-paper px-3 py-2 font-display text-[clamp(0.8125rem,2.6vw,1.0625rem)] leading-tight font-semibold text-ink shadow-[0_2px_0_rgba(24,38,74,0.12)] sm:px-4 sm:py-2.5">
-        Сайн уу!
+        Хамтдаа
         <br />
-        Хамт бодъё!
+        бодлого бодъё!
         <span
           aria-hidden
           className="absolute -right-2 bottom-3 size-4 bg-paper [clip-path:polygon(0_0,100%_50%,0_100%)]"
@@ -87,7 +88,7 @@ export function HeroScene() {
 
       <Image
         src="/brand/bebras-mongolia.png"
-        alt="Монгол Улсын далбаа барьсан Бебрас минж"
+        alt="Монгол Улсын төрийн далбаа барьсан Бебрасын минж"
         width={333}
         height={300}
         priority

@@ -29,7 +29,7 @@ export default function GlobalError({
         <button
           type="button"
           onClick={() => retry()}
-          className="min-h-12 rounded-xl bg-beaver px-5 font-medium text-ink"
+          className="min-h-12 rounded-xl bg-sky px-5 font-medium text-paper"
         >
           Дахин оролдох
         </button>

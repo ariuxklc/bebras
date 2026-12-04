@@ -58,7 +58,7 @@ export type TaskLayout = {
 };
 
 export const difficultyLabel: Record<Difficulty, string> = {
-  easy: "Хөнгөн",
+  easy: "Хялбар",
   medium: "Дунд",
   hard: "Хүнд",
 };
@@ -73,9 +73,9 @@ export const topicLabel: Record<TopicCode, string> = {
 
 /** What each topic covers, for the topics page. */
 export const topicAbout: Record<TopicCode, string> = {
-  ALG: "алгоритмын сэтгэлгээ, програмчлал",
+  ALG: "алгоритмын сэтгэлгээ, программчлал",
   STRUC: "бүтэц, загвар, байрлал: мод, граф, хослол",
   INF: "мэдээллийг ойлгох, дүрслэх: тэмдэгт, тоо, зураг, кодлох",
-  USE: "компьютерийн систем, үйлчилгээг ашиглах",
+  USE: "компьютерын систем, үйлчилгээг ашиглах",
   SOC: "мэдээллийн технологи ба нийгэм: хувийн нууц, ёс зүй, хууль",
 };

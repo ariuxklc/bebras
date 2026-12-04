@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/container";
-import { ageGroups } from "@/content/groups";
 import { cn } from "@/lib/utils";
 
 /**
- * Page title on the same pale sky as the home page, with a one-sentence lead.
- * A thin stripe of the six grade colours closes the band.
+ * Page title on the pale blue section background (BR03 #EAF2FC), with a
+ * one-sentence lead.
  */
 export function PageBand({
   title,
@@ -26,7 +25,7 @@ export function PageBand({
     <div className={cn("bg-sky-pale", className)}>
       <Container className="py-10 sm:py-14">
         {above}
-        <h1 className="max-w-[24ch] text-[clamp(2rem,4.4vw,2.75rem)] font-semibold tracking-tight">
+        <h1 className="max-w-[24ch] text-[clamp(1.875rem,4vw,2.5rem)] font-semibold tracking-tight">
           {title}
         </h1>
         {lead && (
@@ -36,18 +35,6 @@ export function PageBand({
         )}
         {children}
       </Container>
-      <GradeStripe />
-    </div>
-  );
-}
-
-/** Six equal segments in the grade colours, youngest to oldest. */
-export function GradeStripe({ className }: { className?: string }) {
-  return (
-    <div aria-hidden className={cn("flex h-1.5", className)}>
-      {ageGroups.map((g) => (
-        <span key={g.id} className={cn("flex-1", g.tone)} />
-      ))}
     </div>
   );
 }

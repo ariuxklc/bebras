@@ -1,42 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { SectionPage } from "@/components/section/section-page";
-import { Illustrated, illustrations } from "@/components/ui/illustrated";
 
 export const metadata: Metadata = {
-  title: "Шагнал",
-  description:
-    "Бебрас оролцоог чухалчилдаг ч шилдэг сурагчдыг бас сертификатаар үнэлдэг.",
+  title: "Шагнал, урамшуулал",
+  description: "Монголын Бебрасын сорилгын шагнал, урамшуулал.",
 };
-
-const certificates = [
-  { name: "Оролцсоны сертификат", text: "оролцсон сурагчид" },
-  { name: "Амжилтын сертификат", text: "өндөр оноо авсан сурагчид" },
-  {
-    name: "Онцгой амжилтын сертификат",
-    text: "хамгийн өндөр оноо авсан сурагчид",
-  },
-];
 
 export default function AwardsPage() {
   return (
     <SectionPage
       section="contest"
       current="/contest/awards"
-      title="Шагнал"
-      lead="Бебрас оролцоог хамгийн чухалд тооцдог ч шилдэг сурагчдыг бас үнэлдэг."
+      title="Шагнал, урамшуулал"
+      lead="Монголын батлагдсан шагналын журмыг нийтэлнэ."
     >
-      <Illustrated image={illustrations.awards}>
-        <h2>Сертификат</h2>
-        <p>Орон бүр ангилал тус бүрт өөр өөр сертификат олгодог. Жишээ нь:</p>
-        <ul>
-          {certificates.map((c) => (
-            <li key={c.name}>
-              <strong>{c.name}:</strong> {c.text}.
-            </li>
-          ))}
-        </ul>
-      </Illustrated>
+      <div className="prose-mn">
+        <p>
+          Асуулт байвал <Link href="/contact">бидэнтэй холбогдоорой</Link>.
+        </p>
+      </div>
     </SectionPage>
   );
 }

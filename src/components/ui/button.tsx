@@ -3,14 +3,16 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /*
- * Buttons stay quiet: a solid fill with a slightly darker bottom edge, so they
- * read as pressable without shouting. Orange always carries ink text.
+ * Buttons from the brand system (BR03): primary is brand blue with white
+ * text; accent is orange with dark text (4.78:1; never white on orange);
+ * secondary is white with a blue border and blue text.
  */
 const variants = {
   primary:
-    "bg-beaver text-ink shadow-[inset_0_-3px_0_var(--color-beaver-dark)] hover:bg-[#f47f30]",
-  secondary:
-    "bg-paper text-ink ring-1 ring-line ring-inset hover:bg-mist hover:ring-ink/25",
+    "bg-sky text-paper shadow-[inset_0_-3px_0_rgb(0_0_0/0.25)] hover:bg-sky-hover",
+  accent:
+    "bg-beaver font-semibold text-ink shadow-[inset_0_-3px_0_rgb(0_0_0/0.18)] hover:bg-beaver-hover",
+  secondary: "bg-paper text-sky ring-2 ring-sky ring-inset hover:bg-sky-soft",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

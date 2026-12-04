@@ -55,16 +55,4 @@ export const illustrations = {
     height: 152,
     alt: "Дэлхийн бөмбөрцгийг тойрон зогсох олон минж",
   },
-  resources: {
-    src: "/illustrations/resources.png",
-    width: 230,
-    height: 145,
-    alt: "Өөр өөр орны Бебрас бодлогын товхимлууд",
-  },
-  awards: {
-    src: "/illustrations/awards.png",
-    width: 171,
-    height: 140,
-    alt: "Гурван медаль",
-  },
 } satisfies Record<string, Picture>;

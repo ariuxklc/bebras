@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
 import { contact } from "@/config/contact";
@@ -7,7 +8,7 @@ import { attribution } from "@/content/attribution";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-bark text-paper">
+    <footer className="mt-24 bg-sky text-paper [&_:focus-visible]:outline-gold">
       <Container className="grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:gap-16">
         <div className="flex items-start gap-4">
           <Image
@@ -22,7 +23,7 @@ export function SiteFooter() {
               {siteConfig.name}
             </p>
             <p className="mt-1 max-w-[38ch] text-base text-paper/80">
-              {siteConfig.fullName}. Монголд зохион байгуулагч:{" "}
+              {siteConfig.tagline}. Монголд зохион байгуулагч:{" "}
               {contact.organizerMn}.
             </p>
           </div>
@@ -48,6 +49,14 @@ export function SiteFooter() {
               {attribution.license}
             </a>{" "}
             лицензтэй.
+          </p>
+          <p>
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Нууцлалын бодлого
+            </Link>
           </p>
         </div>
       </Container>

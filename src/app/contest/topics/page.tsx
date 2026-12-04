@@ -14,21 +14,24 @@ import {
 export const metadata: Metadata = {
   title: "Сэдвийн агуулга",
   description:
-    "Бебрас бодлого хөгжүүлдэг тооцоолох сэтгэлгээний таван чадвар ба бодлогын сэдвийн ангилал.",
+    "Бебрасын бодлого хөгжүүлдэг тооцоолох сэтгэлгээний чадварууд ба бодлогын сэдвийн ангилал.",
 };
 
-/** From the Bebras "Computational Thinking Cheat Sheet" (2022). */
+/**
+ * From the Bebras "Computational Thinking Cheat Sheet" (2022), plus
+ * generalisation, so this list matches the one on /about.
+ */
 const skills: {
   name: string;
   what: string;
   spot: string;
-  example: string;
+  example?: string;
 }[] = [
   {
-    name: "Хийсвэрлэл",
-    what: "Зөвхөн чухал мэдээлэлд анхаарч, хамааралгүй нарийн зүйлийг орхих.",
-    spot: "Хэрэггүй нарийн зүйлийг нуух, бодлогын гол хэсгийг олох, системийг хэрхэн дүрслэхээ сонгох.",
-    example: "water-supply",
+    name: "Задлан шинжлэх",
+    what: "Нарийн бодлого, системийг жижиг, зохицуулахад амар хэсгүүдэд хуваах.",
+    spot: "Бодлогыг хэсэглэх, бүрэлдэхүүн хэсгээр нь авч үзэх, дараа нь хэрхэн нийлүүлэхээ бодох.",
+    example: "animation",
   },
   {
     name: "Алгоритмын сэтгэлгээ",
@@ -37,22 +40,27 @@ const skills: {
     example: "spherical-robot",
   },
   {
-    name: "Задлан хуваах",
-    what: "Нарийн бодлого, системийг жижиг, зохицуулахад амар хэсгүүдэд хуваах.",
-    spot: "Даалгаврыг хэсэглэх, бодлогыг бүрэлдэхүүн хэсгээр нь авч үзэх, дараа нь хэрхэн нийлүүлэхээ бодох.",
-    example: "animation",
-  },
-  {
-    name: "Үнэлэх",
-    what: "Шийдэл маань сайн гэдгийг баталгаажуулах.",
-    spot: "Хамгийн сайн шийдлийг олох, нөөцийг хэмнэлттэй ашиглах, зорилгодоо тохирох эсэхийг шалгах.",
-    example: "beaver-dam",
-  },
-  {
     name: "Зүй тогтол таних",
     what: "Бодлогын дотор болон бодлогуудын хооронд ижил төстэй зүйлийг хайх.",
     spot: "Зүй тогтол, холбоо олох, өгөгдлөөр урьдчилан таамаглах, давтагдах үйлдлийг давталт эсвэл функц болгох.",
     example: "alien-residents",
+  },
+  {
+    name: "Ерөнхийлөх",
+    what: "Олсон зүй тогтол, шийдлээ өөр олон тохиолдолд хэрэглэх.",
+    spot: "Нэг бодлогын шийдлийг төстэй өөр бодлогод ашиглах, ерөнхий дүрэм гаргах.",
+  },
+  {
+    name: "Хийсвэрлэх",
+    what: "Зөвхөн чухал мэдээлэлд анхаарч, хамааралгүй нарийн зүйлийг орхих.",
+    spot: "Хэрэггүй нарийн зүйлийг нуух, бодлогын гол хэсгийг олох, системийг хэрхэн дүрслэхээ сонгох.",
+    example: "water-supply",
+  },
+  {
+    name: "Үнэлэх",
+    what: "Шийдэл маань сайн гэдгийг шалгах.",
+    spot: "Хамгийн сайн шийдлийг олох, нөөцийг хэмнэлттэй ашиглах, зорилгодоо тохирох эсэхийг шалгах.",
+    example: "beaver-dam",
   },
 ];
 
@@ -64,16 +72,16 @@ export default function TopicsPage() {
       section="contest"
       current="/contest/topics"
       title="Сэдвийн агуулга"
-      lead="Бебрас бодлого тооцоолох сэтгэлгээний таван чадварыг хөгжүүлж, информатикийн олон сэдвийг хамардаг."
+      lead="Бебрасын бодлого тооцоолох сэтгэлгээний чадваруудыг хөгжүүлж, компьютерын ухааны олон сэдвийг хамардаг."
     >
       <div className="prose-mn">
-        <h2>Тооцоолох сэтгэлгээний таван чадвар</h2>
+        <h2>Тооцоолох сэтгэлгээний чадварууд</h2>
         <p>Бодлого зохиогчид бодлого бүрт аль чадвар хэрэгтэйг тэмдэглэдэг.</p>
       </div>
 
       <dl className="mt-6 max-w-[44rem] divide-y divide-line border-y border-line">
         {skills.map((s) => {
-          const task = getTask(s.example);
+          const task = s.example ? getTask(s.example) : undefined;
           return (
             <div key={s.name} className="py-5">
               <dt className="font-display text-xl font-semibold">{s.name}</dt>
@@ -97,7 +105,7 @@ export default function TopicsPage() {
       <div className="prose-mn mt-14">
         <h2>Бодлогын сэдвийн ангилал</h2>
         <p>
-          Бебрас бодлого бүр нэг буюу хэд хэдэн сэдвийн ангилалд хамаардаг.
+          Бебрасын бодлого бүр нэг буюу хэд хэдэн сэдвийн ангилалд хамаардаг.
           Жишээ бодлогууд дээр дараах тэмдэглэгээ байдаг:
         </p>
       </div>
@@ -107,7 +115,7 @@ export default function TopicsPage() {
           const examples = tasks.filter((t) => t.topics?.includes(code));
           return (
             <li key={code} className="py-5">
-              <h3 className="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold">
+              <h3 className="flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold">
                 {topicLabel[code]}
                 <span className="font-mono text-sm font-normal text-ink-soft">
                   {code}
@@ -127,12 +135,12 @@ export default function TopicsPage() {
       </ul>
 
       <p className="mt-10 max-w-[44rem] text-base text-ink-soft">
-        Бебрас бодлогод ямар информатикийн санаа ордог тухай{" "}
+        Бебрасын бодлогод компьютерын ухааны ямар санаа ордог тухай{" "}
         <Link
           href="/tasks/about"
           className="text-sky underline underline-offset-4"
         >
-          Бебрас бодлого гэж юу вэ?
+          Бебрасын бодлого гэж юу вэ?
         </Link>{" "}
         хуудаснаас уншаарай.
       </p>

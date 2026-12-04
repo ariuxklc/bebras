@@ -7,7 +7,7 @@ import { contact } from "@/config/contact";
 
 export const metadata: Metadata = {
   title: "Холбоо барих",
-  description: "Бебрас сорилгын Монгол дахь зохион байгуулагчтай холбогдох.",
+  description: "Бебрасын сорилгын Монгол дахь зохион байгуулагчтай холбогдох.",
 };
 
 export default function ContactPage() {
@@ -17,16 +17,11 @@ export default function ContactPage() {
     <>
       <PageBand
         title="Холбоо барих"
-        lead="Бебрас сорилгын талаар асуух зүйл байвал бидэнтэй холбогдоорой."
+        lead="Бебрасын сорилготой холбоотой асуулт байвал бидэнтэй холбогдоорой."
       />
       <Container className="pt-10">
         <dl className="max-w-[36rem] space-y-4">
-          <Item label="Үндэсний зохион байгуулагч">
-            {contact.organizerMn}
-            <span className="block text-base text-ink-soft">
-              {contact.organizerEn}
-            </span>
-          </Item>
+          <Item label="Зохион байгуулагч">{contact.organizerMn}</Item>
           {contact.person && (
             <Item label="Холбоо барих хүн">{contact.person}</Item>
           )}
@@ -34,7 +29,7 @@ export default function ContactPage() {
             <Item label="Утас">
               <a
                 href={`tel:+976${contact.phone.replace(/\D/g, "")}`}
-                className="text-sky underline underline-offset-4"
+                className="inline-flex min-h-11 items-center text-sky underline underline-offset-4"
               >
                 {contact.phone}
               </a>
@@ -57,7 +52,7 @@ export default function ContactPage() {
             Утас, и-мэйл, хаягийг удахгүй нэмнэ. Тэр хүртэл сорилгын тухай
             мэдээллийг{" "}
             <Link href="/faq" className="text-sky underline underline-offset-4">
-              Асуулт хариулт
+              Түгээмэл асуулт
             </Link>{" "}
             хэсгээс уншаарай.
           </p>

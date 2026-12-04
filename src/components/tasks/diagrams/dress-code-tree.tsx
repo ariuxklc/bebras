@@ -58,7 +58,9 @@ export function DressCodeTree() {
       aria-labelledby="dress-tree-title dress-tree-desc"
       className="h-auto w-full min-w-[40rem] font-sans"
     >
-      <title id="dress-tree-title">Минжний хувцаслах дүрмийн мод</title>
+      <title id="dress-tree-title">
+        Минжийн хувцаслах дүрмийн шийдвэрийн мод
+      </title>
       <desc id="dress-tree-desc">
         Том сүүлтэй бол нүдний шилийг шалгана, үгүй бол том шүдийг шалгана.
         Нүдний шилтэй бол: цэнхэр өмдтэй бол шар малгай, үгүй бол улаан малгай.

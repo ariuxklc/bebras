@@ -2,39 +2,51 @@ import type { Metadata } from "next";
 
 import { SectionPage } from "@/components/section/section-page";
 import { Disclosure } from "@/components/ui/disclosure";
+import { rules } from "@/config/rules";
+import { difficultyLabel } from "@/content/tasks";
 
 export const metadata: Metadata = {
-  title: "Дүгнэх аргачлал",
-  description:
-    "Бебрас сорилгод оноог хэрхэн тооцдог вэ: зөв, буруу, хариулаагүй бодлогын оноо.",
+  title: "Үнэлгээний аргачлал",
+  description: "Бебрасын сорилгын оноо тооцох аргачлал.",
 };
 
 /** Points per task: the second of the two systems Bebras recommends. */
 const points = [
-  ["Хөнгөн", "6", "−2"],
-  ["Дунд", "9", "−3"],
-  ["Хүнд", "12", "−4"],
+  [difficultyLabel.easy, "6", "−2"],
+  [difficultyLabel.medium, "9", "−3"],
+  [difficultyLabel.hard, "12", "−4"],
 ];
 
 export default function ScoringPage() {
+  if (!rules.scoringApproved) {
+    return (
+      <SectionPage
+        section="contest"
+        current="/contest/scoring"
+        title="Үнэлгээний аргачлал"
+        lead="Оноо тооцох аргачлалыг Монголын батлагдсан журмаар нийтэлнэ."
+      >
+        <p className="max-w-[60ch]">
+          Бодлого хялбар, дунд, хүнд гэсэн гурван түвшинтэй.
+        </p>
+      </SectionPage>
+    );
+  }
+
   return (
     <SectionPage
       section="contest"
       current="/contest/scoring"
-      title="Дүгнэх аргачлал"
-      lead="Хэцүү бодлого илүү оноотой. Буруу хариулбал оноо хасагдана, хариулаагүй бодлого 0 оноотой."
+      title="Үнэлгээний аргачлал"
+      lead="Хүнд бодлого илүү оноотой. Буруу хариулбал оноо хасагдана, хариулаагүй бодлого 0 оноотой."
     >
-      <p className="max-w-[60ch]">
-        Хариултыг компьютер шалгадаг. Хариулаагүй бодлого 0 оноотой.
-      </p>
-
-      <section className="mt-8 max-w-[24rem] rounded-2xl border border-line p-5">
-        <h2 className="text-xl font-semibold">Онооны хүснэгт</h2>
+      <section className="max-w-[24rem] rounded-2xl border border-line p-5">
+        <h2 className="text-2xl font-semibold">Онооны хүснэгт</h2>
         <table className="mt-3 w-full text-base">
           <thead>
             <tr className="border-b border-line text-left text-ink-soft">
               <th scope="col" className="py-2 pr-3 font-display font-semibold">
-                Бодлого
+                Түвшин
               </th>
               <th scope="col" className="py-2 pr-3 font-display font-semibold">
                 Зөв
@@ -80,13 +92,13 @@ export default function ScoringPage() {
       >
         <div className="prose-mn">
           <p>
-            Сараа 4 хөнгөн, 3 дунд, 1 хүнд бодлогыг зөв, 1 хөнгөн бодлогыг буруу
-            хариулж, үлдсэнийг нь хоосон орхижээ.
+            Сараа 4 хялбар, 3 дунд, 1 хүнд бодлогыг зөв, 1 хялбар бодлогыг буруу
+            хариулж, үлдсэн бодлогод хариулаагүй.
           </p>
           <ul>
             <li>Зөв: 4 × 6 + 3 × 9 + 1 × 12 = 63 оноо</li>
             <li>Буруу: −2 оноо</li>
-            <li>Хоосон: 0 оноо</li>
+            <li>Хариулаагүй: 0 оноо</li>
           </ul>
           <p>
             <strong>Нийт: 63 − 2 = 61 оноо.</strong>

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { PageBand } from "./page-band";
 
 /**
- * A section page in the kangaroo.mn pattern: title band, then sub-page tabs on
+ * A section page: title band, then sub-page tabs on
  * the left and one topic on the right. On phones the tabs wrap into pills.
  */
 export function SectionPage({
@@ -50,7 +50,7 @@ export function SectionPage({
                       "flex min-h-11 items-center rounded-full px-4 font-display text-[0.9375rem] font-medium transition-colors",
                       "lg:min-h-12 lg:rounded-xl lg:border-l-4 lg:px-4 lg:text-base",
                       active
-                        ? "bg-ink text-paper lg:border-beaver lg:bg-mist lg:text-ink"
+                        ? "bg-sky text-paper lg:border-beaver lg:bg-sky-soft lg:text-sky"
                         : "bg-mist text-ink hover:text-sky lg:border-transparent lg:bg-transparent lg:hover:bg-mist",
                     )}
                   >
