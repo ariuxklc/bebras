@@ -84,29 +84,30 @@ them; keep to one level of disclosure; label each one with what is inside.
    appears on every task, task list and category row.
 3. **Calm surfaces, brand blue, one warm accent.** About 70% neutral, 20% blue,
    10% accent (BR03). Orange is the only warm accent in the interface chrome.
-4. **Each category has its pale colour (BR03).** Six pale fills, warm for the
-   youngest grades, with a darker edge of the same hue. They are a code, used the
+4. **Each category has its pale colour (WP2.4).** Six pale fills, warm for the
+   youngest grades, each with its own border colour. They are a code, used the
    same way everywhere, and the grade is always written on them.
 5. **Playfulness comes from the Bebras world, not the chrome.** The beaver
    illustrations and task pictures carry the fun. Buttons, borders and layout stay
    quiet.
 6. **Few, plain interactions.** Links, a mobile menu, `<details>` disclosures
    for explanations and FAQs, and on task pages radio choices with one check
-   button. No games, no animation on load.
+   button; the answer box appears once an answer is checked (WP2.4). No games,
+   no animation on load.
 7. **Readable first.** 18 px body text, lines under 68 characters, short Mongolian
    sentences, generous spacing.
 
 ## 4. Information architecture
 
-| Top menu        | Route       | Sub-pages (left tabs)                                                                                                                                          |
-| --------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Нүүр            | `/`         | none                                                                                                                                                           |
-| Бебрасын тухай  | `/about`    | Бебрас гэж юу вэ? · Монголын Бебрасын түүх `/about/history` · Бебрасын бодлогын онцлог `/about/community`                                                      |
-| Сорилгын бүтэц  | `/contest`  | Ангилал · Сорилгын бүтэц `/contest/format` · Үнэлгээний аргачлал `/contest/scoring` · Шагнал, урамшуулал `/contest/awards` · Сэдвийн агуулга `/contest/topics` |
-| Жишээ бодлого   | `/tasks`    | Жишээ бодлого · Бебрасын бодлого гэж юу вэ? `/tasks/about`; each task at `/tasks/[slug]`                                                                       |
-| Бүртгэл         | `/register` | none (where today falls in the schedule, and the dates)                                                                                                        |
-| Түгээмэл асуулт | `/faq`      | none                                                                                                                                                           |
-| Холбоо барих    | `/contact`  | none                                                                                                                                                           |
+| Top menu        | Route       | Sub-pages (left tabs)                                                                                                                                                                                                                   |
+| --------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Нүүр            | `/`         | none                                                                                                                                                                                                                                    |
+| Бебрасын тухай  | `/about`    | Бебрас гэж юу вэ? · Монголын Бебрасын түүх `/about/history` · Бебрасын бодлогын онцлог `/about/community`                                                                                                                               |
+| Сорилгын бүтэц  | `/contest`  | Ангилал · Сорилгын бүтэц `/contest/format` · Сорилгод оролцох заавар `/contest/instructions` (+ one page per grade) · Үнэлгээний аргачлал `/contest/scoring` · Шагнал, урамшуулал `/contest/awards` · Сэдвийн агуулга `/contest/topics` |
+| Жишээ бодлого   | `/tasks`    | Жишээ бодлого · Бебрасын бодлого гэж юу вэ? `/tasks/about`; each task at `/tasks/[slug]`                                                                                                                                                |
+| Бүртгэл         | `/register` | none (where today falls in the schedule, and the dates)                                                                                                                                                                                 |
+| Түгээмэл асуулт | `/faq`      | none                                                                                                                                                                                                                                    |
+| Холбоо барих    | `/contact`  | none                                                                                                                                                                                                                                    |
 
 The home page follows BR03's layout A: hero with the slogan «Сэтгэж суръя.
 Сонирхож нээе.», an orange «Бүртгүүлэх» and a blue «Жишээ бодлого» button; the
@@ -147,23 +148,28 @@ All text pairs meet WCAG AA. Orange never carries white text (2.7:1); it takes
 ink (4.8:1). Buttons: primary is blue with white text; accent is orange with ink
 text (used for «Бүртгүүлэх»); secondary is white with a blue border and blue
 text. Right/wrong use solid green or red with white text (4.7:1, 5.6:1), so the
-green state never looks like the pale green of category IV.
+green state never looks like the pale green of grades 7–8.
 
-**Category colours** (BR03 «Ангийн зургаан ангилал»). Fill with `sky` text, and
-an edge mixed from the fill and a brand colour so cards and chips keep their
-outline on white and on the pale blue bands. The grade is always written on them.
+**Category colours** (WP2.4 WEB-IN01, replacing the BR03 fills). Fill with
+`sky` text and a 2 px border in the category's border colour, so cards and chips
+keep their outline on white and on the pale blue bands. The grade is always
+written on them, with the international name beside it.
 
-| Category | Grades | Fill      |
-| -------- | ------ | --------- |
-| I        | 1–2    | `#FFF3E3` |
-| II       | 3–4    | `#FFF0BF` |
-| III      | 5–6    | `#EAF2FC` |
-| IV       | 7–8    | `#DCEFE9` |
-| V        | 9–10   | `#E9E5F5` |
-| VI       | 11–12  | `#E1E8F2` |
+| Grades | Name        | Fill      | Border    |
+| ------ | ----------- | --------- | --------- |
+| 1–2    | Pre-Primary | `#FDF3E5` | `#F2C69B` |
+| 3–4    | Primary     | `#FCF1C4` | `#FFD15B` |
+| 5–6    | Benjamin    | `#EBF2FB` | `#A8BBD0` |
+| 7–8    | Cadet       | `#DFEEE9` | `#8BBFA5` |
+| 9–10   | Junior      | `#E8E5F4` | `#A7AFCA` |
+| 11–12  | Senior      | `#E2E8F1` | `#849DB9` |
 
-Task pages take their category's fill for the title band, so the youngest grades
-get the warm background BR03 recommends for the lower-grade task area.
+Tables (format, points) have a header row in `#E2E8F1` (`table-head`), as in
+the WP2.4 tables.
+
+Task pages and the contest instructions take their category's fill for the
+title band, so the youngest grades get the warm background BR03 recommends for
+the lower-grade task area.
 
 ### Type
 
@@ -225,11 +231,11 @@ get the warm background BR03 recommends for the lower-grade task area.
 | Hero scene     | Sun, glow, dotted orbit, six task stickers in their category colours, speech bubble, beaver on the hill. Percent-positioned in a square box so it scales to phones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Title band     | Pale blue, page title (30–40 px), one-sentence lead.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Section nav    | Vertical list in `mist`; active item has a `beaver` left bar and bold text. Pills on phones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Grade chip     | Rounded pill in the category fill with its edge: «5–6 дугаар анги». Optionally the category («III ангилал») beside it, in `ink-soft`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Grade chip     | Rounded pill in the category fill with its border: «5–6 дугаар анги». Optionally the international name («Benjamin») beside it, in `ink-soft`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Task chip      | A link to a task as a 44 px pill: picture, title and grade chip (the grade is left out only where the row already states it).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Category cards | Six cards in the category fills (one column on phones, 3 × 2 on desktops): category numeral, the grade in bold, «Жишээ бодлого». On the home page they lead to each grade's tasks; on the task list, under «Чи хэддүгээр ангид сурдаг вэ?», they jump down to it.                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Category cards | Six cards in the category fills (one column on phones, 3 × 2 on desktops), WP2.4 WEB-IN01: the grade in bold on the left, the international name on the right, then «15 бодлого • 40 минут» (approved numbers only), then two white buttons: «Заавар» (that grade's instructions) and «Жишээ бодлого» (its tasks; on the task list it jumps down to them).                                                                                                                                                                                                                                                                                                          |
 | Benefits       | «Бебрас хүүхдэд ямар ач холбогдолтой вэ?»: six white tiles with line icons on `gold-soft`, closing with «Бодлого бүр — шинэ нээлт».                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Task list      | A white card per grade, headed in the category fill (grade and category). Rows: picture, title, level. No shadows.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Task list      | A white card per grade, headed in the category fill (grade and international name). Rows: picture, title, level. No shadows.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Task page      | Slim band: breadcrumb and chips (grade, difficulty, topics) on one row, title below. On laptops and desktops the whole task fits on the first screen: story, pictures and question in two columns, 16 px text, pictures capped to the screen height, short options 2 × 2. A task's `layout` can pin pictures to the right column and set its own picture cap. Phones keep one column. Under the question: «Аль нь зөв хариулт вэ?», radio choices (44 px on phones), «Хариултаа шалгаарай» → «Зөв бодлоо!» or «Дахин бодоод үзээрэй.». Then a closed «Яагаад ийм хариу гарсан бэ?» disclosure (right answer, explanation, «Нэмэлт тайлбар») and previous/next task. |
 | Disclosure     | Native `<details>`. Summary in bold with a chevron; body indented on a `mist` or `gold-soft` panel.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Timeline       | Real sequence (years), so years are shown as markers.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -274,8 +280,10 @@ Terms from WP2.1 and WP1.2:
 | abstraction                   | хийсвэрлэх                                     |
 | evaluation                    | үнэлэх                                         |
 
-No international group names (Pre-Primary, Benjamins…) and no age ranges: the
-categories are I–VI with their grades.
+Categories are named by their grades with the international name beside them
+(«1–2 дугаар анги · Pre-Primary», WP2.4). No Roman numerals and no age ranges.
+Contest numbers (tasks, minutes, starting score, points) come only from
+`src/config/contest.ts`.
 
 ## 8. Things we avoid
 
@@ -318,10 +326,12 @@ official name, categories, registration and contest dates, number of tasks,
 duration, scoring, awards and certificates, fee, format and place,
 registration link, how results are announced, phone and e-mail.
 
-- Hidden until approved: the points table and worked example on
-  `/contest/scoring` (`rules.scoringApproved` in `src/config/rules.ts`; the
-  6 / 9 / 12 system is kept there), and FAQ answers for place, fee and results
-  (questions without an answer stay hidden).
+- Published from WP2.4: number of tasks, 1–4 time and starting score, the
+  points table, the contest instructions per grade.
+- Hidden until approved: 5–12 time and starting score (left `undefined` in
+  `src/config/contest.ts`), the awards block on About (`rules.awardsApproved`),
+  and FAQ answers for place, fee and results (questions without an answer stay
+  hidden).
 - Shown with organiser text: the 2026 schedule (registration 12 дугаар сарын
   3–11, contest 19–20), the six categories, «Сорил» тестийн төв, 11-350927.
 - Registration has no link yet: pupils register through their school and

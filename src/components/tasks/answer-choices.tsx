@@ -2,6 +2,7 @@
 
 import { type ReactNode, useId, useState } from "react";
 
+import { useMarkAnswered } from "@/components/tasks/answer-state";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +12,8 @@ export type Choice = { key: string; content: ReactNode };
  * The answer choices of a task, to pick one and check it (WP2.1: «Аль нь зөв
  * хариулт вэ?», «Хариултаа шалгаарай», «Зөв бодлоо!», «Дахин бодоод
  * үзээрэй.»). Right and wrong show in green and red with an icon and words,
- * never colour alone (BR03). Without JavaScript the choices still select and
- * the answer box below the task still opens.
+ * never colour alone (BR03). Checking a chosen answer also opens the way to
+ * the answer and its explanation below the task (WP2.4 WEB-IN05).
  */
 export function AnswerChoices({
   choices,
@@ -30,10 +31,15 @@ export function AnswerChoices({
   const name = useId();
   const [selected, setSelected] = useState<string | null>(null);
   const [result, setResult] = useState<"right" | "wrong" | "none" | null>(null);
+  const markAnswered = useMarkAnswered();
 
   function check() {
-    if (!selected) setResult("none");
-    else setResult(selected === correct ? "right" : "wrong");
+    if (!selected) {
+      setResult("none");
+      return;
+    }
+    setResult(selected === correct ? "right" : "wrong");
+    markAnswered?.();
   }
 
   return (

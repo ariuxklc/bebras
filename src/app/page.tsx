@@ -24,7 +24,8 @@ export default function HomePage() {
           title="Ангилал"
           more={{ href: "/contest", label: "Ангилалтай танилцах" }}
         >
-          Өөрийн ангийг сонгоод жишээ бодлого бодоорой.
+          Өөрийн ангийг сонгоорой. Сорилгын заавартай танилцаж, жишээ бодлого
+          бодоорой.
         </SectionHeading>
         <div className="mt-6">
           <CategoryCards />

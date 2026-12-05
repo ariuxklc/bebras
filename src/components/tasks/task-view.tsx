@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { AnswerChoices, type Choice } from "@/components/tasks/answer-choices";
+import { AfterAnswer, AnswerProvider } from "@/components/tasks/answer-state";
 import { Container } from "@/components/ui/container";
 import { Disclosure } from "@/components/ui/disclosure";
 import { GradeChip, Tag } from "@/components/ui/grade-chip";
@@ -31,7 +32,8 @@ const worksheet = cn(
 
 /**
  * A full task page: story, question, choices to pick and check, and a closed
- * box with the answer and its explanation.
+ * box with the answer and its explanation. Where there are choices, the box
+ * appears once the student has checked an answer (WP2.4 WEB-IN05).
  *
  * On laptop and desktop screens the story, pictures and question sit in two
  * columns under a slim title band, so the whole task is on screen when the
@@ -43,112 +45,123 @@ export function TaskView({ task }: { task: Task }) {
   const index = tasks.findIndex((t) => t.slug === task.slug);
   const prev = tasks[index - 1];
   const next = tasks[index + 1];
+  const hasChoices = Boolean(
+    (task.options || task.optionPictures) && task.answer.key,
+  );
+
+  const answerBox = (
+    <Disclosure
+      tone="gold"
+      summary="Яагаад ийм хариу гарсан бэ?"
+      className="mt-8 max-w-[44rem]"
+    >
+      <div className="prose-mn">
+        <p className="text-xl">
+          <strong>
+            Зөв хариулт:
+            {task.answer.key ? ` ${task.answer.key}.` : ""}
+          </strong>{" "}
+          {task.answer.text}
+        </p>
+        {task.solution}
+        <h3>Нэмэлт тайлбар</h3>
+        {task.informatics}
+        {task.ownSolution && (
+          <p className="text-base text-ink-soft">
+            bebras.org энэ бодлогын тайлбарыг нийтлээгүй тул тайлбарыг бид
+            бичив.
+          </p>
+        )}
+      </div>
+    </Disclosure>
+  );
 
   return (
-    <article>
-      <div className={cn("border-b-2", group.tone, group.edge)}>
-        <Container className="py-4 sm:py-5">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-            <nav aria-label="Зам" className="text-base">
-              <ol className="flex flex-wrap items-center gap-x-2 text-ink-soft">
-                <li>
-                  <Link
-                    href="/tasks"
-                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sky lg:min-h-0"
-                  >
-                    Жишээ бодлого
-                  </Link>
-                </li>
-                <li aria-hidden>/</li>
-                <li>
-                  <Link
-                    href={`/tasks#${anchor(group)}`}
-                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sky lg:min-h-0"
-                  >
-                    {gradeLabel(group)}
-                  </Link>
-                </li>
-              </ol>
-            </nav>
-            <div className="flex flex-wrap items-center gap-2">
-              <GradeChip group={group} showCategory />
-              <Tag>Түвшин: {difficultyLabel[task.difficulty]}</Tag>
-              {task.topics?.map((code) => (
-                <Tag key={code}>{topicLabel[code]}</Tag>
-              ))}
+    <AnswerProvider key={task.slug}>
+      <article>
+        <div className={cn("border-b-2", group.tone, group.edge)}>
+          <Container className="py-4 sm:py-5">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <nav aria-label="Зам" className="text-base">
+                <ol className="flex flex-wrap items-center gap-x-2 text-ink-soft">
+                  <li>
+                    <Link
+                      href="/tasks"
+                      className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sky lg:min-h-0"
+                    >
+                      Жишээ бодлого
+                    </Link>
+                  </li>
+                  <li aria-hidden>/</li>
+                  <li>
+                    <Link
+                      href={`/tasks#${anchor(group)}`}
+                      className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sky lg:min-h-0"
+                    >
+                      {gradeLabel(group)}
+                    </Link>
+                  </li>
+                </ol>
+              </nav>
+              <div className="flex flex-wrap items-center gap-2">
+                <GradeChip group={group} showCategory />
+                <Tag>Түвшин: {difficultyLabel[task.difficulty]}</Tag>
+                {task.topics?.map((code) => (
+                  <Tag key={code}>{topicLabel[code]}</Tag>
+                ))}
+              </div>
             </div>
-          </div>
-          <h1 className="mt-1 text-[clamp(1.75rem,3.4vw,2.25rem)] font-semibold tracking-tight">
-            {task.title}
-          </h1>
-        </Container>
-      </div>
+            <h1 className="mt-1 text-[clamp(1.75rem,3.4vw,2.25rem)] font-semibold tracking-tight">
+              {task.title}
+            </h1>
+          </Container>
+        </div>
 
-      <Container className="pt-6">
-        {task.layout?.right ? (
-          <SplitWorksheet task={task} right={task.layout.right} />
-        ) : (
-          <div
-            className={cn("lg:columns-2 lg:gap-12", worksheet)}
-            style={pictureMaxStyle(task)}
+        <Container className="pt-6">
+          {task.layout?.right ? (
+            <SplitWorksheet task={task} right={task.layout.right} />
+          ) : (
+            <div
+              className={cn("lg:columns-2 lg:gap-12", worksheet)}
+              style={pictureMaxStyle(task)}
+            >
+              <div className="prose-mn lg:max-w-none">{task.body}</div>
+              <Question task={task} className="mt-6" />
+            </div>
+          )}
+
+          {hasChoices ? <AfterAnswer>{answerBox}</AfterAnswer> : answerBox}
+
+          <nav
+            aria-label="Бусад бодлого"
+            className="mt-14 grid max-w-[44rem] gap-3 sm:grid-cols-2"
           >
-            <div className="prose-mn lg:max-w-none">{task.body}</div>
-            <Question task={task} className="mt-6" />
-          </div>
-        )}
-
-        <Disclosure
-          tone="gold"
-          summary="Яагаад ийм хариу гарсан бэ?"
-          className="mt-8 max-w-[44rem]"
-        >
-          <div className="prose-mn">
-            <p className="text-xl">
-              <strong>
-                Зөв хариулт:
-                {task.answer.key ? ` ${task.answer.key}.` : ""}
-              </strong>{" "}
-              {task.answer.text}
-            </p>
-            {task.solution}
-            <h3>Нэмэлт тайлбар</h3>
-            {task.informatics}
-            {task.ownSolution && (
-              <p className="text-base text-ink-soft">
-                bebras.org энэ бодлогын тайлбарыг нийтлээгүй тул тайлбарыг бид
-                бичив.
-              </p>
+            {prev ? <Neighbour task={prev} label="Өмнөх бодлого" /> : <span />}
+            {next && (
+              <Neighbour task={next} label="Дараагийн бодлого" alignEnd />
             )}
-          </div>
-        </Disclosure>
+          </nav>
 
-        <nav
-          aria-label="Бусад бодлого"
-          className="mt-14 grid max-w-[44rem] gap-3 sm:grid-cols-2"
-        >
-          {prev ? <Neighbour task={prev} label="Өмнөх бодлого" /> : <span />}
-          {next && <Neighbour task={next} label="Дараагийн бодлого" alignEnd />}
-        </nav>
-
-        <p className="mt-10 max-w-[44rem] text-base text-ink-soft">
-          Эх бодлого: «{task.original}»,{" "}
-          <a
-            href={attribution.tasksUrl}
-            className="underline underline-offset-4"
-          >
-            bebras.org
-          </a>
-          . Орчуулга{" "}
-          <a
-            href={attribution.licenseUrl}
-            className="underline underline-offset-4"
-          >
-            {attribution.license}
-          </a>{" "}
-          лицензтэй.
-        </p>
-      </Container>
-    </article>
+          <p className="mt-10 max-w-[44rem] text-base text-ink-soft">
+            Эх бодлого: «{task.original}»,{" "}
+            <a
+              href={attribution.tasksUrl}
+              className="underline underline-offset-4"
+            >
+              bebras.org
+            </a>
+            . Орчуулга{" "}
+            <a
+              href={attribution.licenseUrl}
+              className="underline underline-offset-4"
+            >
+              {attribution.license}
+            </a>{" "}
+            лицензтэй.
+          </p>
+        </Container>
+      </article>
+    </AnswerProvider>
   );
 }
 

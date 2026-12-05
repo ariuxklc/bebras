@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
+import { ageGroups, instructionsPath } from "@/content/groups";
 import { sections } from "@/content/sections";
 import { tasks } from "@/content/tasks";
 
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const section of Object.values(sections)) {
     for (const link of section.links) paths.add(link.href);
   }
+  for (const group of ageGroups) paths.add(instructionsPath(group));
   for (const task of tasks) paths.add(`/tasks/${task.slug}`);
   paths.add("/privacy");
 

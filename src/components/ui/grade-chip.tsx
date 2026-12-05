@@ -1,7 +1,10 @@
-import { type AgeGroup, categoryLabel, gradeLabel } from "@/content/groups";
+import { type AgeGroup, gradeLabel } from "@/content/groups";
 import { cn } from "@/lib/utils";
 
-/** The grade, always written out, on its pale category colour. */
+/**
+ * The grade, always written out, on its pale category colour; with
+ * `showCategory`, the international name beside it (WP2.4).
+ */
 export function GradeChip({
   group,
   showCategory = false,
@@ -23,8 +26,8 @@ export function GradeChip({
         {gradeLabel(group)}
       </span>
       {showCategory && (
-        <span className="font-display text-[0.875rem] text-ink-soft">
-          {categoryLabel(group)}
+        <span lang="en" className="font-display text-[0.875rem] text-ink-soft">
+          {group.name}
         </span>
       )}
     </span>

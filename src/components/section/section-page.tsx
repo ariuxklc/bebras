@@ -16,6 +16,7 @@ export function SectionPage({
   current,
   title,
   lead,
+  band,
   children,
 }: {
   section: SectionId;
@@ -23,13 +24,22 @@ export function SectionPage({
   current: string;
   title: ReactNode;
   lead?: ReactNode;
+  /** Extras for the title band: its colour, a line above, a row below. */
+  band?: { className?: string; above?: ReactNode; below?: ReactNode };
   children: ReactNode;
 }) {
   const { title: sectionTitle, links } = sections[section];
 
   return (
     <>
-      <PageBand title={title} lead={lead} />
+      <PageBand
+        title={title}
+        lead={lead}
+        above={band?.above}
+        className={band?.className}
+      >
+        {band?.below}
+      </PageBand>
       <Container className="grid gap-8 pt-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14 lg:pt-12">
         <nav
           aria-label={sectionTitle}

@@ -1,26 +1,27 @@
-# Revision log: organiser's documents of 2026-12-04
+# Revision log: organiser's documents
 
 What changed on the site for each item in BEBRAS-WP1.2 (content matrix),
-WP2.1 (terms and child-friendly text), WP1.1-BR03 (brand colours) and WP3.1
-(task fixes).
+WP2.1 (terms and child-friendly text), WP1.1-BR03 (brand colours), WP3.1 (task
+fixes) and WP2.4-WEB-IN (contest instructions and website content, section 10).
 
 Status: **done**; **hidden** (kept in the code, not shown until approved);
-**changed** (done differently, reason given); **not done** (reason given).
+**changed** (done differently, reason given); **not done** (reason given);
+**replaced** (a later document, WP2.4, gives new content; see section 10).
 
 ## 1. Menu and home page
 
-| Code   | Status  | Notes                                                                                                                                                                                                                                                                                                                      |
-| ------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NAV-01 | done    | Бебрасын тухай · Сорилгын бүтэц · Жишээ бодлого · Түгээмэл асуулт. Нүүр, Бүртгэл, Холбоо барих unchanged.                                                                                                                                                                                                                  |
-| H-01   | done    | «Бебрас Монгол» in the header, footer and browser tab title.                                                                                                                                                                                                                                                               |
-| H-02   | done    | «Компьютерын ухааны олон улсын сорилго».                                                                                                                                                                                                                                                                                   |
-| H-03   | done    | Hero text as given.                                                                                                                                                                                                                                                                                                        |
-| H-04   | done    | «Өөрийн ангийг сонгоод жишээ бодлого бодоорой.» / «Ангилалтай танилцах». English names and ages removed site-wide.                                                                                                                                                                                                         |
-| H-05   | done    | Statistics paragraph and the 2026 sentence, word for word.                                                                                                                                                                                                                                                                 |
-| H-06   | changed | The home page shows the WP2.1 §3 text (proposed there for the home page; WP2.1 was written after WP1.2) in its final wording. Its first sentence is the H-06 definition with «зорилготой компьютерын ухааны» added; Түгээмэл асуулт keeps H-06 word for word. «3 минут» removed here and on «Бебрасын бодлого гэж юу вэ?». |
-| H-07   | done    | «Өөрийн ангийн жишээ бодлогуудыг бодоорой.» / «Бүх жишээ бодлого», no fixed count.                                                                                                                                                                                                                                         |
-| H-08   | done    | «Сорилгын хуваарь. 2026 оны 12 дугаар сарын 3–11-нд бүртгэж, 19–20-нд сорилго зохион байгуулна.»                                                                                                                                                                                                                           |
-| H-09   | done    | «Эцэг эх, асран хамгаалагчдад», links to Түгээмэл асуулт.                                                                                                                                                                                                                                                                  |
+| Code   | Status   | Notes                                                                                                                                                                                                                                                                                                                      |
+| ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NAV-01 | done     | Бебрасын тухай · Сорилгын бүтэц · Жишээ бодлого · Түгээмэл асуулт. Нүүр, Бүртгэл, Холбоо барих unchanged.                                                                                                                                                                                                                  |
+| H-01   | done     | «Бебрас Монгол» in the header, footer and browser tab title.                                                                                                                                                                                                                                                               |
+| H-02   | done     | «Компьютерын ухааны олон улсын сорилго».                                                                                                                                                                                                                                                                                   |
+| H-03   | done     | Hero text as given.                                                                                                                                                                                                                                                                                                        |
+| H-04   | replaced | WP2.4 WEB-IN01 text «Өөрийн ангийг сонгоорой. Сорилгын заавартай танилцаж, жишээ бодлого бодоорой.»; «Ангилалтай танилцах» kept. Cards now show the international names, as WP2.4 asks.                                                                                                                                    |
+| H-05   | done     | Statistics paragraph and the 2026 sentence, word for word.                                                                                                                                                                                                                                                                 |
+| H-06   | changed  | The home page shows the WP2.1 §3 text (proposed there for the home page; WP2.1 was written after WP1.2) in its final wording. Its first sentence is the H-06 definition with «зорилготой компьютерын ухааны» added; Түгээмэл асуулт keeps H-06 word for word. «3 минут» removed here and on «Бебрасын бодлого гэж юу вэ?». |
+| H-07   | done     | «Өөрийн ангийн жишээ бодлогуудыг бодоорой.» / «Бүх жишээ бодлого», no fixed count.                                                                                                                                                                                                                                         |
+| H-08   | done     | «Сорилгын хуваарь. 2026 оны 12 дугаар сарын 3–11-нд бүртгэж, 19–20-нд сорилго зохион байгуулна.»                                                                                                                                                                                                                           |
+| H-09   | done     | «Эцэг эх, асран хамгаалагчдад», links to Түгээмэл асуулт.                                                                                                                                                                                                                                                                  |
 
 ## 2. About pages
 
@@ -39,22 +40,22 @@ Status: **done**; **hidden** (kept in the code, not shown until approved);
 
 ## 3. Contest pages
 
-| Code      | Status | Notes                                                                                                                                                                                      |
-| --------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A-01      | done   | I–VI with «1–2 дугаар анги», «3–4 дүгээр анги» … on the home page, categories, task list and task pages. Links to a category use `#angi-1-2` … `#angi-11-12`, not the English group names. |
-| A-02      | done   | Page lead.                                                                                                                                                                                 |
-| A-03      | done   | Each category shows «Жишээ сэдэв: …».                                                                                                                                                      |
-| D-08      | done   | «Ангиллыг хэн тогтоодог вэ?» removed.                                                                                                                                                      |
-| F-01      | done   | Page lead; place, device and minutes removed.                                                                                                                                              |
-| D-09      | done   | Second rounds abroad removed.                                                                                                                                                              |
-| F-02      | done   | Task count, time and answer formats removed.                                                                                                                                               |
-| F-03      | done   | «Хялбар, дунд, хүнд түвшний бодлого.»                                                                                                                                                      |
-| D-10      | done   | Section removed. Source and licence stay on every task page.                                                                                                                               |
-| D-11      | done   | All international weeks removed; schedule shows registration and «Монголын сорилго» dates.                                                                                                 |
-| D-12      | done   | Paragraph removed.                                                                                                                                                                         |
-| S-01      | done   | «Үнэлгээний аргачлал» in the menu, tab and page.                                                                                                                                           |
-| D-13–D-14 | hidden | Points table and the Сараа example are hidden (`rules.scoringApproved` in `src/config/rules.ts`).                                                                                          |
-| D-15      | done   | «Шагнал, урамшуулал. Монголын батлагдсан шагналын журмыг нийтэлнэ.» Certificates and medal picture removed.                                                                                |
+| Code      | Status   | Notes                                                                                                                                                                        |
+| --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-01      | replaced | WP2.4: no Roman numerals; every category shows the grade with its international name («1–2 дугаар анги · Pre-Primary»). Links to a category use `#angi-1-2` … `#angi-11-12`. |
+| A-02      | done     | Page lead.                                                                                                                                                                   |
+| A-03      | done     | Each category shows «Жишээ сэдэв: …».                                                                                                                                        |
+| D-08      | done     | «Ангиллыг хэн тогтоодог вэ?» removed.                                                                                                                                        |
+| F-01      | replaced | WP2.4 WEB-IN02 text is the page lead.                                                                                                                                        |
+| D-09      | done     | Second rounds abroad removed.                                                                                                                                                |
+| F-02      | replaced | WP2.4 WEB-IN02 table (tasks per level, total, minutes) and the sentence after it.                                                                                            |
+| F-03      | replaced | The table's Хялбар, Дунд, Хүнд columns now show the levels, so the separate sentence is gone.                                                                                |
+| D-10      | done     | Section removed. Source and licence stay on every task page.                                                                                                                 |
+| D-11      | done     | All international weeks removed; schedule shows registration and «Монголын сорилго» dates.                                                                                   |
+| D-12      | done     | Paragraph removed.                                                                                                                                                           |
+| S-01      | done     | «Үнэлгээний аргачлал» in the menu, tab and page.                                                                                                                             |
+| D-13–D-14 | replaced | WP2.4 WEB-IN04: the points table and the 1–4 example (45 + … = 106) are published. The Сараа example and «Таавал ашигтай юу?» are removed; `rules.scoringApproved` is gone.  |
+| D-15      | done     | «Шагнал, урамшуулал. Монголын батлагдсан шагналын журмыг нийтэлнэ.» Certificates and medal picture removed.                                                                  |
 
 ## 4. Tasks and terms
 
@@ -67,17 +68,17 @@ Status: **done**; **hidden** (kept in the code, not shown until approved);
 
 ## 5. Registration, FAQ, contact
 
-| Code      | Status  | Notes                                                                                                                                                                                                                                                      |
-| --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R-01      | done    | Status follows the dates: «Бүртгэл нээлттэй» until Dec 11, then «Бүртгэл дууссан», «Сорилго болж байна», «Сорилго дууссан». The «Бүртгүүлэх» button appears once a link is set (MN-12); until then: «Цахим бүртгэлийн холбоосыг батлагдмагц энд нийтэлнэ.» |
-| R-02      | changed | One «Бүртгэл» tile (3–11) and one «Монголын сорилго» tile (19–20) under «2026 оны 12 дугаар сарын», instead of separate start and end dates: shorter, same facts (decided with the site owner). The current phase has an orange edge.                      |
-| R-03      | done    | «Сурагчид сургууль, багшаараа дамжуулан бүртгүүлнэ.»                                                                                                                                                                                                       |
-| Q-01–Q-03 | done    | As given; no statistics.                                                                                                                                                                                                                                   |
-| Q-04      | changed | The three unconfirmed questions (count and time, penalty, awards) became one question with the given answer.                                                                                                                                               |
-| Q-05–Q-06 | done    | 2026 sentence; schedule and links.                                                                                                                                                                                                                         |
-| New FAQ   | hidden  | Fee, place, and how results are announced are in the list but hidden until they have answers.                                                                                                                                                              |
-| C-01–C-02 | done    | «Сорил» тестийн төв; 11-350927. English name removed.                                                                                                                                                                                                      |
-| C-03      | done    | Footer done. «Нууцлалын бодлого» page added (`/privacy`, linked in the footer). It only states how the site works; the organiser should approve the wording.                                                                                               |
+| Code      | Status   | Notes                                                                                                                                                                                                                                                      |
+| --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R-01      | done     | Status follows the dates: «Бүртгэл нээлттэй» until Dec 11, then «Бүртгэл дууссан», «Сорилго болж байна», «Сорилго дууссан». The «Бүртгүүлэх» button appears once a link is set (MN-12); until then: «Цахим бүртгэлийн холбоосыг батлагдмагц энд нийтэлнэ.» |
+| R-02      | changed  | One «Бүртгэл» tile (3–11) and one «Монголын сорилго» tile (19–20) under «2026 оны 12 дугаар сарын», instead of separate start and end dates: shorter, same facts (decided with the site owner). The current phase has an orange edge.                      |
+| R-03      | done     | «Сурагчид сургууль, багшаараа дамжуулан бүртгүүлнэ.»                                                                                                                                                                                                       |
+| Q-01–Q-03 | done     | As given; no statistics.                                                                                                                                                                                                                                   |
+| Q-04      | replaced | WP2.4 WEB-IN07: five questions with the given answers. The awards part of the old merged question is dropped; awards stay on Шагнал, урамшуулал.                                                                                                           |
+| Q-05–Q-06 | done     | 2026 sentence; schedule and links.                                                                                                                                                                                                                         |
+| New FAQ   | hidden   | Fee, place, and how results are announced are in the list but hidden until they have answers.                                                                                                                                                              |
+| C-01–C-02 | done     | «Сорил» тестийн төв; 11-350927. English name removed.                                                                                                                                                                                                      |
+| C-03      | done     | Footer done. «Нууцлалын бодлого» page added (`/privacy`, linked in the footer). It only states how the site works; the organiser should approve the wording.                                                                                               |
 
 ## 6. Brand (BR03) and wording (WP2.1)
 
@@ -87,8 +88,8 @@ items the first pass missed; those are now done. Full status:
 | Source                        | Status   | Notes                                                                                                                                                                                                                                                      |
 | ----------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | BR03 colours                  | done     | The nine colours are `--bebras-*` variables in `globals.css`. Every other tone on the site is a mix of them, so all pages use the same variables.                                                                                                          |
-| BR03 «Ангийн зургаан ангилал» | done     | The six pale category colours replace the bold grade colours on cards, chips, the hero stickers, the categories page and the task list. Grade and title always written.                                                                                    |
-| BR03 home layout A            | done     | Hero: «Сэтгэж суръя. Сонирхож нээе.», orange «Бүртгүүлэх» (dark text), blue «Жишээ бодлого». Category cards show the grade in bold and «Жишээ бодлого».                                                                                                    |
+| BR03 «Ангийн зургаан ангилал» | replaced | WP2.4 gives exact fill and border colours for the six categories; they replace the BR03 fills on cards, chips, the hero stickers, the categories page, the task list and the task pages. Grade always written.                                             |
+| BR03 home layout A            | done     | Hero: «Сэтгэж суръя. Сонирхож нээе.», orange «Бүртгүүлэх» (dark text), blue «Жишээ бодлого». Category cards follow WP2.4 WEB-IN01 (section 10).                                                                                                            |
 | BR03 decision (A + B + C)     | done     | Task pages take their category's colour, so grades 1–4 get the warm background. Rules and teacher pages keep the plain layout.                                                                                                                             |
 | BR03 buttons                  | done     | Primary blue/white; accent orange/#243247 (4.78:1); secondary white with blue border.                                                                                                                                                                      |
 | BR03 right/wrong              | done     | Pick a choice, «Хариултаа шалгаарай» → «Зөв бодлоо!» (green, tick) or «Дахин бодоод үзээрэй.» (red, cross). Solid colours with white text, unlike the pale fills.                                                                                          |
@@ -124,9 +125,15 @@ Shown now with the organiser's text: right to take part (2026), name «Бебр�
 Монгол», six categories, registration 12 дугаар сарын 3–11, contest 19–20,
 «Сорил» тестийн төв, 11-350927.
 
-Not shown until confirmed: number of tasks, duration, scoring, awards and
-certificates, fee, format and place, registration link, how results are
-announced, e-mail.
+Now shown from WP2.4: number of tasks, 1–4 time (40 minutes), 1–4 starting
+score (45), scoring.
+
+Not shown until confirmed: 5–12 time and starting score, awards and
+certificates, fee, place, registration link, how results are announced, e-mail.
+
+To confirm: D-04 says to publish the 2026 history row («Монгол Улс Бебрасын
+сорилгод оролцох эрхтэй болсон.») after confirmation. It is shown now, as on the
+home page and in Түгээмэл асуулт; we hide it if the organiser prefers.
 
 ## 9. Our own wording (not in the documents)
 
@@ -143,12 +150,37 @@ the text is ours. Please approve or replace:
   вэ?): T-05 names the skills without a definition.
 - About, «Сорилгын хуваарь» block: «Монголын сорилго 2026 оны 12 дугаар сарын
   19–20-нд болно.» (AB-04 gives only the link text).
-- FAQ titles «Бодлогын тоо, хугацаа, үнэлгээ, шагнал ямар байх вэ?» (Q-04) and
-  «Хэрхэн бүртгүүлэх вэ?» (R-03); the hidden questions for MN-10, MN-11, MN-13.
-- Үнэлгээний аргачлал, while the table is hidden: «Бодлого хялбар, дунд, хүнд
-  гэсэн гурван түвшинтэй.» and «Оноо тооцох аргачлалыг Монголын батлагдсан
-  журмаар нийтэлнэ.»
+- FAQ title «Хэрхэн бүртгүүлэх вэ?» (R-03); the hidden questions for MN-10,
+  MN-11, MN-13.
+- Сорилгын бүтэц, under the WP2.4 table: «5–12 дугаар ангийн хугацааг
+  батлагдсаны дараа нийтэлнэ.» (the cells show «—»).
+- Сорилгод оролцох заавар, first page: «Өөрийн ангийг сонгоорой.» (the first
+  sentence of the WP2.4 card text) above the six cards.
+- Ангилал page: a «Сорилгод оролцох заавар» link on each category (the WP2.4
+  menu name), for the path Нүүр → Ангилал → Заавар → Жишээ бодлого.
 - Task explanations that WP3.1 sheet 01 asks for (B04 condition, B06 feature
   table, B07 "unreachable is not deleted", B09 second 15-log route, B10
   sharing, B12 both sides playing best, B13 function, B14 final shape).
 - Each page's description for search engines (not shown on the page).
+
+## 10. Contest instructions and website content (WP2.4-WEB-IN v1.0)
+
+| Code     | Status   | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WEB-IN01 | done     | Home text as given. Each card: grade on the left, international name on the right (Pre-Primary, Primary, Benjamin, Cadet, Junior, Senior), then the number of tasks and the approved time («15 бодлого • 40 минут»; 5–12: «18 бодлого»), then «Заавар» and «Жишээ бодлого». No Roman numerals anywhere. Fill and border colours exactly as in the table.                                                                                                                                                              |
+| WEB-IN02 | done     | /contest/format: the text, the table and the sentence after it. 5–12 minutes show «—» (see the note below). Schedule and «Шат, оролцооны нөхцөл» kept.                                                                                                                                                                                                                                                                                                                                                                |
+| WEB-IN03 | done     | New sub-menu «Сорилгод оролцох заавар» after «Сорилгын бүтэц»: a page to choose the grade, and one page per category (`/contest/instructions/angi-1-2` …). Each: band in the category colour with grade, international name, «15 бодлого • 40 минут», «Гарааны оноо: 45»; the greeting («Сайн уу, бяцхан минж ээ!» for 1–4, «Сорилгод тавтай морил!» for 5–12); tasks per level; points table; the six steps; «Амжилт хүсье!» and «Жишээ бодлого бодох». 5–12 pages leave out time and starting score until approved. |
+| WEB-IN04 | done     | /contest/scoring: the text, the table, «1–4 дүгээр ангийн сурагчид 45 оноотой эхэлнэ.» and the example (= 106). The internal 5–12 proposal (54; 0–216) is not published.                                                                                                                                                                                                                                                                                                                                              |
+| WEB-IN05 | done     | Жишээ бодлого: the given text after the WP2.1 line «Өөрийгөө сориорой!»; link «Сорилгын заавар харах». On task pages the answer and explanation box appears once the student has checked an answer (tasks without choices show it at once).                                                                                                                                                                                                                                                                           |
+| WEB-IN06 | not done | The pre-start screen after login belongs to the contest system, which is not part of this site. The text is ready for whoever builds it.                                                                                                                                                                                                                                                                                                                                                                              |
+| WEB-IN07 | done     | The five questions and answers as given; 5–12 time to be added after approval.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| T01–T06  | not done | Login, server timer, autosave, navigation, auto-submit, server-side answers: contest system, not this site.                                                                                                                                                                                                                                                                                                                                                                                                           |
+| T07      | done     | Phone, tablet and computer layouts checked (375 px and 1280 px); levels always named, not shown by colour alone.                                                                                                                                                                                                                                                                                                                                                                                                      |
+| T08      | done     | All numbers (tasks per level, minutes, starting score, points) are in one file, `src/config/contest.ts`; cards, format table, instructions, scoring and FAQ read from it.                                                                                                                                                                                                                                                                                                                                             |
+
+Note on 5–12 minutes: the WP2.4 table has «50» for grades 5–12. Those four
+cells were typed in a later editing session than the rest of the file, but the
+note under the table, the WEB-IN03 rule, the FAQ note and section 05 all say
+the 5–12 time is not approved yet and must not be published as a number. So the
+site shows «—». Once the organiser confirms 50 minutes, one line in
+`src/config/contest.ts` shows it on every page.

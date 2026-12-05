@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { PageBand } from "@/components/section/page-band";
 import { Container } from "@/components/ui/container";
 import { Disclosure } from "@/components/ui/disclosure";
+import { older, points, taskCount, younger } from "@/config/contest";
 import { schedule } from "@/config/registration";
 
 export const metadata: Metadata = {
@@ -58,14 +59,37 @@ const faqs: { q: string; a?: ReactNode }[] = [
   },
   { q: "Хаана, юугаар бодох вэ?" },
   { q: "Оролцох хураамжтай юу?" },
+  // WP2.4 WEB-IN07; the numbers come from src/config/contest.ts.
   {
-    q: "Бодлогын тоо, хугацаа, үнэлгээ, шагнал ямар байх вэ?",
+    q: "Хэдэн бодлого бодох вэ?",
     a: (
       <p>
-        Бодлогын тоо, хугацаа, үнэлгээ, шагналын мэдээллийг Монголын батлагдсан
-        журмаар нийтэлнэ.
+        1–4 анги {taskCount(younger)}; 5–12 анги {taskCount(older)}.
       </p>
     ),
+  },
+  {
+    q: "Хугацаа хэд вэ?",
+    a: (
+      <p>
+        1–4 анги {younger.minutes} минут
+        {older.minutes ? `; 5–12 анги ${older.minutes} минут` : ""}.
+      </p>
+    ),
+  },
+  { q: "Хариулахгүй бол?", a: <p>Оноо өөрчлөгдөхгүй.</p> },
+  {
+    q: "Буруу хариулбал?",
+    a: (
+      <p>
+        Түвшнээс хамаарч {points.easy.wrong}, {points.medium.wrong},{" "}
+        {points.hard.wrong} оноо хасна.
+      </p>
+    ),
+  },
+  {
+    q: "Хэдэн хариулт сонгох вэ?",
+    a: <p>Дөрвөн сонголтоос нэгийг сонгоно.</p>,
   },
   { q: "Сорилгын дүнг хэзээ, хэрхэн мэдээлэх вэ?" },
   {

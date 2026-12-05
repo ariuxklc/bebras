@@ -2,19 +2,19 @@ import { ordinalRange } from "@/lib/mn";
 
 /**
  * The six categories (ангилал) of the Mongolian Bebras challenge, by school
- * grade. The ids follow the international Bebras age groups and stay in the
- * code: pages and links use `anchor()`, so no English name reaches the site
- * (A-01). Each category has its pale brand colour (BR03 «Ангийн зургаан
- * ангилал») and every card or chip also prints the grades, so colour is never
- * the only cue.
+ * grade. Each is shown by its grades with the international name beside them
+ * («1–2 дугаар анги | Pre-Primary», WP2.4 WEB-IN01), with no Roman numerals.
+ * Links use `anchor()`. Each category has its pale colour and border (WP2.4)
+ * and every card or chip also prints the grades, so colour is never the only
+ * cue.
  */
 export type GroupId =
   "pre-primary" | "primary" | "benjamins" | "cadets" | "juniors" | "seniors";
 
 export type AgeGroup = {
   id: GroupId;
-  /** Category numeral, «I ангилал» … «VI ангилал». */
-  numeral: string;
+  /** International name, shown beside the grades (WP2.4). */
+  name: string;
   /** First and last school grade. */
   from: number;
   to: number;
@@ -31,7 +31,7 @@ export type AgeGroup = {
 export const ageGroups: AgeGroup[] = [
   {
     id: "pre-primary",
-    numeral: "I",
+    name: "Pre-Primary",
     from: 1,
     to: 2,
     about: "Зураг, өнгө, хэлбэрийг харьцуулах.",
@@ -41,7 +41,7 @@ export const ageGroups: AgeGroup[] = [
   },
   {
     id: "primary",
-    numeral: "II",
+    name: "Primary",
     from: 3,
     to: 4,
     about: "Дүрэм, дараалал, үйлдлийн заавар.",
@@ -51,7 +51,7 @@ export const ageGroups: AgeGroup[] = [
   },
   {
     id: "benjamins",
-    numeral: "III",
+    name: "Benjamin",
     from: 5,
     to: 6,
     about: "Шийдвэрийн мод, программ, өгөгдлийн загвар.",
@@ -61,7 +61,7 @@ export const ageGroups: AgeGroup[] = [
   },
   {
     id: "cadets",
-    numeral: "IV",
+    name: "Cadet",
     from: 7,
     to: 8,
     about: "Олон алхамт бодлого, хамгийн богино зам, зэрэгцээ үйлдэл.",
@@ -71,7 +71,7 @@ export const ageGroups: AgeGroup[] = [
   },
   {
     id: "juniors",
-    numeral: "V",
+    name: "Junior",
     from: 9,
     to: 10,
     about: "Граф, автомат, стратеги, мэдээллийн аюулгүй байдал.",
@@ -81,7 +81,7 @@ export const ageGroups: AgeGroup[] = [
   },
   {
     id: "seniors",
-    numeral: "VI",
+    name: "Senior",
     from: 11,
     to: 12,
     about: "Функц, программчлал, хийсвэр загвар.",
@@ -107,7 +107,7 @@ export function anchor(group: AgeGroup) {
   return `angi-${group.from}-${group.to}`;
 }
 
-/** «III ангилал» */
-export function categoryLabel(group: AgeGroup) {
-  return `${group.numeral} ангилал`;
+/** The category's contest instructions page (WP2.4 WEB-IN03). */
+export function instructionsPath(group: AgeGroup) {
+  return `/contest/instructions/${anchor(group)}`;
 }

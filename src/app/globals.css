@@ -15,13 +15,22 @@
   --bebras-success: #27834a; /* right answer, with an icon and words */
   --bebras-error: #c62828; /* wrong answer, errors, with an icon and words */
 
-  /* The six categories («Ангийн зургаан ангилал»), 1–2 to 11–12 дугаар анги. */
-  --bebras-category-1: #fff3e3;
-  --bebras-category-2: #fff0bf;
-  --bebras-category-3: #eaf2fc;
-  --bebras-category-4: #dcefe9;
-  --bebras-category-5: #e9e5f5;
-  --bebras-category-6: #e1e8f2;
+  /*
+   * The six categories, 1–2 to 11–12 дугаар анги: fill and border colours from
+   * WP2.4 (WEB-IN01), which replace the earlier BR03 fills.
+   */
+  --bebras-category-1: #fdf3e5;
+  --bebras-category-1-edge: #f2c69b;
+  --bebras-category-2: #fcf1c4;
+  --bebras-category-2-edge: #ffd15b;
+  --bebras-category-3: #ebf2fb;
+  --bebras-category-3-edge: #a8bbd0;
+  --bebras-category-4: #dfeee9;
+  --bebras-category-4-edge: #8bbfa5;
+  --bebras-category-5: #e8e5f4;
+  --bebras-category-5-edge: #a7afca;
+  --bebras-category-6: #e2e8f1;
+  --bebras-category-6-edge: #849db9;
 }
 
 /*
@@ -48,9 +57,8 @@
   --color-error: var(--bebras-error);
 
   /*
-   * Category fills, and a darker edge of the same hue so a card or chip keeps
-   * its outline on white and on the pale blue bands. The grade is always
-   * written on it: colour is never the only cue.
+   * Category fills and their borders (WP2.4). The grade is always written on
+   * them: colour is never the only cue.
    */
   --color-grade-1: var(--bebras-category-1);
   --color-grade-2: var(--bebras-category-2);
@@ -58,36 +66,14 @@
   --color-grade-4: var(--bebras-category-4);
   --color-grade-5: var(--bebras-category-5);
   --color-grade-6: var(--bebras-category-6);
-  --color-grade-1-edge: color-mix(
-    in srgb,
-    var(--bebras-category-1),
-    var(--bebras-accent) 40%
-  );
-  --color-grade-2-edge: color-mix(
-    in srgb,
-    var(--bebras-category-2),
-    var(--bebras-secondary) 75%
-  );
-  --color-grade-3-edge: color-mix(
-    in srgb,
-    var(--bebras-category-3),
-    var(--bebras-primary) 30%
-  );
-  --color-grade-4-edge: color-mix(
-    in srgb,
-    var(--bebras-category-4),
-    var(--bebras-success) 45%
-  );
-  --color-grade-5-edge: color-mix(
-    in srgb,
-    var(--bebras-category-5),
-    var(--bebras-primary) 30%
-  );
-  --color-grade-6-edge: color-mix(
-    in srgb,
-    var(--bebras-category-6),
-    var(--bebras-primary) 45%
-  );
+  --color-grade-1-edge: var(--bebras-category-1-edge);
+  --color-grade-2-edge: var(--bebras-category-2-edge);
+  --color-grade-3-edge: var(--bebras-category-3-edge);
+  --color-grade-4-edge: var(--bebras-category-4-edge);
+  --color-grade-5-edge: var(--bebras-category-5-edge);
+  --color-grade-6-edge: var(--bebras-category-6-edge);
+  /* Table header rows, as in the WP2.4 tables (#E2E8F1). */
+  --color-table-head: var(--bebras-category-6);
 
   --font-display: var(--font-noto-sans);
   --font-sans: var(--font-noto-sans);

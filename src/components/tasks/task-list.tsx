@@ -2,7 +2,7 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { anchor, categoryLabel, gradeLabel } from "@/content/groups";
+import { anchor, gradeLabel } from "@/content/groups";
 import { difficultyLabel, tasksByGroup } from "@/content/tasks";
 import { cn } from "@/lib/utils";
 
@@ -31,8 +31,11 @@ export function TaskList() {
             )}
           >
             {gradeLabel(group)}
-            <span className="font-display text-lg font-medium text-ink">
-              {categoryLabel(group)}
+            <span
+              lang="en"
+              className="font-display text-lg font-medium text-ink"
+            >
+              {group.name}
             </span>
           </h2>
 

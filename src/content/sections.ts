@@ -24,6 +24,7 @@ export const sections = {
     links: [
       { label: "Ангилал", href: "/contest" },
       { label: "Сорилгын бүтэц", href: "/contest/format" },
+      { label: "Сорилгод оролцох заавар", href: "/contest/instructions" },
       { label: "Үнэлгээний аргачлал", href: "/contest/scoring" },
       { label: "Шагнал, урамшуулал", href: "/contest/awards" },
       { label: "Сэдвийн агуулга", href: "/contest/topics" },
