@@ -40,22 +40,22 @@ Status: **done**; **hidden** (kept in the code, not shown until approved);
 
 ## 3. Contest pages
 
-| Code      | Status   | Notes                                                                                                                                                                        |
-| --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A-01      | replaced | WP2.4: no Roman numerals; every category shows the grade with its international name («1–2 дугаар анги · Pre-Primary»). Links to a category use `#angi-1-2` … `#angi-11-12`. |
-| A-02      | done     | Page lead.                                                                                                                                                                   |
-| A-03      | done     | Each category shows «Жишээ сэдэв: …».                                                                                                                                        |
-| D-08      | done     | «Ангиллыг хэн тогтоодог вэ?» removed.                                                                                                                                        |
-| F-01      | replaced | WP2.4 WEB-IN02 text is the page lead.                                                                                                                                        |
-| D-09      | done     | Second rounds abroad removed.                                                                                                                                                |
-| F-02      | replaced | WP2.4 WEB-IN02 table (tasks per level, total, minutes) and the sentence after it.                                                                                            |
-| F-03      | replaced | The table's Хялбар, Дунд, Хүнд columns now show the levels, so the separate sentence is gone.                                                                                |
-| D-10      | done     | Section removed. Source and licence stay on every task page.                                                                                                                 |
-| D-11      | done     | All international weeks removed; schedule shows registration and «Монголын сорилго» dates.                                                                                   |
-| D-12      | done     | Paragraph removed.                                                                                                                                                           |
-| S-01      | done     | «Үнэлгээний аргачлал» in the menu, tab and page.                                                                                                                             |
-| D-13–D-14 | replaced | WP2.4 WEB-IN04: the points table and the 1–4 example (45 + … = 106) are published. The Сараа example and «Таавал ашигтай юу?» are removed; `rules.scoringApproved` is gone.  |
-| D-15      | done     | «Шагнал, урамшуулал. Монголын батлагдсан шагналын журмыг нийтэлнэ.» Certificates and medal picture removed.                                                                  |
+| Code      | Status   | Notes                                                                                                                                                                                                                                 |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-01      | replaced | WP2.4: no Roman numerals; every category shows the grade with its international name («1–2 дугаар анги · Pre-Primary»). Links to a category use `#angi-1-2` … `#angi-11-12`.                                                          |
+| A-02      | done     | Page lead.                                                                                                                                                                                                                            |
+| A-03      | done     | Each category shows «Жишээ сэдэв: …».                                                                                                                                                                                                 |
+| D-08      | done     | «Ангиллыг хэн тогтоодог вэ?» removed.                                                                                                                                                                                                 |
+| F-01      | replaced | WP2.4 WEB-IN02 text is the page lead.                                                                                                                                                                                                 |
+| D-09      | done     | Second rounds abroad removed.                                                                                                                                                                                                         |
+| F-02      | replaced | WP2.4 WEB-IN02 table (tasks per level, total, minutes) and the sentence after it.                                                                                                                                                     |
+| F-03      | replaced | The table's Хялбар, Дунд, Хүнд columns now show the levels, so the separate sentence is gone.                                                                                                                                         |
+| D-10      | done     | Section removed. Source and licence stay on every task page.                                                                                                                                                                          |
+| D-11      | done     | All international weeks removed; schedule shows registration and «Монголын сорилго» dates.                                                                                                                                            |
+| D-12      | done     | Paragraph removed.                                                                                                                                                                                                                    |
+| S-01      | done     | «Үнэлгээний аргачлал» in the menu, tab and page.                                                                                                                                                                                      |
+| D-13–D-14 | replaced | WP2.4 WEB-IN04: the points table and the 1–4 example (45 + … = 106) are published. The Сараа example and «Таавал ашигтай юу?» are removed; `rules.scoringApproved` is gone.                                                           |
+| D-15      | replaced | Renamed «Сертификат ба гүйцэтгэлийн тайлан». The placeholder «Монголын батлагдсан шагналын журмыг нийтэлнэ.» is replaced by the certificates and performance reports text the user gave (see section 9). Medal picture stays removed. |
 
 ## 4. Tasks and terms
 
@@ -74,10 +74,10 @@ Status: **done**; **hidden** (kept in the code, not shown until approved);
 | R-02      | changed  | One «Бүртгэл» tile (3–11) and one «Монголын сорилго» tile (19–20) under «2026 оны 12 дугаар сарын», instead of separate start and end dates: shorter, same facts (decided with the site owner). The current phase has an orange edge.                      |
 | R-03      | done     | «Сурагчид сургууль, багшаараа дамжуулан бүртгүүлнэ.»                                                                                                                                                                                                       |
 | Q-01–Q-03 | done     | As given; no statistics.                                                                                                                                                                                                                                   |
-| Q-04      | replaced | WP2.4 WEB-IN07: five questions with the given answers. The awards part of the old merged question is dropped; awards stay on Шагнал, урамшуулал.                                                                                                           |
+| Q-04      | replaced | WP2.4 WEB-IN07: five questions with the given answers. The awards part of the old merged question is dropped; awards stay on «Сертификат ба гүйцэтгэлийн тайлан».                                                                                          |
 | Q-05–Q-06 | done     | 2026 sentence; schedule and links.                                                                                                                                                                                                                         |
 | New FAQ   | hidden   | Fee, place, and how results are announced are in the list but hidden until they have answers.                                                                                                                                                              |
-| C-01–C-02 | done     | «Сорил» тестийн төв; 11-350927. English name removed.                                                                                                                                                                                                      |
+| C-01–C-02 | done     | «Сорил» тестийн төв; 11-350927; info@soril.mn (given by the user). English name removed.                                                                                                                                                                   |
 | C-03      | done     | Footer done. «Нууцлалын бодлого» page added (`/privacy`, linked in the footer). It only states how the site works; the organiser should approve the wording.                                                                                               |
 
 ## 6. Brand (BR03) and wording (WP2.1)
@@ -128,8 +128,17 @@ Shown now with the organiser's text: right to take part (2026), name «Бебр�
 Now shown from WP2.4: number of tasks, 1–4 time (40 minutes), 1–4 starting
 score (45), scoring.
 
-Not shown until confirmed: 5–12 time and starting score, awards and
-certificates, fee, place, registration link, how results are announced, e-mail.
+Not shown until confirmed: 5–12 time and starting score, awards (other than
+the certificate and report below), fee, place, how results are announced.
+
+E-mail: info@soril.mn on Холбоо барих (given by the user).
+
+«Сертификат ба гүйцэтгэлийн тайлан» (formerly «Шагнал, урамшуулал»): an
+electronic certificate of participation and an online performance report for
+every pupil (text given by the user, see section 9).
+
+Registration link (MN-12): set to burtgel.minj.mn, which also runs the
+contest.
 
 To confirm: D-04 says to publish the 2026 history row («Монгол Улс Бебрасын
 сорилгод оролцох эрхтэй болсон.») after confirmation. It is shown now, as on the
@@ -140,7 +149,15 @@ home page and in Түгээмэл асуулт; we hide it if the organiser pref
 The documents say what to show; in these places they give no exact words, so
 the text is ours. Please approve or replace:
 
-- «Нууцлалын бодлого» page (C-03 asks for a privacy policy, no text given).
+- «Нууцлалын бодлого» page (C-03 asks for a privacy policy, no text given),
+  including «Цахим бүртгэл болон сорилго тусдаа сайт болох burtgel.minj.mn
+  дээр явагдана. Тэнд оруулсан мэдээлэл энэ сайтад ирэхгүй, тухайн системд
+  хадгалагдана.»
+- «Сертификат ба гүйцэтгэлийн тайлан» (`/contest/awards`, formerly «Шагнал,
+  урамшуулал»): the user gave the text in English, then confirmed the Mongolian
+  title and the two parts («Оролцооны сертификат», «Гүйцэтгэлийн тайлан»). The
+  lead «Оролцоо бүр үнэ цэнэтэй, сорилго бүр өсөж хөгжих боломж.» is still our
+  translation.
 - Бүртгэл: the status headings («Бүртгэл нээлттэй», «Бүртгэл дууссан»,
   «Сорилго болж байна», «Сорилго дууссан», «Бүртгэл … -нд эхэлнэ») and, until
   MN-12, «Цахим бүртгэлийн холбоосыг батлагдмагц энд нийтэлнэ.» On the contest

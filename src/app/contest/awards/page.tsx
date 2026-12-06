@@ -1,24 +1,37 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { SectionPage } from "@/components/section/section-page";
 
 export const metadata: Metadata = {
-  title: "Шагнал, урамшуулал",
-  description: "Монголын Бебрасын сорилгын шагнал, урамшуулал.",
+  title: "Сертификат ба гүйцэтгэлийн тайлан",
+  description:
+    "Бебрас сорилгод оролцсон сурагч бүр цахим сертификат болон гүйцэтгэлийн тайлан авна.",
 };
 
+/**
+ * Certificates and performance reports (formerly «Шагнал, урамшуулал»; the URL
+ * stays /contest/awards). Title and text as the user gave them; it replaces
+ * the D-15 placeholder («Монголын батлагдсан шагналын журмыг нийтэлнэ.»). See
+ * revision-log.md section 9.
+ */
 export default function AwardsPage() {
   return (
     <SectionPage
       section="contest"
       current="/contest/awards"
-      title="Шагнал, урамшуулал"
-      lead="Монголын батлагдсан шагналын журмыг нийтэлнэ."
+      title="Сертификат ба гүйцэтгэлийн тайлан"
+      lead="Оролцоо бүр үнэ цэнэтэй, сорилго бүр өсөж хөгжих боломж."
     >
       <div className="prose-mn">
+        <h2>Оролцооны сертификат</h2>
         <p>
-          Асуулт байвал <Link href="/contact">бидэнтэй холбогдоорой</Link>.
+          Бебрас сорилгод оролцсон сурагч бүрт оролцсоныг нь баталгаажуулсан
+          цахим сертификат олгоно.
+        </p>
+        <h2>Гүйцэтгэлийн тайлан</h2>
+        <p>
+          Сурагч бүр сорилгын үр дүн, гүйцэтгэл, давуу тал болон цаашид
+          хөгжүүлэх чиглэлээ харуулсан тайланг онлайнаар авна.
         </p>
       </div>
     </SectionPage>

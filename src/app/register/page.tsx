@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
-import Link from "next/link";
 
 import { PageBand } from "@/components/section/page-band";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,16 +37,6 @@ export default function RegisterPage() {
           className="max-w-[44rem] rounded-2xl bg-gold-soft p-5 sm:p-7"
         >
           <Status />
-          <p className="mt-6 max-w-[56ch]">
-            Асуулт байвал{" "}
-            <Link
-              href="/contact"
-              className="text-sky underline underline-offset-4"
-            >
-              зохион байгуулагчтай холбогдоорой
-            </Link>
-            .
-          </p>
         </section>
       </Container>
     </>

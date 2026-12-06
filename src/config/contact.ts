@@ -13,4 +13,5 @@ export const contact: {
 } = {
   organizerMn: "«Сорил» тестийн төв",
   phone: "11-350927",
+  email: "info@soril.mn",
 };

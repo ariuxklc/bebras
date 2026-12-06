@@ -99,15 +99,15 @@ them; keep to one level of disclosure; label each one with what is inside.
 
 ## 4. Information architecture
 
-| Top menu        | Route       | Sub-pages (left tabs)                                                                                                                                                                                                                   |
-| --------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Нүүр            | `/`         | none                                                                                                                                                                                                                                    |
-| Бебрасын тухай  | `/about`    | Бебрас гэж юу вэ? · Монголын Бебрасын түүх `/about/history` · Бебрасын бодлогын онцлог `/about/community`                                                                                                                               |
-| Сорилгын бүтэц  | `/contest`  | Ангилал · Сорилгын бүтэц `/contest/format` · Сорилгод оролцох заавар `/contest/instructions` (+ one page per grade) · Үнэлгээний аргачлал `/contest/scoring` · Шагнал, урамшуулал `/contest/awards` · Сэдвийн агуулга `/contest/topics` |
-| Жишээ бодлого   | `/tasks`    | Жишээ бодлого · Бебрасын бодлого гэж юу вэ? `/tasks/about`; each task at `/tasks/[slug]`                                                                                                                                                |
-| Бүртгэл         | `/register` | none (where today falls in the schedule, and the dates)                                                                                                                                                                                 |
-| Түгээмэл асуулт | `/faq`      | none                                                                                                                                                                                                                                    |
-| Холбоо барих    | `/contact`  | none                                                                                                                                                                                                                                    |
+| Top menu        | Route       | Sub-pages (left tabs)                                                                                                                                                                                                                                  |
+| --------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Нүүр            | `/`         | none                                                                                                                                                                                                                                                   |
+| Бебрасын тухай  | `/about`    | Бебрас гэж юу вэ? · Монголын Бебрасын түүх `/about/history` · Бебрасын бодлогын онцлог `/about/community`                                                                                                                                              |
+| Сорилгын бүтэц  | `/contest`  | Ангилал · Сорилгын бүтэц `/contest/format` · Сорилгод оролцох заавар `/contest/instructions` (+ one page per grade) · Үнэлгээний аргачлал `/contest/scoring` · Сертификат ба гүйцэтгэлийн тайлан `/contest/awards` · Сэдвийн агуулга `/contest/topics` |
+| Жишээ бодлого   | `/tasks`    | Жишээ бодлого · Бебрасын бодлого гэж юу вэ? `/tasks/about`; each task at `/tasks/[slug]`                                                                                                                                                               |
+| Бүртгэл         | `/register` | none (where today falls in the schedule, and the dates)                                                                                                                                                                                                |
+| Түгээмэл асуулт | `/faq`      | none                                                                                                                                                                                                                                                   |
+| Холбоо барих    | `/contact`  | none                                                                                                                                                                                                                                                   |
 
 The home page follows BR03's layout A: hero with the slogan «Сэтгэж суръя.
 Сонирхож нээе.», an orange «Бүртгүүлэх» and a blue «Жишээ бодлого» button; the
@@ -324,7 +324,9 @@ Contest numbers (tasks, minutes, starting score, points) come only from
 The organiser still has to confirm (WP1.2, MN-01…MN-14): right to take part,
 official name, categories, registration and contest dates, number of tasks,
 duration, scoring, awards and certificates, fee, format and place,
-registration link, how results are announced, phone and e-mail.
+registration link, how results are announced, phone and e-mail. Since
+confirmed: registration link (burtgel.minj.mn), phone 11-350927, e-mail
+info@soril.mn.
 
 - Published from WP2.4: number of tasks, 1–4 time and starting score, the
   points table, the contest instructions per grade.
@@ -334,12 +336,17 @@ registration link, how results are announced, phone and e-mail.
   hidden).
 - Shown with organiser text: the 2026 schedule (registration 12 дугаар сарын
   3–11, contest 19–20), the six categories, «Сорил» тестийн төв, 11-350927.
-- Registration has no link yet: pupils register through their school and
-  teacher. Paste the registration link (and later the contest-system link) at
-  the top of `src/config/registration.ts`; the buttons appear on their dates.
+- Registration and the contest run on a separate site, burtgel.minj.mn. Both
+  links are set at the top of `src/config/registration.ts`; the «Бүртгүүлэх»
+  and «Сорилгод нэвтрэх» buttons appear on their dates.
 - Privacy policy (WP1.2, C-03) at `/privacy`, linked from the footer. It only
-  states how the site works; the organiser should approve the wording.
+  states how the site works, and says that registration (and the contest)
+  happen on the separate site from the registration link, whose data stays
+  there; the organiser should approve the wording.
 - Hidden until approved: the awards block on `/about` (`rules.awardsApproved`).
+- Сертификат ба гүйцэтгэлийн тайлан (`/contest/awards`, formerly «Шагнал,
+  урамшуулал»): certificate of participation and performance report, one after
+  the other as h2 sections.
 - A Mongolian-speaking teacher should review all translations.
 
 ## 12. Development notes
