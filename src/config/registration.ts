@@ -1,15 +1,44 @@
 import { ordinal } from "@/lib/mn";
 
+/* -------------------------------------------------------------------------
+ * LINKS: paste each link between the quotes, e.g. "https://example.mn/form".
+ * Leave "" while there is none: the site then shows the waiting text and no
+ * button, so nothing is broken.
+ * ---------------------------------------------------------------------- */
+
 /**
- * The Mongolian Bebras schedule. Registration runs on the contest system, not
- * on this site: when it is ready, put its address in `url` and the Бүртгэл
- * page and the home page show a «Бүртгүүлэх» button.
+ * Цахим бүртгэл (MN-12). While registration is open (see the dates below) the
+ * home page and Бүртгэл show a «Бүртгүүлэх» button that opens this link.
+ */
+const REGISTRATION_LINK = "https://burtgel.minj.mn/";
+
+/**
+ * The contest system. On the contest days the home page and Бүртгэл show a
+ * «Сорилгод нэвтрэх» button that opens this link.
+ */
+const CONTEST_LINK = "https://burtgel.minj.mn/";
+
+/* ---------------------------------------------------------------------- */
+
+/** A pasted link without "https://" still works; "" means no link. */
+function externalLink(link: string) {
+  const url = link.trim();
+  if (!url) return undefined;
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
+
+/**
+ * The Mongolian Bebras schedule. Registration and the contest run on the
+ * contest system, not on this site; the links above lead there.
  *
  * Every page builds its dates from these numbers, so a change here updates the
  * whole site.
  */
 export const registration: {
+  /** Цахим бүртгэл, from REGISTRATION_LINK. */
   url?: string;
+  /** The contest system, from CONTEST_LINK. */
+  contestUrl?: string;
   year: number;
   month: number;
   /** Registration, first and last day. */
@@ -19,6 +48,8 @@ export const registration: {
   contestFrom: number;
   contestTo: number;
 } = {
+  url: externalLink(REGISTRATION_LINK),
+  contestUrl: externalLink(CONTEST_LINK),
   year: 2026,
   month: 12,
   opens: 3,

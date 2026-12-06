@@ -143,7 +143,9 @@ the text is ours. Please approve or replace:
 - «Нууцлалын бодлого» page (C-03 asks for a privacy policy, no text given).
 - Бүртгэл: the status headings («Бүртгэл нээлттэй», «Бүртгэл дууссан»,
   «Сорилго болж байна», «Сорилго дууссан», «Бүртгэл … -нд эхэлнэ») and, until
-  MN-12, «Цахим бүртгэлийн холбоосыг батлагдмагц энд нийтэлнэ.»
+  MN-12, «Цахим бүртгэлийн холбоосыг батлагдмагц энд нийтэлнэ.» On the contest
+  days, once the contest-system link is set: a «Сорилгод нэвтрэх» button on the
+  home page and Бүртгэл («нэвтрэх» as in the WP2.4 user flow).
 - Task pages: «Эхлээд нэг хариултаа сонгоорой.» when «Хариултаа шалгаарай» is
   pressed with nothing chosen.
 - Definitions of «Ерөнхийлөх» (Сэдвийн агуулга) and «Үнэлэх» (Бебрас гэж юу

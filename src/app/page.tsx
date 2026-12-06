@@ -1,4 +1,5 @@
 import type { Route } from "next";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,7 +11,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { GradeChip } from "@/components/ui/grade-chip";
 import { illustrations } from "@/components/ui/illustrated";
-import { registration, schedule } from "@/config/registration";
+import {
+  registration,
+  registrationStatus,
+  schedule,
+} from "@/config/registration";
 import { siteConfig } from "@/config/site";
 import { ageGroups } from "@/content/groups";
 import { getTask, homeTaskPicks } from "@/content/tasks";
@@ -146,22 +151,7 @@ function Hero() {
             тооцоолох сэтгэлгээгээ хөгжүүлнэ. Программчлалын мэдлэг шаардахгүй.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {/* Straight to the contest system once registration is open. */}
-            {registration.url ? (
-              <a
-                href={registration.url}
-                className={buttonVariants({ variant: "accent" })}
-              >
-                Бүртгүүлэх
-              </a>
-            ) : (
-              <Link
-                href="/register"
-                className={buttonVariants({ variant: "accent" })}
-              >
-                Бүртгүүлэх
-              </Link>
-            )}
+            <MainAction />
             <Link href="/tasks" className={buttonVariants()}>
               Жишээ бодлого
             </Link>
@@ -183,6 +173,38 @@ function Hero() {
         />
       </svg>
     </section>
+  );
+}
+
+/**
+ * The orange button: straight to the contest system when its link is set, to
+ * the registration form while registration is open, otherwise to Бүртгэл.
+ * Cached for an hour, so it changes over on its own when a date passes.
+ */
+async function MainAction() {
+  "use cache";
+  cacheLife("hours");
+  const status = registrationStatus();
+  const accent = buttonVariants({ variant: "accent" });
+
+  if (status === "contest" && registration.contestUrl) {
+    return (
+      <a href={registration.contestUrl} className={accent}>
+        Сорилгод нэвтрэх
+      </a>
+    );
+  }
+  if (status === "open" && registration.url) {
+    return (
+      <a href={registration.url} className={accent}>
+        Бүртгүүлэх
+      </a>
+    );
+  }
+  return (
+    <Link href="/register" className={accent}>
+      Бүртгүүлэх
+    </Link>
   );
 }
 

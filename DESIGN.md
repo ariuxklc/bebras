@@ -335,7 +335,8 @@ registration link, how results are announced, phone and e-mail.
 - Shown with organiser text: the 2026 schedule (registration 12 дугаар сарын
   3–11, contest 19–20), the six categories, «Сорил» тестийн төв, 11-350927.
 - Registration has no link yet: pupils register through their school and
-  teacher. Set `registration.url` when there is one.
+  teacher. Paste the registration link (and later the contest-system link) at
+  the top of `src/config/registration.ts`; the buttons appear on their dates.
 - Privacy policy (WP1.2, C-03) at `/privacy`, linked from the footer. It only
   states how the site works; the organiser should approve the wording.
 - Hidden until approved: the awards block on `/about` (`rules.awardsApproved`).
