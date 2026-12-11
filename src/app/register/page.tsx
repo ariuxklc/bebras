@@ -86,6 +86,7 @@ async function Status() {
         <DateTile
           label="Бүртгэл"
           days={schedule.registrationDays}
+          note={schedule.closing}
           now={status === "open"}
         />
         <DateTile
@@ -101,10 +102,12 @@ async function Status() {
 function DateTile({
   label,
   days,
+  note,
   now,
 }: {
   label: string;
   days: string;
+  note?: string;
   now: boolean;
 }) {
   return (
@@ -121,6 +124,7 @@ function DateTile({
       <p className="font-display text-[2.5rem] leading-none font-bold text-sky tabular-nums">
         {days}
       </p>
+      {note && <p className="mt-2 text-ink-soft">{note}</p>}
     </li>
   );
 }

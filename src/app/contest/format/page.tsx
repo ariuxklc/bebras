@@ -33,7 +33,8 @@ export default function FormatPage() {
         <ul>
           <li>
             Бүртгэл:{" "}
-            <span className="whitespace-nowrap">{schedule.registration}</span>
+            <span className="whitespace-nowrap">{schedule.registration}</span> (
+            {schedule.closing})
           </li>
           <li>
             Монголын сорилго:{" "}
