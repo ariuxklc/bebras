@@ -44,6 +44,9 @@ export const registration: {
   /** Registration, first and last day. */
   opens: number;
   closes: number;
+  /** Registration opens on its first day and closes on its last, "HH:MM". */
+  opensAt: string;
+  closesAt: string;
   /** The contest, first and last day. */
   contestFrom: number;
   contestTo: number;
@@ -52,8 +55,10 @@ export const registration: {
   contestUrl: externalLink(CONTEST_LINK),
   year: 2026,
   month: 12,
-  opens: 3,
-  closes: 11,
+  opens: 2,
+  opensAt: "09:00",
+  closes: 14,
+  closesAt: "18:00",
   contestFrom: 19,
   contestTo: 20,
 };
@@ -80,18 +85,22 @@ export const schedule = {
   sentence: `${year} оны ${monthOf} ${opens}–${closes}-нд бүртгэж, ${contestFrom}–${contestTo}-нд сорилго зохион байгуулна.`,
 };
 
-/** Which part of the schedule today falls in (Mongolian time). */
+/** A day of the schedule's month at "HH:MM" in Mongolian time (UTC+8). */
+function moment(day: number, time = "00:00") {
+  const [hours, minutes] = time.split(":").map(Number);
+  return Date.UTC(year, month - 1, day, hours - 8, minutes);
+}
+
+/**
+ * Which part of the schedule `now` falls in. Registration runs from its
+ * opening time to its closing time; the contest days run midnight to
+ * midnight, Mongolian time.
+ */
 export function registrationStatus(now = new Date()) {
-  const ulaanbaatar = new Date(now.getTime() + 8 * 60 * 60 * 1000);
-  const today = Date.UTC(
-    ulaanbaatar.getUTCFullYear(),
-    ulaanbaatar.getUTCMonth(),
-    ulaanbaatar.getUTCDate(),
-  );
-  const day = (d: number) => Date.UTC(year, month - 1, d);
-  if (today < day(opens)) return "before";
-  if (today <= day(closes)) return "open";
-  if (today < day(contestFrom)) return "closed";
-  if (today <= day(contestTo)) return "contest";
+  const time = now.getTime();
+  if (time < moment(opens, registration.opensAt)) return "before";
+  if (time < moment(closes, registration.closesAt)) return "open";
+  if (time < moment(contestFrom)) return "closed";
+  if (time < moment(contestTo + 1)) return "contest";
   return "after";
 }

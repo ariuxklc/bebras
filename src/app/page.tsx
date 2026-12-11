@@ -179,11 +179,12 @@ function Hero() {
 /**
  * The orange button: straight to the contest system when its link is set, to
  * the registration form while registration is open, otherwise to Бүртгэл.
- * Cached for an hour, so it changes over on its own when a date passes.
+ * Cached for a minute, so it changes over on its own at the opening and
+ * closing times.
  */
 async function MainAction() {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
   const status = registrationStatus();
   const accent = buttonVariants({ variant: "accent" });
 

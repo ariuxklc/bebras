@@ -45,12 +45,12 @@ export default function RegisterPage() {
 
 /**
  * Where today falls in the schedule, then the two dates (R-01, R-02). Cached
- * for an hour, so the page stays static and still turns over on its own when
- * a date passes.
+ * for a minute, so the page stays fast and still turns over on its own at the
+ * opening and closing times.
  */
 async function Status() {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
   const status = registrationStatus();
 
   return (
