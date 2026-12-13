@@ -57,7 +57,7 @@ export const registration: {
   month: 12,
   opens: 2,
   opensAt: "09:00",
-  closes: 14,
+  closes: 17,
   closesAt: "18:00",
   contestFrom: 19,
   contestTo: 20,
