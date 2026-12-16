@@ -15,6 +15,7 @@ import {
   schedule,
 } from "@/config/registration";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   return (
@@ -31,10 +32,7 @@ export default function HomePage() {
             Өөрийн ангийг сонгоорой. Сорилгын заавартай танилцаж, жишээ бодлого
             бодоорой.
           </p>
-          <p className="flex flex-wrap gap-x-6">
-            <MoreLink href="/contest">Ангилалтай танилцах</MoreLink>
-            <MoreLink href="/tasks">Бүх жишээ бодлого</MoreLink>
-          </p>
+          <MoreLink href="/tasks">Бүх жишээ бодлого</MoreLink>
         </div>
         <div className="mt-5">
           <GradePicker labelledBy="grades" />
@@ -44,15 +42,10 @@ export default function HomePage() {
       <Container className="mt-20 grid gap-x-12 gap-y-3 lg:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <h2 className="text-[1.875rem] font-semibold">Бебрас гэж юу вэ?</h2>
         <div>
-          {/* WP2.1 §3, in the final wording (as on /about), so parents see
-              it is not a programming contest. */}
+          {/* WP2.1 §3 in short, in the final wording; /about has it all. */}
           <p className="max-w-[62ch]">
             Бебрас нь сурагчдын логик болон тооцоолох сэтгэлгээг хөгжүүлэх
-            зорилготой компьютерын ухааны олон улсын сорилго юм. Сурагчид
-            сонирхолтой бодлого бодох замаар асуудлыг задлан шинжлэх, зүй
-            тогтлыг таних, мэдээллийг боловсруулах, шийдвэр гаргах чадвараа
-            хөгжүүлнэ. Бебрасын сорилгод оролцоход программчлалын мэдлэг
-            шаардахгүй.
+            зорилготой компьютерын ухааны олон улсын сорилго юм.
           </p>
           <p className="mt-3 max-w-[62ch]">
             Монгол Улс 2026 оноос Бебрасын олон улсын сорилгод нэгдэж, монгол
@@ -69,14 +62,14 @@ export default function HomePage() {
       <Teachers />
 
       <Container className="mt-20 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-24">
-        <div className="border-t-2 border-ink pt-5">
+        <div className="border-t border-line pt-5">
           <h2 className="text-[1.5rem] font-semibold">Сорилгын хуваарь</h2>
           <p className="mt-2 max-w-[46ch]">{schedule.sentence}</p>
           <MoreLink href="/register" className="mt-3">
             Бүртгэл
           </MoreLink>
         </div>
-        <div className="border-t-2 border-ink pt-5">
+        <div className="border-t border-line pt-5">
           <h2 className="text-[1.5rem] font-semibold">
             Эцэг эх, асран хамгаалагчдад
           </h2>
@@ -94,7 +87,7 @@ export default function HomePage() {
 
 /** Who the contest is for, what it takes and when it is. */
 const chips = [
-  "1–12 дугаар анги",
+  "2–12 дугаар анги",
   "Программчлалын мэдлэг шаардахгүй",
   `Сорилго: ${schedule.contestShort}`,
 ];
@@ -104,12 +97,13 @@ function Hero() {
     <section className="relative overflow-hidden bg-sky-pale">
       <Container className="relative z-10 grid gap-6 pt-8 pb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 md:pt-9 md:pb-16">
         <div>
-          {/* Slogan and layout from the brand system (BR03, WP2.1). */}
-          <h1 className="max-w-[16ch] text-[clamp(2.25rem,5vw,2.5rem)] leading-tight font-bold tracking-tight">
-            {siteConfig.slogan}
-          </h1>
-          <p className="mt-4 max-w-[22ch] font-display text-[clamp(1.375rem,2.6vw,1.875rem)] leading-snug font-medium text-sky">
+          {/* What the site is about comes first, then the brand slogan
+              (BR03, WP2.1). The sizes keep the headline on two lines. */}
+          <h1 className="text-[clamp(1.5rem,7.8vw,2.5rem)] leading-tight font-bold tracking-tight text-balance md:text-[clamp(1.75rem,3.9vw,2.5rem)]">
             {siteConfig.tagline}
+          </h1>
+          <p className="mt-3 font-display text-[clamp(1.25rem,2.4vw,1.625rem)] leading-snug font-medium text-sky">
+            {siteConfig.slogan}
           </p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {chips.map((chip) => (
@@ -121,11 +115,7 @@ function Hero() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 max-w-[44ch] text-lg text-ink-soft">
-            Сурагчид сонирхолтой бодлого бодож, логик болон тооцоолох
-            сэтгэлгээгээ хөгжүүлнэ.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <MainAction />
             <Link href="/tasks" className={buttonVariants()}>
               Жишээ бодлого
@@ -152,22 +142,38 @@ function Hero() {
 }
 
 /**
- * The orange button: straight to the contest system when its link is set, to
- * the registration form while registration is open, otherwise to Бүртгэл.
- * Cached for a minute, so it changes over on its own at the opening and
- * closing times.
+ * The orange button. While registration or the contest is open it goes
+ * straight there. Between the two it gives the contest days and leads to the
+ * instructions; afterwards it says the results are coming and leads to what
+ * each student receives. Cached for a minute, so it changes over on its own.
  */
 async function MainAction() {
   "use cache";
   cacheLife("minutes");
-  const link = directLink(registrationStatus());
+  const status = registrationStatus();
+  const link = directLink(status);
   const accent = buttonVariants({ variant: "accent" });
 
-  return link ? (
-    <a href={link.href} className={accent}>
-      {link.label}
-    </a>
-  ) : (
+  // On phones the bar at the bottom of the screen has this one.
+  if (link)
+    return (
+      <a href={link.href} className={cn(accent, "hidden sm:inline-flex")}>
+        {link.label}
+      </a>
+    );
+  if (status === "closed" || status === "contest")
+    return (
+      <Link href="/contest/instructions" className={accent}>
+        Сорилго {schedule.contestNumbers}
+      </Link>
+    );
+  if (status === "after")
+    return (
+      <Link href="/contest/awards" className={accent}>
+        Үр дүн удахгүй
+      </Link>
+    );
+  return (
     <Link href="/register" className={accent}>
       Бүртгүүлэх
     </Link>

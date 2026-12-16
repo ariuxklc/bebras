@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "mn_MN",
     siteName: siteConfig.name,
-    title: siteConfig.name,
+    title: siteConfig.fullName,
     description: siteConfig.description,
     url: "/",
     images: [

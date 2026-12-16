@@ -221,12 +221,16 @@ after H-08.
 | Teachers and schools                | done     | «Багш, сургуульд»: three steps. That the school's registrar registers the students is from burtgel.minj.mn.                                                                                                                                                                                                                                                                        |
 | Phone button                        | done     | «Бүртгүүлэх» stays at the bottom of the screen, «Сорилгод нэвтрэх» on the contest days; not on task pages.                                                                                                                                                                                                                                                                         |
 | Facebook picture                    | done     | /share.png with both dates and the six skills, redrawn at every build.                                                                                                                                                                                                                                                                                                             |
+| Headline says what it is about      | changed  | The two lines of the hero changed places: «Компьютерын ухааны олон улсын сорилго» is the headline and the BR03 slogan «Сэтгэж суръя. Сонирхож нээе.» stands under it. "Largest in the world" was considered and left out: other national Bebras sites do not say it, and the numbers strip shows the size.                                                                         |
+| Orange button after the deadline    | done     | «Сорилго 12/19–20» (to the instructions), «Сорилгод нэвтрэх» on the contest days, then «Үр дүн удахгүй» (to what each student receives).                                                                                                                                                                                                                                           |
+| Grades 2–12                         | changed  | On request, as on burtgel.minj.mn («Хамрах хүрээ 2-12-р анги»); the feedback and WP2.4 say 1–12. The first category is now «2 дугаар анги» and the 1–4 rules read 2–4. Addresses keep `angi-1-2`. To undo: `from: 1` in src/content/groups.ts and the texts.                                                                                                                       |
+| Calmer home page                    | done     | Asked for on the same day. One register button on the screen, one panel for the skills, no boxes around the explanations and steps, and «Бебрас гэж юу вэ?» in short (the full WP2.1 §3 text is on /about).                                                                                                                                                                        |
 
 Our own wording: «Хүүхэд ямар чадвар хөгжүүлэх вэ?», the four strip texts, the
 captions of the three numbers, the title «Ангилал, жишээ бодлого», the six
 one-line explanations (the choice of example tasks too, except «Цаас нугалах»)
 and the whole «Багш, сургуульд» section.
 
-To confirm with the organiser: burtgel.minj.mn takes grades 2–12 and lets parents
-register a child themselves, while this site says grades 1–12 and registration
-through the school.
+To confirm with the organiser: grades 2–12 (see above), and that parents can
+register a child themselves on burtgel.minj.mn, while this site describes
+registration through the school.

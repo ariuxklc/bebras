@@ -21,21 +21,21 @@ export function Benefits() {
         <h2 id="benefits" className="text-[1.875rem] font-semibold">
           Бебрас хүүхдэд ямар ач холбогдолтой вэ?
         </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill) => {
             const task = getTask(skill.task);
             return (
               <li
                 key={skill.name}
-                className="flex flex-col rounded-2xl bg-paper px-5 pt-4 pb-3"
+                className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5"
               >
-                <h3 className="flex items-center gap-3 text-lg leading-tight font-semibold text-sky">
-                  <SkillIcon icon={skill.icon} className="size-9" />
+                <SkillIcon icon={skill.icon} className="size-9 text-sky" />
+                <h3 className="self-center text-lg leading-tight font-semibold text-sky">
                   {skill.name}
                 </h3>
-                <p className="mt-2 text-base">{skill.text}</p>
+                <p className="col-start-2 mt-1 text-base">{skill.text}</p>
                 {task && (
-                  <p className="mt-auto text-base text-ink-soft">
+                  <p className="col-start-2 text-base text-ink-soft">
                     Жишээ:{" "}
                     <Link
                       href={`/tasks/${task.slug}` as Route}

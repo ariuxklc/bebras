@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
-  directLink,
   type RegistrationStatus,
   schedule,
   splitMinutes,
@@ -37,34 +35,19 @@ export function DeadlineBanner({ built }: { built: RegistrationStatus }) {
   const status = useRegistrationStatus(built);
   const minutes = useMinutesLeft();
   const onTaskPage = useOnTaskPage();
-  const link = directLink(status);
 
   if (onTaskPage) return null;
 
   return (
     <aside className="bg-gold text-ink">
-      <Container className="flex min-h-13 items-center justify-between gap-4 py-2 lg:py-1">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <Link
-            href="/register"
-            className="font-display text-[0.9375rem] font-bold hover:underline hover:underline-offset-4 sm:text-base"
-          >
-            {messages[status]}
-          </Link>
-          {status === "open" && <Counter minutes={minutes} />}
-        </div>
-        {/* On phones the bar at the bottom of the screen has the button. */}
-        {link && (
-          <a
-            href={link.href}
-            className={buttonVariants({
-              className:
-                "hidden min-h-11 shrink-0 px-4 text-base sm:inline-flex",
-            })}
-          >
-            {link.label}
-          </a>
-        )}
+      <Container className="flex min-h-11 flex-wrap items-center gap-x-6 gap-y-1 py-2">
+        <Link
+          href="/register"
+          className="font-display text-[0.9375rem] font-bold hover:underline hover:underline-offset-4 sm:text-base"
+        >
+          {messages[status]}
+        </Link>
+        {status === "open" && <Counter minutes={minutes} />}
       </Container>
     </aside>
   );

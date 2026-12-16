@@ -31,7 +31,7 @@ const faqs: { q: string; a?: ReactNode }[] = [
     q: "Хэн оролцож болох вэ?",
     a: (
       <p>
-        1–12 дугаар ангийн сурагчид өөрийн ангийн ангиллаар оролцоно.{" "}
+        2–12 дугаар ангийн сурагчид өөрийн ангийн ангиллаар оролцоно.{" "}
         <Link href="/contest">Ангилалтай танилцах</Link>
       </p>
     ),
@@ -64,7 +64,7 @@ const faqs: { q: string; a?: ReactNode }[] = [
     q: "Хэдэн бодлого бодох вэ?",
     a: (
       <p>
-        1–4 анги {taskCount(younger)}; 5–12 анги {taskCount(older)}.
+        2–4 анги {taskCount(younger)}; 5–12 анги {taskCount(older)}.
       </p>
     ),
   },
@@ -72,7 +72,7 @@ const faqs: { q: string; a?: ReactNode }[] = [
     q: "Хугацаа хэд вэ?",
     a: (
       <p>
-        1–4 анги {younger.minutes} минут
+        2–4 анги {younger.minutes} минут
         {older.minutes ? `; 5–12 анги ${older.minutes} минут` : ""}.
       </p>
     ),

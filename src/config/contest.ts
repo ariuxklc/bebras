@@ -27,7 +27,7 @@ export type ContestRules = {
   startScore?: number;
 };
 
-/** Grades 1–4. */
+/** Grades 2–4. */
 export const younger: ContestRules = {
   perLevel: 5,
   minutes: 40,

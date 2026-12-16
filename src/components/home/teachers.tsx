@@ -38,11 +38,11 @@ export function Teachers() {
             Сургуулиараа оролцоход дараах гурван алхмыг хийнэ.
           </p>
         </div>
-        <ol className="grid gap-3 sm:grid-cols-3">
+        <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
           {steps.map((step, i) => (
             <li
               key={step.href}
-              className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 rounded-xl bg-paper px-4 pt-4 pb-2 sm:flex sm:flex-col"
+              className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 sm:flex sm:flex-col"
             >
               <span
                 aria-hidden

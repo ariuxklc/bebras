@@ -25,7 +25,7 @@ export default function ScoringPage() {
     >
       <ScoreTable />
       <p className="mt-8 max-w-[60ch]">
-        1–4 дүгээр ангийн сурагчид {start} оноотой эхэлнэ.
+        2–4 дүгээр ангийн сурагчид {start} оноотой эхэлнэ.
       </p>
       <p className="mt-4 max-w-[44rem] rounded-2xl bg-gold-soft px-5 py-4">
         <strong className="font-display font-semibold">Жишээ:</strong> 4 хялбар,
