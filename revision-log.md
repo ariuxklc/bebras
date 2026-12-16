@@ -203,3 +203,17 @@ note under the table, the WEB-IN03 rule, the FAQ note and section 05 all say
 the 5–12 time is not approved yet and must not be published as a number. So the
 site shows «—». Once the organiser confirms 50 minutes, one line in
 `src/config/contest.ts` shows it on every page.
+
+## 11. Home page feedback (16 December 2026)
+
+Registration dates now run 2–17 December (closing at 18:00), changed on request
+after H-08.
+
+| Item                   | Status   | Notes                                                                                                                                                                                                                                                 |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deadline at the top    | done     | Strip above the menu with a countdown. It changes by itself: «Бүртгэл 17-нд 18:00 цагт хаагдана», «Сорилго 12 дугаар сарын 19–20-нд болно», «Сорилго болж байна», «Сорилгын дүн удахгүй гарна».                                                       |
+| Six skills in the hero | done     | In the order given, «Асуудал шийдвэрлэх» first and in gold; the benefits section uses the same order. Names stay as in WP2.1 §5 («Алгоритмын сэтгэлгээ», «Зүй тогтол таних»). The six task pictures left the hero; they are still in «Жишээ бодлого». |
+| Who, what, when        | changed  | Short facts under the tagline: «1–12 дугаар анги», «Программчлалын мэдлэг шаардахгүй», «Сорилго: 12 дугаар сарын 19–20». They replace those words in the H-03 sentence.                                                                               |
+| "Free", if it is free  | not done | burtgel.minj.mn mentions a registration fee («бүртгэлийн хураамж»), so the site does not say it is free.                                                                                                                                              |
+
+Our own wording: «Хүүхэд ямар чадвар хөгжүүлэх вэ?» and the four strip texts.

@@ -134,11 +134,18 @@ export default function HomePage() {
   );
 }
 
+/** Who the contest is for, what it takes and when it is. */
+const chips = [
+  "1–12 дугаар анги",
+  "Программчлалын мэдлэг шаардахгүй",
+  `Сорилго: ${schedule.contestShort}`,
+];
+
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-sky-pale">
-      <Container className="relative z-10 grid gap-6 pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end md:gap-8 md:pt-14">
-        <div className="md:self-center md:pb-20">
+      <Container className="relative z-10 grid gap-6 pt-8 pb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 md:pt-9 md:pb-16">
+        <div>
           {/* Slogan and layout from the brand system (BR03, WP2.1). */}
           <h1 className="max-w-[16ch] text-[clamp(2.25rem,5vw,2.5rem)] leading-tight font-bold tracking-tight">
             {siteConfig.slogan}
@@ -146,11 +153,21 @@ function Hero() {
           <p className="mt-4 max-w-[22ch] font-display text-[clamp(1.375rem,2.6vw,1.875rem)] leading-snug font-medium text-sky">
             {siteConfig.tagline}
           </p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {chips.map((chip) => (
+              <li
+                key={chip}
+                className="rounded-full bg-paper px-3 py-1 font-display text-[0.9375rem] font-medium text-sky sm:px-3.5 sm:text-base"
+              >
+                {chip}
+              </li>
+            ))}
+          </ul>
           <p className="mt-5 max-w-[44ch] text-lg text-ink-soft">
-            1–12 дугаар ангийн сурагчид сонирхолтой бодлого бодож, логик болон
-            тооцоолох сэтгэлгээгээ хөгжүүлнэ. Программчлалын мэдлэг шаардахгүй.
+            Сурагчид сонирхолтой бодлого бодож, логик болон тооцоолох
+            сэтгэлгээгээ хөгжүүлнэ.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <MainAction />
             <Link href="/tasks" className={buttonVariants()}>
               Жишээ бодлого
@@ -160,7 +177,7 @@ function Hero() {
         <HeroScene />
       </Container>
 
-      {/* Rolling steppe: the hero melts into the page, the beaver stands on it. */}
+      {/* Rolling steppe: the hero melts into the page below the dam. */}
       <svg
         aria-hidden
         viewBox="0 0 1440 90"

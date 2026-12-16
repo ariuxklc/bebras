@@ -68,7 +68,7 @@ const { year, month, opens, closes, contestFrom, contestTo } = registration;
 /** «12 дугаар сарын» */
 const monthOf = `${ordinal(month)} сарын`;
 
-/** «14-нд 18:00 цагт хаагдана»: people would otherwise count the whole day. */
+/** «17-нд 18:00 цагт хаагдана»: people would otherwise count the whole day. */
 const closing = `${closes}-нд ${registration.closesAt} цагт хаагдана`;
 
 export const schedule = {
@@ -76,17 +76,19 @@ export const schedule = {
   opens: `${year} оны ${monthOf} ${opens}`,
   /** «2026 оны 12 дугаар сарын», to sit above the days. */
   month: `${year} оны ${monthOf}`,
-  /** «2–14» */
+  /** «2–17» */
   registrationDays: `${opens}–${closes}`,
-  /** «14-нд 18:00 цагт хаагдана» */
+  /** «17-нд 18:00 цагт хаагдана» */
   closing,
   /** «19–20» */
   contestDays: `${contestFrom}–${contestTo}`,
-  /** «2026 оны 12 дугаар сарын 2–14» */
+  /** «2026 оны 12 дугаар сарын 2–17» */
   registration: `${year} оны ${monthOf} ${opens}–${closes}`,
   /** «2026 оны 12 дугаар сарын 19–20» */
   contest: `${year} оны ${monthOf} ${contestFrom}–${contestTo}`,
-  /** «2026 оны 12 дугаар сарын 2–14-нд бүртгэж, 19–20-нд сорилго зохион байгуулна. Бүртгэл 14-нд 18:00 цагт хаагдана.» */
+  /** «12 дугаар сарын 19–20», where the year is plain from the page. */
+  contestShort: `${monthOf} ${contestFrom}–${contestTo}`,
+  /** «2026 оны 12 дугаар сарын 2–17-нд бүртгэж, 19–20-нд сорилго зохион байгуулна. Бүртгэл 17-нд 18:00 цагт хаагдана.» */
   sentence: `${year} оны ${monthOf} ${opens}–${closes}-нд бүртгэж, ${contestFrom}–${contestTo}-нд сорилго зохион байгуулна. Бүртгэл ${closing}.`,
 };
 
@@ -96,16 +98,38 @@ function moment(day: number, time = "00:00") {
   return Date.UTC(year, month - 1, day, hours - 8, minutes);
 }
 
+export type RegistrationStatus =
+  "before" | "open" | "closed" | "contest" | "after";
+
 /**
  * Which part of the schedule `now` falls in. Registration runs from its
  * opening time to its closing time; the contest days run midnight to
  * midnight, Mongolian time.
  */
-export function registrationStatus(now = new Date()) {
+export function registrationStatus(now = new Date()): RegistrationStatus {
   const time = now.getTime();
   if (time < moment(opens, registration.opensAt)) return "before";
   if (time < moment(closes, registration.closesAt)) return "open";
   if (time < moment(contestFrom)) return "closed";
   if (time < moment(contestTo + 1)) return "contest";
   return "after";
+}
+
+/**
+ * Whole minutes until registration closes, rounded up, so the last minute
+ * reads 1. Undefined while registration is not open.
+ */
+export function minutesLeft(now = new Date()) {
+  if (registrationStatus(now) !== "open") return undefined;
+  const left = moment(closes, registration.closesAt) - now.getTime();
+  return Math.ceil(left / 60_000);
+}
+
+/** Minutes as days, hours and minutes, for the counter. */
+export function splitMinutes(total: number) {
+  return {
+    days: Math.floor(total / (24 * 60)),
+    hours: Math.floor(total / 60) % 24,
+    minutes: total % 60,
+  };
 }

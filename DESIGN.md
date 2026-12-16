@@ -45,6 +45,13 @@ table and acceptance check, WP2.1's child-friendly lines) ask for right/wrong
 answer states, so tasks now have choices to pick and a «Хариултаа шалгаарай»
 button. This reverses the 2026-11-30 decision to drop tap-to-answer.
 
+**Home page feedback (2026-12-16).** Parents decide, so the first screen answers
+them: when registration closes, who the contest is for, what it takes and which
+skills it develops. A strip above the menu counts down to the deadline, and the
+beaver stands on a dam of six skills instead of among task pictures. The skills
+run from what every parent knows (problem solving, logic, creativity) to
+what is closer to computer science (algorithms, patterns, data).
+
 **kangaroo.mn (the structural model).** Top navigation of plain Mongolian words
 (Нүүр, Бидний тухай, Агуулга, Бодлого, Холбоо барих). Each section page has a column
 of sub-page tabs on the left and one focused topic on the right. Агуулга shows the
@@ -110,13 +117,16 @@ them; keep to one level of disclosure; label each one with what is inside.
 | Холбоо барих    | `/contact`  | none                                                                                                                                                                                                                                                   |
 
 The home page follows BR03's layout A: hero with the slogan «Сэтгэж суръя.
-Сонирхож нээе.», an orange «Бүртгүүлэх» and a blue «Жишээ бодлого» button; the
-six category cards; "what is Bebras" (WP1.2 H-05, H-06); «Бебрас хүүхдэд ямар ач
+Сонирхож нээе.», three short facts (grades, no programming needed, the dates),
+an orange «Бүртгүүлэх» and a blue «Жишээ бодлого» button, and the beaver on its
+six skills; the six category cards; "what is Bebras" (WP1.2 H-05, H-06); «Бебрас хүүхдэд ямар ач
 холбогдолтой вэ?» with six benefits on the warm background (WP2.1 §5); six small
 task pictures (one per category); the schedule; and a line for parents and
 guardians. The schedule lives in `src/config/registration.ts` as
 numbers (year, month, days); every page builds its dates from there. With a
 registration URL set, the hero button and the Бүртгэл page go straight to it.
+The strip above the menu is on every page except the example tasks, which need
+the whole first screen of a laptop.
 
 kangaroo.mn was only a structural reference. The site never names or compares
 itself with Kangaroo.
@@ -139,7 +149,7 @@ them (`color-mix`), so the site has no colour of its own.
 | `ink-soft`  | text 82% + white    | (mix)                             | Secondary text                                |
 | `sky`       | `#123B70`           | primary                           | Headings, menu, buttons, links, footer, focus |
 | `beaver`    | `#F47C20`           | accent                            | «Бүртгүүлэх» button, active markers, bullets  |
-| `gold`      | `#FFCB47`           | secondary                         | The hero sun, marks                           |
+| `gold`      | `#FFCB47`           | secondary                         | The hero sun, the deadline strip, marks       |
 | `gold-soft` | `#FFF3E3`           | warm background (children's area) | Answer box, registration status, benefits     |
 | `success`   | `#27834A`           | success                           | «Зөв бодлоо!» (white text, tick icon)         |
 | `error`     | `#C62828`           | error                             | «Дахин бодоод үзээрэй.» (white text, cross)   |
@@ -197,18 +207,19 @@ the lower-grade task area.
 - 1 px `line` borders. No drop shadows on cards, no gradients.
 - No background textures. The first version used squared notebook paper; it was
   judged too bland and removed on 2026-11-30.
-- The home hero ends in a rolling white hill (the steppe) that the beaver stands
-  on. Title bands are plain pale blue (the grade-colour stripe was removed with
+- The home hero ends in a rolling white hill (the steppe), below the beaver's
+  dam. Title bands are plain pale blue (the grade-colour stripe was removed with
   the bold grade colours).
 
 ### Imagery
 
 - The Mongolian Bebras logo (beaver with the flag) stands at the centre of the
   hero scene, in front of a gold sun (the soyombo gold of the flag) with a white
-  glow. Six example tasks orbit the sun on a dotted path as round stickers, one
-  per grade, each filled with its category colour and ringed in its edge colour,
-  and linking to its task. A speech bubble says «Хамтдаа бодлого бодъё!». The logo is
-  only 333 × 300 px, so it is never shown wider than that.
+  glow. It stands on a dam: a `sky` plank asking «Хүүхэд ямар чадвар хөгжүүлэх
+  вэ?» over six white blocks, one per skill, the first one gold. The blocks are
+  flat and square-cornered, so they do not look like buttons. A speech bubble
+  says «Хамтдаа бодлого бодъё!». The logo is only 333 × 300 px, so it is never
+  shown wider than that.
 - The beaver illustrations from bebras.org/home illustrate the About and Агуулга
   pages at their natural size (160–230 px).
 - Task pictures come from bebras.org/task-examples. Pictures with English words
@@ -220,15 +231,15 @@ the lower-grade task area.
 
 - Inline SVG only (menu, chevrons, external link). No emoji in the interface.
 - No entrance animations. Disclosures open instantly; the chevron turns.
-- One ambient motion: the hero stickers bob 6 px on a slow 6 s loop, out of step
-  with each other. `prefers-reduced-motion` stops it.
+- Nothing moves on its own. The countdown changes once a minute, without motion.
 
 ## 6. Components
 
 | Component      | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header         | Logo + wordmark on white (the logo is never put on blue), then the menu on a `sky` bar with white words; active item has a 3 px `beaver` bar. Phones: "Цэс" button opens a vertical list.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Hero scene     | Sun, glow, dotted orbit, six task stickers in their category colours, speech bubble, beaver on the hill. Percent-positioned in a square box so it scales to phones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Deadline strip | `gold`, above the header: the next thing in the schedule, and while registration is open the time left in days, hours and minutes, in white boxes with even-width digits. A `sky` button leads to the form, or to the contest on its days. It changes over by itself at every stage. Not on task pages.                                                                                                                                                                                                                                                                                                                                                             |
+| Hero scene     | Sun, glow, speech bubble and beaver on the plank and six skill blocks. Three blocks to a row, two where the scene is narrower than 32rem (a container query, so it also holds on tablets).                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Title band     | Pale blue, page title (30–40 px), one-sentence lead.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Section nav    | Vertical list in `mist`; active item has a `beaver` left bar and bold text. Pills on phones.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Grade chip     | Rounded pill in the category fill with its border: «5–6 дугаар анги». Optionally the international name («Benjamin») beside it, in `ink-soft`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
