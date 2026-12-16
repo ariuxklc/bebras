@@ -7,9 +7,18 @@ import { cn } from "@/lib/utils";
  * The order is the one of the hero and the benefits section: first what any
  * parent knows, then what is closer to computer science.
  */
-export const skills: { name: string; icon: ReactNode }[] = [
+export const skills: {
+  name: string;
+  /** One line for a parent. */
+  text: string;
+  /** An example task that shows the skill. */
+  task: string;
+  icon: ReactNode;
+}[] = [
   {
     name: "Асуудал шийдвэрлэх",
+    text: "Нөхцөлөө ойлгож, хамгийн сайн шийдлийг олох.",
+    task: "fast-laundry",
     // Solved: a tick in a circle.
     icon: (
       <>
@@ -20,6 +29,8 @@ export const skills: { name: string; icon: ReactNode }[] = [
   },
   {
     name: "Логик сэтгэлгээ",
+    text: "Өгсөн мэдээллээс үндэслэлтэй дүгнэлт гаргах.",
+    task: "water-supply",
     // A decision: one question, two ways on.
     icon: (
       <>
@@ -32,6 +43,8 @@ export const skills: { name: string; icon: ReactNode }[] = [
   },
   {
     name: "Бүтээлч сэтгэлгээ",
+    text: "Асуудлыг шинэ өнцгөөс харж, өөр арга хайх.",
+    task: "beaver-dam",
     // A spark of an idea.
     icon: (
       <>
@@ -42,6 +55,8 @@ export const skills: { name: string; icon: ReactNode }[] = [
   },
   {
     name: "Алгоритмын сэтгэлгээ",
+    text: "Бодлогыг алхам алхмаар шийдэх арга гаргах.",
+    task: "spherical-robot",
     // Steps, one after another.
     icon: (
       <>
@@ -54,6 +69,8 @@ export const skills: { name: string; icon: ReactNode }[] = [
   },
   {
     name: "Зүй тогтол таних",
+    text: "Ижил төстэй, давтагддаг зүйлийг олох.",
+    task: "paper-folding",
     // A repeating pattern of shapes.
     icon: (
       <>
@@ -66,6 +83,8 @@ export const skills: { name: string; icon: ReactNode }[] = [
   },
   {
     name: "Мэдээлэл боловсруулах",
+    text: "Мэдээллийг ялгаж, цэгцэлж, ашиглах.",
+    task: "animation",
     // Data put in order.
     icon: (
       <path d="M3 20.5h18M6 20.5v-5M10.5 20.5v-8M15 20.5v-11M19.5 20.5V5" />

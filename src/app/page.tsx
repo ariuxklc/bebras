@@ -1,55 +1,52 @@
-import type { Route } from "next";
 import { cacheLife } from "next/cache";
-import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import { Benefits } from "@/components/home/benefits";
 import { CategoryCards } from "@/components/home/category-cards";
 import { HeroScene } from "@/components/home/hero-scene";
+import { StatsStrip } from "@/components/home/stats-strip";
+import { Teachers } from "@/components/home/teachers";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { GradeChip } from "@/components/ui/grade-chip";
-import { illustrations } from "@/components/ui/illustrated";
+import { MoreLink } from "@/components/ui/more-link";
 import {
-  registration,
+  directLink,
   registrationStatus,
   schedule,
 } from "@/config/registration";
 import { siteConfig } from "@/config/site";
-import { ageGroups } from "@/content/groups";
-import { getTask, homeTaskPicks } from "@/content/tasks";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <StatsStrip />
+
       <Container className="mt-16 lg:mt-20">
-        <SectionHeading
-          title="Ангилал"
-          more={{ href: "/contest", label: "Ангилалтай танилцах" }}
-        >
-          Өөрийн ангийг сонгоорой. Сорилгын заавартай танилцаж, жишээ бодлого
-          бодоорой.
-        </SectionHeading>
-        <div className="mt-6">
-          <CategoryCards />
+        <h2 className="text-[1.875rem] font-semibold">
+          Ангилал, жишээ бодлого
+        </h2>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-8">
+          <p className="max-w-[52ch] text-ink-soft">
+            Өөрийн ангийг сонгоорой. Сорилгын заавартай танилцаж, жишээ бодлого
+            бодоорой.
+          </p>
+          <p className="flex flex-wrap gap-x-6">
+            <MoreLink href="/contest">Ангилалтай танилцах</MoreLink>
+            <MoreLink href="/tasks">Бүх жишээ бодлого</MoreLink>
+          </p>
+        </div>
+        <div className="mt-5">
+          <CategoryCards withExample />
         </div>
       </Container>
 
-      <Container className="mt-20 grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12 lg:mt-24">
-        <Image
-          src={illustrations.participation.src}
-          alt={illustrations.participation.alt}
-          width={illustrations.participation.width}
-          height={illustrations.participation.height}
-          className="h-auto w-36 md:w-44"
-        />
+      <Container className="mt-20 grid gap-x-12 gap-y-3 lg:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <h2 className="text-[1.875rem] font-semibold">Бебрас гэж юу вэ?</h2>
         <div>
-          <h2 className="text-[1.875rem] font-semibold">Бебрас гэж юу вэ?</h2>
           {/* WP2.1 §3, in the final wording (as on /about), so parents see
               it is not a programming contest. */}
-          <p className="mt-3 max-w-[58ch]">
+          <p className="max-w-[62ch]">
             Бебрас нь сурагчдын логик болон тооцоолох сэтгэлгээг хөгжүүлэх
             зорилготой компьютерын ухааны олон улсын сорилго юм. Сурагчид
             сонирхолтой бодлого бодох замаар асуудлыг задлан шинжлэх, зүй
@@ -57,68 +54,27 @@ export default function HomePage() {
             хөгжүүлнэ. Бебрасын сорилгод оролцоход программчлалын мэдлэг
             шаардахгүй.
           </p>
-          <p className="mt-3 max-w-[58ch]">
-            Бебрасын сорилгыг анх 2004 онд Литва Улсад зохион байгуулж, 146
-            сургуулийн 3,470 сурагч оролцож байжээ. Улмаар дэлхийн олон оронд
-            түгэн дэлгэрч, 2014 онд 36 улсын 928 мянга орчим сурагч, 2024 онд 74
-            улсын 3.98 сая гаруй сурагч оролцсон бол 2025 онд 78 улсын 4.28 сая
-            гаруй сурагчийг хамарсан олон улсын сорилго болон өргөжжээ.
-          </p>
-          <p className="mt-3 max-w-[58ch]">
+          <p className="mt-3 max-w-[62ch]">
             Монгол Улс 2026 оноос Бебрасын олон улсын сорилгод нэгдэж, монгол
             сурагчид дэлхийн үе тэнгийнхэнтэйгээ хамтран сэтгэн бодох чадвараа
             хөгжүүлэх боломжтой болж байна.
           </p>
-          <MoreLink href="/about">Бебрасын тухай дэлгэрэнгүй</MoreLink>
+          <MoreLink href="/about" className="mt-3">
+            Бебрасын тухай дэлгэрэнгүй
+          </MoreLink>
         </div>
       </Container>
 
       <Benefits />
-
-      <Container className="mt-20 lg:mt-24">
-        <SectionHeading
-          title="Жишээ бодлого"
-          more={{ href: "/tasks", label: "Бүх жишээ бодлого" }}
-        >
-          Өөрийн ангийн жишээ бодлогуудыг бодоорой.
-        </SectionHeading>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-6">
-          {ageGroups.map((group) => {
-            const task = getTask(homeTaskPicks[group.id]);
-            if (!task) return null;
-            return (
-              <li key={group.id}>
-                <Link
-                  href={`/tasks/${task.slug}` as Route}
-                  className="group flex items-center gap-4 sm:block"
-                >
-                  <span className="grid size-20 shrink-0 place-items-center rounded-xl bg-mist p-3 transition-colors group-hover:bg-sky-soft sm:aspect-square sm:size-auto sm:p-4">
-                    <Image
-                      src={task.icon.src}
-                      alt=""
-                      width={task.icon.width}
-                      height={task.icon.height}
-                      className="max-h-full w-auto object-contain mix-blend-multiply"
-                    />
-                  </span>
-                  <span className="block min-w-0">
-                    <GradeChip group={group} className="sm:mt-3" />
-                    <span className="mt-1 block font-display text-[1.0625rem] leading-snug font-semibold group-hover:text-sky group-hover:underline group-hover:underline-offset-4">
-                      {task.title}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </Container>
+      <Teachers />
 
       <Container className="mt-20 grid gap-10 md:grid-cols-2 md:gap-16 lg:mt-24">
         <div className="border-t-2 border-ink pt-5">
           <h2 className="text-[1.5rem] font-semibold">Сорилгын хуваарь</h2>
           <p className="mt-2 max-w-[46ch]">{schedule.sentence}</p>
-          <MoreLink href="/register">Бүртгэл</MoreLink>
+          <MoreLink href="/register" className="mt-3">
+            Бүртгэл
+          </MoreLink>
         </div>
         <div className="border-t-2 border-ink pt-5">
           <h2 className="text-[1.5rem] font-semibold">
@@ -127,7 +83,9 @@ export default function HomePage() {
           <p className="mt-2 max-w-[46ch]">
             Оролцоо, бүртгэл, үнэлгээний мэдээлэлтэй танилцаарай.
           </p>
-          <MoreLink href="/faq">Түгээмэл асуулт</MoreLink>
+          <MoreLink href="/faq" className="mt-3">
+            Түгээмэл асуулт
+          </MoreLink>
         </div>
       </Container>
     </>
@@ -202,57 +160,16 @@ function Hero() {
 async function MainAction() {
   "use cache";
   cacheLife("minutes");
-  const status = registrationStatus();
+  const link = directLink(registrationStatus());
   const accent = buttonVariants({ variant: "accent" });
 
-  if (status === "contest" && registration.contestUrl) {
-    return (
-      <a href={registration.contestUrl} className={accent}>
-        Сорилгод нэвтрэх
-      </a>
-    );
-  }
-  if (status === "open" && registration.url) {
-    return (
-      <a href={registration.url} className={accent}>
-        Бүртгүүлэх
-      </a>
-    );
-  }
-  return (
+  return link ? (
+    <a href={link.href} className={accent}>
+      {link.label}
+    </a>
+  ) : (
     <Link href="/register" className={accent}>
       Бүртгүүлэх
-    </Link>
-  );
-}
-
-function SectionHeading({
-  title,
-  children,
-  more,
-}: {
-  title: string;
-  children: ReactNode;
-  more?: { href: Route; label: string };
-}) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-      <div>
-        <h2 className="text-[1.875rem] font-semibold">{title}</h2>
-        <p className="mt-2 max-w-[52ch] text-ink-soft">{children}</p>
-      </div>
-      {more && <MoreLink href={more.href}>{more.label}</MoreLink>}
-    </div>
-  );
-}
-
-function MoreLink({ href, children }: { href: Route; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="mt-3 inline-flex min-h-11 items-center font-display font-medium text-sky underline decoration-2 underline-offset-4 hover:decoration-beaver"
-    >
-      {children}
     </Link>
   );
 }

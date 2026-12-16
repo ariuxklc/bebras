@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans } from "next/font/google";
 
-import { SiteBanner } from "@/components/layout/site-banner";
+import { SiteBanner, SitePhoneBar } from "@/components/layout/site-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/config/site";
@@ -29,8 +29,16 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     url: "/",
-    images: ["/brand/bebras-mongolia.png"],
+    images: [
+      {
+        url: "/share.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.fullName,
+      },
+    ],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -56,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <SitePhoneBar />
         {/* Vercel Web Analytics: page views without cookies. */}
         <Analytics />
       </body>

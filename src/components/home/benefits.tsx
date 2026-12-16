@@ -1,10 +1,15 @@
+import type { Route } from "next";
+import Link from "next/link";
+
 import { Container } from "@/components/ui/container";
+import { getTask } from "@/content/tasks";
 
 import { SkillIcon, skills } from "./skills";
 
 /**
  * «Бебрас хүүхдэд ямар ач холбогдолтой вэ?» (WP2.1 §5, ADD-05): what taking
- * part gives a child, on the warm children's background (BR03 #FFF3E3).
+ * part gives a child, on the warm children's background (BR03 #FFF3E3). Each
+ * skill has one line of explanation and an example task that shows it.
  */
 export function Benefits() {
   return (
@@ -17,17 +22,32 @@ export function Benefits() {
           Бебрас хүүхдэд ямар ач холбогдолтой вэ?
         </h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((skill) => (
-            <li
-              key={skill.name}
-              className="flex min-h-16 items-center gap-4 rounded-2xl bg-paper px-4 py-3"
-            >
-              <SkillIcon icon={skill.icon} className="size-9" />
-              <span className="font-display text-lg font-semibold text-sky">
-                {skill.name}
-              </span>
-            </li>
-          ))}
+          {skills.map((skill) => {
+            const task = getTask(skill.task);
+            return (
+              <li
+                key={skill.name}
+                className="flex flex-col rounded-2xl bg-paper px-5 pt-4 pb-3"
+              >
+                <h3 className="flex items-center gap-3 text-lg leading-tight font-semibold text-sky">
+                  <SkillIcon icon={skill.icon} className="size-9" />
+                  {skill.name}
+                </h3>
+                <p className="mt-2 text-base">{skill.text}</p>
+                {task && (
+                  <p className="mt-auto text-base text-ink-soft">
+                    Жишээ:{" "}
+                    <Link
+                      href={`/tasks/${task.slug}` as Route}
+                      className="inline-flex min-h-11 items-center font-display font-medium text-sky underline decoration-2 underline-offset-4 hover:decoration-beaver"
+                    >
+                      {task.title}
+                    </Link>
+                  </p>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <p className="mt-6 font-display text-[1.375rem] font-semibold text-ink">
           Бодлого бүр — шинэ нээлт

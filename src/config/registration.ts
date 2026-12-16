@@ -86,7 +86,8 @@ export const schedule = {
   registration: `${year} оны ${monthOf} ${opens}–${closes}`,
   /** «2026 оны 12 дугаар сарын 19–20» */
   contest: `${year} оны ${monthOf} ${contestFrom}–${contestTo}`,
-  /** «12 дугаар сарын 19–20», where the year is plain from the page. */
+  /** «12 дугаар сарын 2–17», «12 дугаар сарын 19–20»: without the year. */
+  registrationShort: `${monthOf} ${opens}–${closes}`,
   contestShort: `${monthOf} ${contestFrom}–${contestTo}`,
   /** «2026 оны 12 дугаар сарын 2–17-нд бүртгэж, 19–20-нд сорилго зохион байгуулна. Бүртгэл 17-нд 18:00 цагт хаагдана.» */
   sentence: `${year} оны ${monthOf} ${opens}–${closes}-нд бүртгэж, ${contestFrom}–${contestTo}-нд сорилго зохион байгуулна. Бүртгэл ${closing}.`,
@@ -113,6 +114,18 @@ export function registrationStatus(now = new Date()): RegistrationStatus {
   if (time < moment(contestFrom)) return "closed";
   if (time < moment(contestTo + 1)) return "contest";
   return "after";
+}
+
+/**
+ * What a visitor can do right now on the separate registration and contest
+ * sites. Undefined between the stages and while a link is missing.
+ */
+export function directLink(status: RegistrationStatus) {
+  const { url, contestUrl } = registration;
+  if (status === "open" && url) return { href: url, label: "Бүртгүүлэх" };
+  if (status === "contest" && contestUrl)
+    return { href: contestUrl, label: "Сорилгод нэвтрэх" };
+  return undefined;
 }
 
 /**

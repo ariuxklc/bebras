@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useSelectedLayoutSegments } from "next/navigation";
-import { Fragment, useSyncExternalStore } from "react";
+import { Fragment } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
-  minutesLeft,
-  registration,
-  registrationStatus,
+  directLink,
   type RegistrationStatus,
   schedule,
   splitMinutes,
 } from "@/config/registration";
 import { cn } from "@/lib/utils";
+
+import { useOnTaskPage } from "./use-on-task-page";
+import {
+  useMinutesLeft,
+  useRegistrationStatus,
+} from "./use-registration-status";
 
 /** What the strip says at each stage of the schedule. */
 const messages: Record<RegistrationStatus, string> = {
@@ -26,39 +29,17 @@ const messages: Record<RegistrationStatus, string> = {
 };
 
 /**
- * Check the time every ten seconds, so the last minute before closing is right,
- * and when the tab comes back into view. Nothing renders unless it changed.
- */
-function subscribe(onChange: () => void) {
-  const timer = setInterval(onChange, 10_000);
-  document.addEventListener("visibilitychange", onChange);
-  return () => {
-    clearInterval(timer);
-    document.removeEventListener("visibilitychange", onChange);
-  };
-}
-
-/**
  * The strip above the menu: what is next in the schedule, with the time left
  * while registration is open. It follows the date in the visitor's browser, so
  * it changes over on its own at every stage.
  */
 export function DeadlineBanner({ built }: { built: RegistrationStatus }) {
-  const status = useSyncExternalStore(
-    subscribe,
-    () => registrationStatus(),
-    () => built,
-  );
-  // Undefined in the server's HTML, which cannot know when it will be read.
-  const minutes = useSyncExternalStore(
-    subscribe,
-    () => minutesLeft(),
-    () => undefined,
-  );
-  const [section, page] = useSelectedLayoutSegments();
+  const status = useRegistrationStatus(built);
+  const minutes = useMinutesLeft();
+  const onTaskPage = useOnTaskPage();
+  const link = directLink(status);
 
-  // One example task fills a laptop screen, so it goes without the strip.
-  if (section === "tasks" && page && page !== "about") return null;
+  if (onTaskPage) return null;
 
   return (
     <aside className="bg-gold text-ink">
@@ -72,7 +53,18 @@ export function DeadlineBanner({ built }: { built: RegistrationStatus }) {
           </Link>
           {status === "open" && <Counter minutes={minutes} />}
         </div>
-        <Action status={status} />
+        {/* On phones the bar at the bottom of the screen has the button. */}
+        {link && (
+          <a
+            href={link.href}
+            className={buttonVariants({
+              className:
+                "hidden min-h-11 shrink-0 px-4 text-base sm:inline-flex",
+            })}
+          >
+            {link.label}
+          </a>
+        )}
       </Container>
     </aside>
   );
@@ -112,26 +104,5 @@ function Counter({ minutes }: { minutes?: number }) {
       ))}
       үлдлээ
     </p>
-  );
-}
-
-/** Straight to the registration form, or to the contest on its days. */
-function Action({ status }: { status: RegistrationStatus }) {
-  const action =
-    status === "open"
-      ? { href: registration.url, label: "Бүртгүүлэх" }
-      : status === "contest"
-        ? { href: registration.contestUrl, label: "Сорилгод нэвтрэх" }
-        : undefined;
-  if (!action?.href) return null;
-  return (
-    <a
-      href={action.href}
-      className={buttonVariants({
-        className: "hidden min-h-11 shrink-0 px-4 text-base sm:inline-flex",
-      })}
-    >
-      {action.label}
-    </a>
   );
 }
