@@ -231,6 +231,8 @@ captions of the three numbers, the title «Ангилал, жишээ бодло
 one-line explanations (the choice of example tasks too, except «Цаас нугалах»)
 and the whole «Багш, сургуульд» section.
 
-To confirm with the organiser: grades 2–12 (see above), and that parents can
-register a child themselves on burtgel.minj.mn, while this site describes
-registration through the school.
+Added to /register and to the FAQ, also in our own words: a student who is not
+registered by the school can register on burtgel.minj.mn on their own, as that
+site says.
+
+To confirm with the organiser: grades 2–12 (see above).
