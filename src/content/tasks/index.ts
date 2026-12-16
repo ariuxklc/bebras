@@ -1,4 +1,4 @@
-import { type AgeGroup, ageGroups, type GroupId } from "@/content/groups";
+import { type AgeGroup, ageGroups } from "@/content/groups";
 
 import { alienResidents } from "./alien-residents";
 import { animation } from "./animation";
@@ -49,13 +49,3 @@ export function tasksByGroup(): { group: AgeGroup; tasks: Task[] }[] {
     tasks: tasks.filter((t) => t.group === group.id),
   }));
 }
-
-/** One picture per group for the home page, as on bebras.org/home. */
-export const homeTaskPicks: Record<GroupId, string> = {
-  "pre-primary": "alien-residents",
-  primary: "programming-lamps",
-  benjamins: "spherical-robot",
-  cadets: "beaver-dam",
-  juniors: "pirates",
-  seniors: "paper-folding",
-};
