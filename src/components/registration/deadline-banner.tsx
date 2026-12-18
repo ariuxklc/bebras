@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import {
+  registration,
   type RegistrationStatus,
   schedule,
   splitMinutes,
@@ -38,16 +40,37 @@ export function DeadlineBanner({ built }: { built: RegistrationStatus }) {
 
   if (onTaskPage) return null;
 
+  // From the close of registration to the end of the contest, students sign
+  // in on the contest site. On the contest days phones have it in the bar at
+  // the bottom instead.
+  const contestSite =
+    (status === "closed" || status === "contest") && registration.contestUrl;
+
   return (
     <aside className="bg-gold text-ink">
-      <Container className="flex min-h-11 flex-wrap items-center gap-x-6 gap-y-1 py-2">
-        <Link
-          href="/register"
-          className="font-display text-[0.9375rem] font-bold hover:underline hover:underline-offset-4 sm:text-base"
-        >
-          {messages[status]}
-        </Link>
-        {status === "open" && <Counter minutes={minutes} />}
+      <Container className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <Link
+            href="/register"
+            className="font-display text-[0.9375rem] font-bold hover:underline hover:underline-offset-4 sm:text-base"
+          >
+            {messages[status]}
+          </Link>
+          {status === "open" && <Counter minutes={minutes} />}
+        </div>
+        {contestSite && (
+          <a
+            href={contestSite}
+            className={buttonVariants({
+              className: cn(
+                "min-h-11 shrink-0 px-4 text-base",
+                status === "contest" && "hidden sm:inline-flex",
+              ),
+            })}
+          >
+            Сорилгод нэвтрэх
+          </a>
+        )}
       </Container>
     </aside>
   );

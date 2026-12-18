@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/container";
 import { MoreLink } from "@/components/ui/more-link";
 import {
   directLink,
+  registration,
   registrationStatus,
   schedule,
 } from "@/config/registration";
@@ -159,6 +160,13 @@ async function MainAction() {
     return (
       <a href={link.href} className={cn(accent, "hidden sm:inline-flex")}>
         {link.label}
+      </a>
+    );
+  // Students sign in there with the code they got at registration.
+  if (status === "closed" && registration.contestUrl)
+    return (
+      <a href={registration.contestUrl} className={accent}>
+        Сорилго {schedule.contestNumbers}
       </a>
     );
   if (status === "closed" || status === "contest")

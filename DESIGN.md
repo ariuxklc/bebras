@@ -47,7 +47,8 @@ button. This reverses the 2026-11-30 decision to drop tap-to-answer.
 
 **Home page feedback (2026-12-16).** Parents decide, so the first screen answers
 them: when registration closes, who the contest is for, what it takes and which
-skills it develops. A strip above the menu counts down to the deadline, and the
+skills it develops. A strip above the menu counts down to the deadline (after it, a blue button
+there leads to the contest site until the contest ends), and the
 beaver stands on a dam of six skills instead of among task pictures. The skills
 run from what every parent knows (problem solving, logic, creativity) to
 what is closer to computer science (algorithms, patterns, data).
@@ -127,6 +128,8 @@ an example task; three steps for teachers and schools; the schedule; and a line
 for parents and guardians. The schedule lives in `src/config/registration.ts` as
 numbers (year, month, days); every page builds its dates from there. With a
 registration URL set, the hero button and the Бүртгэл page go straight to it.
+After registration closes, the hero button gives the contest days and goes to
+the contest site, where students sign in with the code they got.
 The strip above the menu is on every page except the example tasks, which need
 the whole first screen of a laptop. On phones the orange button also stays at the
 bottom of the screen while there is something to do: register, or enter the
