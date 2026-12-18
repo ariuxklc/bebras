@@ -206,8 +206,9 @@ site shows «—». Once the organiser confirms 50 minutes, one line in
 
 ## 11. Home page feedback (16 December 2026)
 
-Registration dates now run 2–17 December (closing at 18:00), changed on request
-after H-08.
+Registration dates now run 2–23 December (closing at 18:00), and the contest is
+one day, 26 December at 10:00 (the organiser, 18 December; before that 2–17
+and 19–20). The site says «Сорилго болж байна» from 10:00 that day.
 
 | Item                                | Status   | Notes                                                                                                                                                                                                                                                                                                                                                                                         |
 | ----------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

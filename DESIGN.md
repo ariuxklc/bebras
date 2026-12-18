@@ -359,7 +359,7 @@ info@soril.mn.
   and FAQ answers for place, fee and results (questions without an answer stay
   hidden).
 - Shown with organiser text: the 2026 schedule (registration 12 дугаар сарын
-  3–11, contest 19–20), the six categories, «Сорил» тестийн төв, 11-350927.
+  2–23, contest 26 at 10:00), the six categories, «Сорил» тестийн төв, 11-350927.
 - Registration and the contest run on a separate site, burtgel.minj.mn. Both
   links are set at the top of `src/config/registration.ts`; the «Бүртгүүлэх»
   and «Сорилгод нэвтрэх» buttons appear on their dates.

@@ -90,7 +90,7 @@ export default function HomePage() {
 const chips = [
   "2–12 дугаар анги",
   "Программчлалын мэдлэг шаардахгүй",
-  `Сорилго: ${schedule.contestShort}`,
+  `Сорилго: ${schedule.contestWhen}`,
 ];
 
 function Hero() {

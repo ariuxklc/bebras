@@ -23,7 +23,7 @@ import {
 const messages: Record<RegistrationStatus, string> = {
   before: `Бүртгэл ${schedule.opens}-нд эхэлнэ`,
   open: `Бүртгэл ${schedule.closing}`,
-  closed: `Сорилго ${schedule.contestShort}-нд болно`,
+  closed: `Сорилго ${schedule.contestShort}-нд ${registration.contestAt} цагт болно`,
   contest: "Сорилго болж байна",
   after: "Сорилгын дүн удахгүй гарна",
 };

@@ -14,7 +14,7 @@ import { siteConfig } from "@/config/site";
  */
 const dates = [
   `Бүртгэл: ${schedule.registrationShort}`,
-  `Сорилго: ${schedule.contestShort}`,
+  `Сорилго: ${schedule.contestWhen}`,
 ];
 
 /** The brand tokens of globals.css; this renderer cannot read CSS variables. */

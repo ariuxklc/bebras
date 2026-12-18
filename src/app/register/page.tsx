@@ -92,6 +92,7 @@ async function Status() {
         <DateTile
           label="Монголын сорилго"
           days={schedule.contestDays}
+          note={schedule.starting}
           now={status === "contest"}
         />
       </ol>
