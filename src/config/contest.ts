@@ -35,10 +35,15 @@ export const younger: ContestRules = {
 };
 
 /**
- * Grades 5–12. Since 18 December the same tasks and time as 2–4 (the
- * organiser); the starting score is not given yet.
+ * Grades 5–12. Since 18 December the same as 2–4: tasks and time from the
+ * organiser; the 45-point start follows the same rule (all wrong gives 0),
+ * still to be confirmed by the organiser.
  */
-export const older: ContestRules = { perLevel: 5, minutes: 50 };
+export const older: ContestRules = {
+  perLevel: 5,
+  minutes: 50,
+  startScore: 45,
+};
 
 export function contestRules(group: AgeGroup): ContestRules {
   return group.to <= 4 ? younger : older;

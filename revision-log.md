@@ -214,8 +214,9 @@ closing says «… цагт цахимаар болно».
 
 Contest format (the organiser, 18 December): every grade has 15 tasks (5 easy,
 5 medium, 5 hard) and 50 minutes, and the note «5–12 дугаар ангийн хугацааг
-батлагдсаны дараа нийтэлнэ.» under the format table is gone. The 5–12 starting
-score is still not shown, as none was given.
+батлагдсаны дараа нийтэлнэ.» under the format table is gone. Grades 5–12 also
+start with 45 points, by the same rule as 2–4 (all wrong gives 0); the
+organiser did not give this number, so it is to be confirmed.
 
 | Item                                | Status   | Notes                                                                                                                                                                                                                                                                                                                                                                                         |
 | ----------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
