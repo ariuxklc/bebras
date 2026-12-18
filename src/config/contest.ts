@@ -30,16 +30,15 @@ export type ContestRules = {
 /** Grades 2–4. */
 export const younger: ContestRules = {
   perLevel: 5,
-  minutes: 40,
+  minutes: 50,
   startScore: 45,
 };
 
 /**
- * Grades 5–12. Not approved yet (WP2.4 section 05): the time (the format table
- * proposes 50 minutes) and the starting score (proposed 54; lowest 0, highest
- * 216).
+ * Grades 5–12. Since 18 December the same tasks and time as 2–4 (the
+ * organiser); the starting score is not given yet.
  */
-export const older: ContestRules = { perLevel: 6 };
+export const older: ContestRules = { perLevel: 5, minutes: 50 };
 
 export function contestRules(group: AgeGroup): ContestRules {
   return group.to <= 4 ? younger : older;

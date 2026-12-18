@@ -212,6 +212,11 @@ and 19–20). The site says «Сорилго болж байна» from 10:00 th
 burtgel.minj.mn, so the hero has a fourth chip «Цахимаар» and the strip after
 closing says «… цагт цахимаар болно».
 
+Contest format (the organiser, 18 December): every grade has 15 tasks (5 easy,
+5 medium, 5 hard) and 50 minutes, and the note «5–12 дугаар ангийн хугацааг
+батлагдсаны дараа нийтэлнэ.» under the format table is gone. The 5–12 starting
+score is still not shown, as none was given.
+
 | Item                                | Status   | Notes                                                                                                                                                                                                                                                                                                                                                                                         |
 | ----------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Deadline at the top                 | done     | Strip above the menu with a countdown. It changes by itself: «Бүртгэл 17-нд 18:00 цагт хаагдана», «Сорилго 12 дугаар сарын 19–20-нд болно», «Сорилго болж байна», «Сорилгын дүн удахгүй гарна». From the close of registration to the end of the contest it also has a blue «Сорилгод нэвтрэх» button to burtgel.minj.mn (added 18 Dec; on phones the bottom bar has it on the contest days). |

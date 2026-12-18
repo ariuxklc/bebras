@@ -20,9 +20,6 @@ export default function FormatPage() {
     >
       {/* WP2.4 WEB-IN02: the table and the sentence after it. */}
       <FormatTable />
-      <p className="mt-3 max-w-[60ch] text-base text-ink-soft">
-        5–12 дугаар ангийн хугацааг батлагдсаны дараа нийтэлнэ.
-      </p>
       <p className="mt-6 max-w-[60ch]">
         Сурагчид өгөгдсөн хугацаанд бодлогыг бие даан бодож, хариултаа цахим
         системд тэмдэглэнэ.
