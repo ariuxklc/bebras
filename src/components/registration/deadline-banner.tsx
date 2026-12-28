@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/container";
 import {
   registration,
   type RegistrationStatus,
+  RESULTS_TEXT,
   schedule,
   splitMinutes,
 } from "@/config/registration";
@@ -25,7 +26,7 @@ const messages: Record<RegistrationStatus, string> = {
   open: `Бүртгэл ${schedule.closing}`,
   closed: `Сорилго ${schedule.contestShort}-нд ${registration.contestAt} цагт цахимаар болно`,
   contest: "Сорилго болж байна",
-  after: "Сорилгын дүн удахгүй гарна",
+  after: RESULTS_TEXT,
 };
 
 /**

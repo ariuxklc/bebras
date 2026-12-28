@@ -110,6 +110,12 @@ export const schedule = {
   sentence: `${year} оны ${monthOf} ${opens}–${closes}-нд бүртгэж, ${contestDays}-нд ${contestAt} цагт сорилго зохион байгуулна. Бүртгэл ${closing}.`,
 };
 
+/**
+ * What the strip and the orange button say after the contest, in the words of
+ * burtgel.minj.mn. Change it once the results are out.
+ */
+export const RESULTS_TEXT = "Сорилгын хариу 2027.01.15-нд гарна";
+
 /** A day of the schedule's month at "HH:MM" in Mongolian time (UTC+8). */
 function moment(day: number, time = "00:00") {
   const [hours, minutes] = time.split(":").map(Number);

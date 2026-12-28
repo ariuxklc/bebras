@@ -13,6 +13,7 @@ import {
   directLink,
   registration,
   registrationStatus,
+  RESULTS_TEXT,
   schedule,
 } from "@/config/registration";
 import { siteConfig } from "@/config/site";
@@ -145,9 +146,11 @@ function Hero() {
 
 /**
  * The orange button. While registration or the contest is open it goes
- * straight there. Between the two it gives the contest days and leads to the
- * instructions; afterwards it says the results are coming and leads to what
- * each student receives. Cached for a minute, so it changes over on its own.
+ * straight there. Between the two it gives the contest days, and afterwards the
+ * day of the results. Both lead to the contest site too, where students sign in
+ * with the code they got at registration; while that link is missing they lead
+ * to the instructions and to what each student receives. Cached for a minute,
+ * so it changes over on its own.
  */
 async function MainAction() {
   "use cache";
@@ -163,11 +166,19 @@ async function MainAction() {
         {link.label}
       </a>
     );
-  // Students sign in there with the code they got at registration.
-  if (status === "closed" && registration.contestUrl)
+  if ((status === "closed" || status === "after") && registration.contestUrl)
     return (
-      <a href={registration.contestUrl} className={accent}>
-        Сорилго {schedule.contestNumbers}
+      <a
+        href={registration.contestUrl}
+        // A whole sentence after the contest: it fits a phone on one line.
+        className={cn(
+          accent,
+          "text-center leading-snug text-balance max-sm:px-4 max-sm:text-[0.9375rem]",
+        )}
+      >
+        {status === "after"
+          ? RESULTS_TEXT
+          : `Сорилго ${schedule.contestNumbers}`}
       </a>
     );
   if (status === "closed" || status === "contest")
@@ -179,7 +190,7 @@ async function MainAction() {
   if (status === "after")
     return (
       <Link href="/contest/awards" className={accent}>
-        Үр дүн удахгүй
+        {RESULTS_TEXT}
       </Link>
     );
   return (
