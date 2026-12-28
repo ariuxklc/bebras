@@ -13,7 +13,6 @@ import {
   directLink,
   registration,
   registrationStatus,
-  RESULTS_TEXT,
   schedule,
 } from "@/config/registration";
 import { siteConfig } from "@/config/site";
@@ -145,8 +144,8 @@ function Hero() {
 }
 
 /**
- * The orange button. While registration or the contest is open it goes
- * straight there. Between the two it gives the contest days, and afterwards the
+ * The orange button. While registration or the contest is open, and once the
+ * results are out, it goes straight there. Between the two it gives the contest days, and afterwards the
  * day of the results. Both lead to the contest site too, where students sign in
  * with the code they got at registration; while that link is missing they lead
  * to the instructions and to what each student receives. Cached for a minute,
@@ -177,7 +176,7 @@ async function MainAction() {
         )}
       >
         {status === "after"
-          ? RESULTS_TEXT
+          ? schedule.results
           : `Сорилго ${schedule.contestNumbers}`}
       </a>
     );
@@ -190,7 +189,7 @@ async function MainAction() {
   if (status === "after")
     return (
       <Link href="/contest/awards" className={accent}>
-        {RESULTS_TEXT}
+        {schedule.results}
       </Link>
     );
   return (

@@ -52,6 +52,8 @@ export const registration: {
   contestTo: number;
   /** The contest starts at this time on its first day, "HH:MM". */
   contestAt: string;
+  /** The day the results come out, in any month, "YYYY-MM-DD". */
+  results: string;
 } = {
   url: externalLink(REGISTRATION_LINK),
   contestUrl: externalLink(CONTEST_LINK),
@@ -64,6 +66,7 @@ export const registration: {
   contestFrom: 26,
   contestTo: 26,
   contestAt: "10:00",
+  results: "2027-01-15",
 };
 
 const { year, month, opens, closes, contestFrom, contestTo, contestAt } =
@@ -93,6 +96,8 @@ export const schedule = {
   closing,
   /** «26» or «19–20» */
   contestDays,
+  /** «Сорилгын хариу 2027.01.15-нд гарна», in the words of burtgel.minj.mn. */
+  results: `Сорилгын хариу ${registration.results.replaceAll("-", ".")}-нд гарна`,
   /** «26-нд 10:00 цагт эхэлнэ», under the contest day. */
   starting: `${contestFrom}-нд ${contestAt} цагт эхэлнэ`,
   /** «2026 оны 12 дугаар сарын 2–23» */
@@ -110,12 +115,6 @@ export const schedule = {
   sentence: `${year} оны ${monthOf} ${opens}–${closes}-нд бүртгэж, ${contestDays}-нд ${contestAt} цагт сорилго зохион байгуулна. Бүртгэл ${closing}.`,
 };
 
-/**
- * What the strip and the orange button say after the contest, in the words of
- * burtgel.minj.mn. Change it once the results are out.
- */
-export const RESULTS_TEXT = "Сорилгын хариу 2027.01.15-нд гарна";
-
 /** A day of the schedule's month at "HH:MM" in Mongolian time (UTC+8). */
 function moment(day: number, time = "00:00") {
   const [hours, minutes] = time.split(":").map(Number);
@@ -123,12 +122,13 @@ function moment(day: number, time = "00:00") {
 }
 
 export type RegistrationStatus =
-  "before" | "open" | "closed" | "contest" | "after";
+  "before" | "open" | "closed" | "contest" | "after" | "results";
 
 /**
  * Which part of the schedule `now` falls in. Registration runs from its
  * opening time to its closing time; the contest from its starting time on its
- * first day to midnight after its last day, Mongolian time.
+ * first day to midnight after its last day, and the results from the start of
+ * their day, Mongolian time.
  */
 export function registrationStatus(now = new Date()): RegistrationStatus {
   const time = now.getTime();
@@ -136,7 +136,8 @@ export function registrationStatus(now = new Date()): RegistrationStatus {
   if (time < moment(closes, registration.closesAt)) return "open";
   if (time < moment(contestFrom, contestAt)) return "closed";
   if (time < moment(contestTo + 1)) return "contest";
-  return "after";
+  if (time < Date.parse(`${registration.results}T00:00+08:00`)) return "after";
+  return "results";
 }
 
 /**
@@ -148,6 +149,9 @@ export function directLink(status: RegistrationStatus) {
   if (status === "open" && url) return { href: url, label: "Бүртгүүлэх" };
   if (status === "contest" && contestUrl)
     return { href: contestUrl, label: "Сорилгод нэвтрэх" };
+  // Students sign in there for their results too.
+  if (status === "results" && contestUrl)
+    return { href: contestUrl, label: "Дүнгээ харах" };
   return undefined;
 }
 

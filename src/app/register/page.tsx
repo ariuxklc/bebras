@@ -22,6 +22,7 @@ const statusTitle = {
   closed: "Бүртгэл дууссан",
   contest: "Сорилго болж байна",
   after: "Сорилго дууссан",
+  results: "Сорилгын хариу гарлаа",
 };
 
 export default function RegisterPage() {
@@ -58,14 +59,15 @@ async function Status() {
       <h2 id="status" className="text-[1.5rem] font-semibold">
         {statusTitle[status]}
       </h2>
-      {status === "contest" && registration.contestUrl && (
-        <a
-          href={registration.contestUrl}
-          className={buttonVariants({ variant: "accent", className: "mt-4" })}
-        >
-          Сорилгод нэвтрэх
-        </a>
-      )}
+      {(status === "contest" || status === "results") &&
+        registration.contestUrl && (
+          <a
+            href={registration.contestUrl}
+            className={buttonVariants({ variant: "accent", className: "mt-4" })}
+          >
+            {status === "results" ? "Дүнгээ харах" : "Сорилгод нэвтрэх"}
+          </a>
+        )}
       {status === "open" &&
         (registration.url ? (
           <a

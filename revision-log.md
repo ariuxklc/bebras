@@ -212,6 +212,11 @@ and 19–20). The site says «Сорилго болж байна» from 10:00 th
 burtgel.minj.mn, so the hero has a fourth chip «Цахимаар» and the strip after
 closing says «… цагт цахимаар болно».
 
+Results (29 December): from 15 January 2027 the site says «Сорилгын хариу
+гарлаа» by itself, with a «Дүнгээ харах» button to burtgel.minj.mn, where
+students sign in to see them. Both are our own wording. The day is `results` in
+`src/config/registration.ts`; move it if the results are late.
+
 Contest format (the organiser, 18 December): every grade has 15 tasks (5 easy,
 5 medium, 5 hard) and 50 minutes, and the note «5–12 дугаар ангийн хугацааг
 батлагдсаны дараа нийтэлнэ.» under the format table is gone. Grades 5–12 also

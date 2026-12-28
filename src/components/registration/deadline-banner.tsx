@@ -8,7 +8,6 @@ import { Container } from "@/components/ui/container";
 import {
   registration,
   type RegistrationStatus,
-  RESULTS_TEXT,
   schedule,
   splitMinutes,
 } from "@/config/registration";
@@ -26,7 +25,8 @@ const messages: Record<RegistrationStatus, string> = {
   open: `Бүртгэл ${schedule.closing}`,
   closed: `Сорилго ${schedule.contestShort}-нд ${registration.contestAt} цагт цахимаар болно`,
   contest: "Сорилго болж байна",
-  after: RESULTS_TEXT,
+  after: schedule.results,
+  results: "Сорилгын хариу гарлаа",
 };
 
 /**
@@ -41,11 +41,13 @@ export function DeadlineBanner({ built }: { built: RegistrationStatus }) {
 
   if (onTaskPage) return null;
 
-  // From the close of registration to the end of the contest, students sign
-  // in on the contest site. On the contest days phones have it in the bar at
-  // the bottom instead.
+  // From the close of registration to the end of the contest, and for the
+  // results, students sign in on the contest site. On the contest days and
+  // with the results phones have it in the bar at the bottom instead.
+  const results = status === "results";
   const contestSite =
-    (status === "closed" || status === "contest") && registration.contestUrl;
+    (status === "closed" || status === "contest" || results) &&
+    registration.contestUrl;
 
   return (
     <aside className="bg-gold text-ink">
@@ -65,11 +67,11 @@ export function DeadlineBanner({ built }: { built: RegistrationStatus }) {
             className={buttonVariants({
               className: cn(
                 "min-h-11 shrink-0 px-4 text-base",
-                status === "contest" && "hidden sm:inline-flex",
+                status !== "closed" && "hidden sm:inline-flex",
               ),
             })}
           >
-            Сорилгод нэвтрэх
+            {results ? "Дүнгээ харах" : "Сорилгод нэвтрэх"}
           </a>
         )}
       </Container>
